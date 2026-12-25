@@ -14,3 +14,13 @@ Kadrovi su u `specs/001-sajt/dizajn/prototip/slike/put/` kao `<stil>-<mjesto>.pn
 Ostatak teksta je isti za sve:
 
 > Single continuous shot, no cuts. Interior of a small modern house. **[kretanje]** Smooth stabilized gimbal movement, constant slow speed, level horizon, straight verticals, wide lens. Walls, furniture, lamps, curtains and cabinets stay fixed and keep their exact shape and material. Warm late afternoon sunlight, steady exposure. Photorealistic interior footage.
+
+## Budžet i redoslijed (2026-12-25)
+
+Vladan je odredio budžet od 20 € za Kling. Svaka kupovina i dalje traži njegovo „da“, sa količinom i cijenom.
+
+Cijene sa kling.ai na taj dan: Standard paket 6,99 $ prvi mjesec (660 kredita, važe mjesec dana, 1080p, bez vodenog žiga, komercijalna upotreba), poslije 8,80 $ mjesečno ako se ne otkaže. Dodatni krediti: 1 $ = 66 kredita, važe dvije godine. Kling 4.0 podržava više ključnih kadrova i klip do 30 s. Prema nezvaničnom izvoru troši oko 15 kredita po sekundi u 1080p; tačan broj se čita u alatu prije pokretanja.
+
+1. Proba: ulaz do kuhinje, Hrast i lan, 5 s (oko 75 kredita).
+2. Ako je proba dobra: cijeli put u stilu Hrast i lan, jedan klip od 20 s sa svih pet kadrova kao ključnim (oko 300). Ako alat to ne dozvoli, četiri klipa od 5 s.
+3. Orah i kamen, pa Gradski (po oko 300), dokle budžet dozvoli. Stil bez klipa ostaje sa slikama.
