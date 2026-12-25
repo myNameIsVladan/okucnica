@@ -1,0 +1,18 @@
+---
+import PrviEkran from '../dijelovi/PrviEkran.astro'
+import { lipa } from '../podaci/kuce/lipa'
+import Stranica from '../raspored/Stranica.astro'
+import { tekst } from '../tekst'
+
+const t = tekst()
+---
+<Stranica naslov={t.pocetna.naslov} strana="pocetna" kuca={lipa.oznaka}>
+  <main id="sadrzaj">
+    <PrviEkran kuca={lipa} cilj="/kuce/lipa" dugme={t.pocetna.otvori} />
+  </main>
+</Stranica>
+<script>
+  import { pokreniKucu } from '../kuca/stranica'
+
+  pokreniKucu()
+</script>

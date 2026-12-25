@@ -1,0 +1,9 @@
+Use the imagegen skill with the built-in image_gen tool. Open both images with view_image.
+- vodic-dnevna-kraj.png: EDIT TARGET. Plain grey 3D layout from the new camera position. It defines camera, perspective, walls, sliding door, curtains, sofa, coffee tables and plant positions exactly.
+- stil-hrast.png: REFERENCE. Photograph of the very same room taken two metres further back. It defines every material, object, colour and the light.
+
+Make one image, same size as stil-hrast.png, and copy it to kraj-hrast.png in the current folder.
+
+Prompt: "The same living room as in the reference photograph, a few seconds later, after the photographer walked about two metres toward the terrace door. Camera and layout exactly as in the grey layout. Everything must be the identical room and identical objects: vertical oak slat wall behind the sofa, the same abstract landscape picture with the rust coloured lower part in a thin light frame (only its right part is visible at the left edge), the same sand linen corner sofa with the same cushions, the same linen curtains, the same dark slim sliding door, the same covered terrace with timber ceiling and white square column, same lawn, clipped hedge and neighbouring house with red tile roof, the same round oak coffee table with the open book, cup, small bowl and the off-white vase with dry flowers, the same smaller dark round table, the same ivory wool rug, oak floor, olive tree in the light stone pot on the right, white wall. Same late afternoon sun direction, same warm light and exposure, same recessed spots. Full-frame camera, 21 mm, straight verticals, f/8, natural grain. Unretouched photograph, not a 3D render. No people, no text, no logos, no watermark."
+
+View the result once next to the reference. Repeat at most once, only if an object is missing, added or clearly different. Print the pixel size at the end.

@@ -1,0 +1,57 @@
+/* Pravac B, Ton karta: boje stranice su izabrani materijali kuće. --f fasada, --k krov, --o obloga; --fi/--ki/--oi čitljivo slovo na njima */
+:root{--f:#bd7f63;--fi:#16181b;--k:#3a3f47;--ki:#fff;--o:#6b412a;--oi:#fff;--rub:clamp(16px,2.2vw,36px)}
+body{background:var(--f);color:var(--fi);font:16px/1.45 "Schibsted Grotesk","Segoe UI",system-ui,sans-serif;transition:background-color .42s,color .42s}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,.stilovi span{word-spacing:.14em}
+h1,h2{font-weight:800;letter-spacing:-.045em;text-wrap:balance}
+.spolja{height:100svh;min-height:700px;display:grid;grid-template:minmax(0,1fr) auto/minmax(360px,29vw) 1fr;grid-template-areas:"karta kadar" "karta traka"}
+.karta{grid-area:karta;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:0 var(--rub) 24px}
+header{display:flex;justify-content:space-between;align-items:center;height:64px}
+.znak{font-size:20px;font-weight:800;letter-spacing:-.03em;text-decoration:none}nav{display:flex;gap:18px}nav a{text-decoration:none;padding:12px 0}
+h1{font-size:clamp(96px,10.4vw,176px);line-height:.8;margin-left:-.05em}
+.naslov p{margin-top:.55em;padding-top:clamp(14px,1.6vw,28px);max-width:34ch;font-size:17px;line-height:1.35}
+.grupe{display:grid;gap:12px}
+.grupa>p{display:flex;justify-content:space-between;margin-bottom:5px}.grupa b{font-weight:700}
+.ton{display:flex;height:48px}
+.ton button{flex:1;background:var(--b);position:relative;transition:flex-grow .25s var(--izlaz)}
+.ton [aria-pressed=true]{flex-grow:2.1}
+.ton [aria-pressed=true]::after{content:"";position:absolute;left:10px;bottom:10px;width:10px;height:10px;border-radius:50%;background:var(--bi)}
+.ton{outline:1px solid color-mix(in srgb,var(--fi) 30%,transparent)}
+.kadar{grid-area:kadar;position:relative}.pozornica{position:absolute;inset:0;background:#c1cde0}
+.savjet,.nazad,.greska{position:absolute;right:20px;bottom:16px}
+.savjet,.greska{color:#fff;background:rgb(22 24 27/.78);padding:0 14px;line-height:40px;pointer-events:none}
+.nazad{height:48px;padding:0 18px;background:#fff;color:#16181b;font-weight:600}
+.traka{grid-area:traka;display:flex;flex-wrap:wrap;align-items:stretch;justify-content:space-between;background:var(--k);color:var(--ki);transition:background-color .42s,color .42s}
+.mjesta{display:flex}.mjesta button{padding:0 clamp(14px,1.5vw,24px);min-height:84px;white-space:nowrap}
+.mjesta [aria-pressed=true],.paket [aria-pressed=true]{font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.racun{display:flex;align-items:stretch;gap:clamp(16px,2vw,32px);margin-left:auto}
+.paket{display:grid;align-content:center}.paket button{text-align:left;min-height:32px;white-space:nowrap}
+.iznos{align-self:center}.iznos b{display:block;font-size:34px;line-height:1;font-weight:800;letter-spacing:-.04em;white-space:nowrap}.iznos span{font-size:14px}
+.dugme{display:grid;place-items:center;min-height:56px;padding:0 28px;background:var(--o);color:var(--oi);font-weight:700;text-decoration:none;white-space:nowrap;transition:background-color .42s,color .42s}
+.dugme:active{filter:brightness(.92)}
+.unutra{background:var(--k);color:var(--ki);padding:clamp(48px,6.5vw,104px) 0 0;transition:background-color .42s,color .42s}
+h2{font-size:clamp(42px,6.2vw,104px);line-height:.92;padding:0 var(--rub);max-width:13ch;box-sizing:content-box}
+.stilovi{display:flex;height:min(76svh,760px);margin-top:clamp(28px,4vw,56px)}
+.stilovi button{flex:1 1 0;position:relative;overflow:hidden;text-align:left;transition:flex-grow .5s var(--izlaz)}
+.stilovi [aria-pressed=true]{flex-grow:3.4}
+.stilovi img{position:absolute;left:50%;top:0;height:100%;width:max(100%,min(76svh,760px)*1.2);max-width:none;transform:translateX(-50%);object-fit:cover;object-position:38% 50%}
+.stilovi span{position:absolute;left:0;bottom:0;padding:14px 20px 15px;background:var(--p);color:var(--pi);font-size:22px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.stilovi small{display:none;word-spacing:0;font-size:15px;font-weight:400;letter-spacing:0;margin-top:2px}.stilovi [aria-pressed=true] small{display:block}
+.upit{padding:clamp(48px,6.5vw,104px) var(--rub) 32px;display:grid;gap:32px;justify-items:start}.upit h2{padding:0}
+dl{width:100%;font-size:clamp(20px,2.2vw,32px);font-weight:500;letter-spacing:-.02em}
+dl div{display:flex;justify-content:space-between;gap:24px;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--fi) 35%,transparent)}dd{text-align:right}
+dl div:last-child{font-weight:800;border-top-width:3px}
+.napomena{font-size:14px}
+@media (hover:hover) and (pointer:fine){nav a:hover,.mjesta button:hover,.paket button:hover{text-decoration:underline;text-underline-offset:6px}.ton button:not([aria-pressed=true]):hover{flex-grow:1.35}}
+@media (min-width:901px) and (max-height:760px){h1{font-size:clamp(84px,8vw,120px)}.ton{height:40px}.grupe{gap:9px}}
+@media (max-width:900px){
+  .spolja{display:block;height:auto;min-height:0}.karta{display:contents}
+  .spolja{display:flex;flex-direction:column}header,.naslov,.grupe{padding-inline:var(--rub)}header{order:1}.naslov{order:2;padding-bottom:20px}.kadar{order:3;aspect-ratio:1.22}.grupe{order:4;padding-block:16px 20px}.traka{display:contents}.mjesta{order:3;background:var(--k);color:var(--ki)}.racun{order:5;background:var(--k);color:var(--ki)}
+  h1{font-size:min(38vw,190px)}
+  .mjesta{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.mjesta button{padding:0;min-height:54px;font-size:14px}
+  .racun{width:100%;margin:0;flex-wrap:wrap;gap:0 24px;padding-left:var(--rub);justify-content:space-between}.paket{order:1;padding:6px 0 14px}.paket button{min-height:44px}.iznos{order:0;padding:14px 0}.iznos{flex:1 1 40%}
+  .racun .dugme{order:3;flex:1 1 100%;margin-left:calc(-1*var(--rub))}.paket{padding-right:var(--rub)}
+  .stilovi{flex-direction:column;height:760px}.stilovi [aria-pressed=true]{flex-grow:3}
+  .stilovi img{width:100%;height:max(100%,330px);top:50%;transform:translate(-50%,-50%)}
+  .savjet,.greska{font-size:14px;bottom:8px;right:var(--rub)}
+}

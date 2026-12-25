@@ -1,0 +1,7 @@
+Use the imagegen skill with the built-in image_gen tool. Open ravnica.png with view_image: it is the EDIT TARGET. Make exactly one image, same output size as ravnica.png, and copy it to faza-1-plac.png in the current folder. Touch no other file.
+
+It shows one stage of building this same prefabricated timber house, seen from exactly the same fixed camera. Later the images are cross-faded, so camera, horizon, street, kerb, sidewalk, neighbouring houses, trees, hedges, power pole, sky, clouds and light must stay in EXACTLY the same place as in ravnica.png. Only the plot changes. Unretouched photograph from a full-frame camera, natural colour, late afternoon sun from the front left, not a 3D render. No people, no text, no logos, no signs, no watermark.
+
+Prompt: "The same plot before building: the house, driveway, stepping stones, plants and the young staked tree are gone. A flat, mown, slightly uneven grass plot between the same hedges, with four short wooden survey stakes and thin string marking the outline where the house will stand. The neighbouring gardens, hedge and lower walls of the houses that were hidden behind the house are now visible."
+
+View the result once next to ravnica.png. Repeat at most once, and only if the camera or the neighbouring houses moved or the stage is wrong. Print the pixel size at the end.

@@ -1,0 +1,30 @@
+---
+import PrviEkran from '../../dijelovi/PrviEkran.astro'
+import { kartica } from '../../podaci/kartice'
+import { KUCE } from '../../podaci/kuce'
+import type { PunaKuca } from '../../podaci/tipovi'
+import Stranica from '../../raspored/Stranica.astro'
+import { tekst } from '../../tekst'
+
+export const getStaticPaths = () =>
+  Object.values(KUCE).map((kuca) => ({ params: { kuca: kuca.oznaka }, props: { kuca } }))
+
+const { kuca } = Astro.props as { kuca: PunaKuca }
+const t = tekst()
+const k = kartica(kuca.oznaka)
+---
+<Stranica
+  naslov={`${k?.ime}, ${k?.m2} m², Okućnica`}
+  opis={t.kuce[kuca.oznaka].opis}
+  strana="kuca"
+  kuca={kuca.oznaka}
+>
+  <main id="sadrzaj">
+    <PrviEkran kuca={kuca} cilj={`/upit?kuca=${kuca.oznaka}`} dugme={t.prvi.posalji} />
+  </main>
+</Stranica>
+<script>
+  import { pokreniKucu } from '../../kuca/stranica'
+
+  pokreniKucu()
+</script>

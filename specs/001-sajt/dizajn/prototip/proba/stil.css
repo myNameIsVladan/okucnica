@@ -1,0 +1,48 @@
+:root{--tlo:#f3f1ec;--tekst:#24282a;--tiho:#5f6668;--linija:#d5d2ca;--akcent:#2f5d50;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+body{background:var(--tlo);color:var(--tekst);font:16px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--akcent);outline-offset:3px;border-radius:6px}
+.spolja{height:100svh;min-height:620px;display:grid;grid-template-rows:1fr auto}
+.pozornica{position:relative;overflow:hidden;background:#b9c6cf;touch-action:pan-y}
+.pozornica canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#model{cursor:grab}#model:active{cursor:grabbing}
+#foto{pointer-events:none;transition:opacity .5s cubic-bezier(.4,0,.2,1)}
+.u3d #foto{opacity:0}
+#rezerva{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;pointer-events:none;opacity:0}
+.bezboja #rezerva{opacity:1}.bezboja #foto{visibility:hidden}
+.znak,.savjet,.nazad,.stanje{position:absolute}
+.znak{left:clamp(16px,2.4vw,36px);top:clamp(14px,2vw,28px);font-size:20px;font-weight:650;letter-spacing:-.01em;color:#fff;text-shadow:0 1px 10px rgb(0 0 0/.45);pointer-events:none}
+.znak span{font-weight:400;font-size:15px;margin-left:6px}
+.savjet,.stanje,.nazad{right:clamp(16px,2.4vw,36px);top:clamp(14px,2vw,28px);background:rgb(255 255 255/.92);padding:8px 14px;border-radius:999px;font-size:14px}
+.savjet{pointer-events:none;transition:opacity .3s}.u3d .savjet,.ucitava .savjet{opacity:0}
+.stanje{top:auto;bottom:18px;transition:opacity .4s}.stanje.gotovo{opacity:0;pointer-events:none}
+.nazad:hover{background:#fff}
+.izbor{display:flex;gap:clamp(20px,3vw,56px);align-items:flex-start;padding:16px clamp(16px,2.4vw,36px) 20px}
+h1{font-size:34px;line-height:1.05;letter-spacing:-.02em;font-weight:650;padding-top:18px}
+.grupe{display:flex;flex-wrap:wrap;gap:12px clamp(20px,2.6vw,44px);flex:1}
+.grupa>span{display:block;font-size:14px;color:var(--tiho);margin-bottom:6px}
+.grupa>span b{color:var(--tekst);font-weight:600}
+.red{display:flex;gap:8px}
+.boja{width:38px;height:38px;border-radius:50%;border:1px solid rgb(0 0 0/.18);box-shadow:0 0 0 0 var(--akcent);transition:box-shadow .18s,transform .18s}
+.boja:active{transform:scale(.94)}
+.boja[aria-pressed=true]{box-shadow:0 0 0 2px var(--tlo),0 0 0 4px var(--akcent)}
+.mjesto{height:38px;padding:0 14px;border:1px solid var(--linija);border-radius:999px;font-size:15px;transition:background .18s,color .18s;white-space:nowrap}
+.mjesto[aria-pressed=true]{background:var(--akcent);border-color:var(--akcent);color:#fff}
+.unutra{padding:clamp(48px,7vw,96px) clamp(16px,2.4vw,36px)}
+.unutra header{max-width:62ch;margin-bottom:24px}
+h2{font-size:clamp(28px,3.6vw,46px);line-height:1.08;letter-spacing:-.025em;font-weight:650;text-wrap:balance;margin-bottom:10px}
+.unutra header p{color:var(--tiho)}
+.soba{position:relative;aspect-ratio:1672/941;border-radius:10px;overflow:hidden;background:#d8d3c9}
+.soba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s cubic-bezier(.4,0,.2,1)}
+.soba img.vidi{opacity:1}
+.stilovi{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:12px}
+.stilovi button{text-align:left;font-size:15px}
+.stilovi img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block;margin-bottom:6px;outline:2px solid transparent;outline-offset:2px;transition:outline-color .18s}
+.stilovi [aria-pressed=true] img{outline-color:var(--akcent)}
+@media (max-width:760px){
+  .spolja{height:auto;min-height:0;grid-template-rows:auto auto}.pozornica{aspect-ratio:6/5;max-height:62svh;width:100%}.znak span{display:none}.savjet,.nazad,.stanje{font-size:13px;padding:7px 12px}.stanje{bottom:12px}
+  .izbor{flex-direction:column;gap:12px}h1{padding:0}.grupe{gap:14px}.grupa{width:100%}.red{flex-wrap:wrap}.boja{width:44px;height:44px}.mjesto{height:44px}
+  .soba{aspect-ratio:4/3}.stilovi{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}

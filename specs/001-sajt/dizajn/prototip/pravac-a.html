@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="zajednicko/osnova.css">
+<title>Okućnica: pravac A, Nebo</title>
+<link rel="stylesheet" href="pravac-a.css">
+<script type="importmap">{"imports":{"three":"./proba/lib/three.module.min.js"}}</script>
+</head>
+<body data-mjesto="ravnica">
+<header class="vrh">
+  <a class="znak" href="#kuca">Okućnica</a>
+  <nav aria-label="Glavni meni"><a href="#kuca">Kuća</a><a href="#unutra">Enterijer</a><a href="#upit">Upit</a></nav>
+</header>
+<main>
+  <section class="spolja" id="kuca" aria-label="Kuća Lipa">
+    <div class="naslov"><h1>Lipa</h1><p>Prizemna montažna kuća sa garažom, 130&nbsp;m². Postavi je u svoj kraj i izaberi boje.</p></div>
+    <div class="kadar">
+      <div class="pozornica" id="pozornica">
+        <canvas id="model" aria-label="3D model kuće Lipa, prevuci za okretanje"></canvas>
+        <img id="rezerva" alt="Kuća Lipa u naselju" src="proba/slike/ravnica.webp">
+        <canvas id="foto" aria-hidden="true"></canvas>
+      </div>
+      <div class="mjesta" id="mjesta" role="group" aria-label="Naselje"></div>
+      <p class="savjet">Prevuci kuću da je okreneš</p>
+      <button class="nazad" id="nazad" type="button" hidden>Vrati na fotografiju</button>
+      <p class="greska" role="status">3D prikaz nije dostupan, boje i naselja rade.</p>
+    </div>
+    <div class="dok">
+      <div class="kartice" id="kartice" role="group" aria-label="Šta mijenjaš"></div>
+      <div class="grupe" id="grupe"></div>
+      <div class="cijena"><p><b id="iznos"></b><span id="opis"></span></p><a class="dugme" href="#upit">Pošalji upit</a></div>
+    </div>
+  </section>
+  <section class="unutra" id="unutra" aria-labelledby="n2">
+    <div class="red"><h2 id="n2">Kako izgleda kad uđeš</h2><p>Raspored je isti, mijenjaju se materijali i boje. Izaberi stil, pa kreni od ulaza do terase.</p></div>
+    <div class="stilovi" id="stilovi" role="group" aria-label="Stil enterijera"></div>
+    <div class="soba" id="soba"></div>
+  </section>
+  <section class="upit" id="upit" aria-labelledby="n3">
+    <div><h2 id="n3">Tvoja Lipa</h2><p id="lista"></p></div>
+    <div class="zbir"><b id="iznos2"></b><button class="dugme" id="kopiraj" type="button">Kopiraj sažetak</button></div>
+    <p class="napomena">Okućnica je izmišljen brend za prikaz. Cijene i kvadrature su primjer, bez temelja i priključaka.</p>
+  </section>
+</main>
+<script type="module" src="pravac-a.js"></script>
+</body>
+</html>

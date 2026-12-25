@@ -1,0 +1,5 @@
+// zaglavlje i podnožje, isto na svim ekranima
+const st = document.body.dataset.strana
+const veza = (u, n, k) => `<a href="${u}"${st === k ? ' aria-current="page"' : ''}>${n}</a>`
+document.body.insertAdjacentHTML('afterbegin', `<a class="preskoci" href="#sadrzaj">Preskoči na sadržaj</a><header class="vrh"><a class="znak" href="pocetna.html">Okućnica</a><nav aria-label="Glavni meni">${veza('ponuda.html', 'Kuće', 'ponuda')}${veza('pocetna.html#faze', '<span class="sir">Faze gradnje</span><span class="uz">Gradnja</span>', 'faze')}${veza('upit.html', 'Upit', 'upit')}<span class="jezik"><b>CG</b> <a href="#" hreflang="en" lang="en" aria-label="English">EN</a></span></nav></header>`)
+document.body.insertAdjacentHTML('beforeend', `<footer class="dno"><a class="znak" href="pocetna.html">Okućnica</a><p>Okućnica je izmišljen brend za prikaz. Cijene, rokovi i kvadrature su primjer.</p><nav aria-label="Dno">${veza('ponuda.html', 'Kuće', '')}${veza('upit.html', 'Upit', '')}${veza('privatnost.html', 'Privatnost', 'privatnost')}</nav></footer>`)

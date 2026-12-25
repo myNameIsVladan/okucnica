@@ -1,0 +1,14 @@
+Use the imagegen skill with the built-in image_gen tool. Open the four images with view_image: ravnica.png (plain), more.png (by the sea), planina.png (mountain), vece.png (the plain at dusk). Each shows a new house on its plot.
+
+For each of the four make one backdrop photograph, same size as the reference, and copy it into the current folder as okolina-ravnica.png, okolina-more.png, okolina-planina.png, okolina-vece.png.
+
+What the backdrop is: the view from the middle of the same plot, turned away from the new house, so the new house is NOT in the picture. It will be wrapped around a 3D model of the house, so:
+- Horizon exactly at half of the image height, perfectly level. Camera 4 metres above the ground. Very wide view, about 150 degrees, but without curved lines.
+- Lower half: only plain mown lawn, evenly lit, same grass colour as in the reference, no paths, no shadows from things outside the picture, no objects.
+- Just above and below the horizon: a continuous clipped hedge about 20 metres away, behind it a loose row of the same kind of neighbouring houses as in the reference at 30 to 70 metres, with gardens, trees and utility poles. Buildings are small in the picture: no roof higher than 64 percent of the image height measured from the bottom.
+- Upper part: the same sky as in the reference.
+- Left and right edges: only hedge and trees, no building cut by the edge.
+- Same light direction, time of day, colours and exposure as in the reference. Vece: dusk, a few warm lit windows.
+- Photograph, natural, slightly soft in the distance. No people, no cars in the foreground, no text, no logos, no watermark, not a 3D render.
+
+Generate all four, look at each once, repeat a picture at most once and only if the new house is in it, the horizon is clearly not in the middle, or there are objects on the lawn. Print the pixel sizes at the end.

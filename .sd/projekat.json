@@ -1,0 +1,44 @@
+{
+  "ime": "montazne-kuce-2",
+  "klijent": null,
+  "moduli": [
+    "sajt"
+  ],
+  "imaInterfejs": true,
+  "krugoviDizajna": 2,
+  "kreiran": "2026-12-24",
+  "brief": {
+    "krug": 4,
+    "odobren": "2026-12-24"
+  },
+  "aktivnaCjelina": "001-sajt",
+  "cjeline": {
+    "001-sajt": {
+      "faza": "gradnja",
+      "odobrenja": {
+        "spec": "2026-12-24",
+        "dizajn": "2026-12-24",
+        "dizajnKlijent": null,
+        "plan": "2026-12-25",
+        "zadaci": "2026-12-25"
+      }
+    }
+  },
+  "stack": {
+    "okvir": "Astro 7.5 + @astrojs/node 11.2",
+    "jezik": "TypeScript 6 (strict), Node 24",
+    "3d": "three 0.180",
+    "provjera": "zod 4.6",
+    "stil": "CSS iz prototipa (bez Tailwinda i Reacta)",
+    "paketi": "pnpm",
+    "kvalitet": "Biome 2.6, Vitest 5, Playwright 1.66, axe, Lighthouse 13",
+    "mejl": "Resend",
+    "baza": null,
+    "hosting": "Docker na Hostinger serveru iza Caddy-ja, okucnica.vladandjurovic.com"
+  },
+  "napomene": [
+    "Demo za više firmi, brend Okućnica.",
+    "Kraća i realističnija varijanta projekta ../montazne-kuce.",
+    "Proba realizma ide u specs/001-sajt/dizajn/prototip/."
+  ]
+}

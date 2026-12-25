@@ -1,0 +1,14 @@
+Use the imagegen skill with the built-in image_gen tool. Open ravnica.png with view_image. It is the EDIT TARGET for three separate edits. Always start from ravnica.png, never from an earlier result. Make one image per edit and copy each to the current folder under the given name. Same output size as ravnica.png.
+
+Rule for all three edits: the house in the middle stays EXACTLY as it is: same position, size, perspective, silhouette, roof, walls, windows, cladding, garage, canopy, steps. Camera, horizon height, street, sidewalk, driveway and stepping stones keep the same lines. Everything must look like an unretouched photograph from a full-frame camera, natural colour, not a 3D render. No people, no text, no logos, no watermark.
+
+1) more.png
+"Same house, same camera, same late afternoon sun from the front left. Change only the surroundings: now it stands in a residential neighbourhood on a gentle slope above the Bay of Kotor in Montenegro. Neighbouring family houses in pale stone and light plaster with old orange barrel tile roofs and green wooden shutters, cypresses, olive trees, oleander, a fig tree, dry stone walls instead of hedges, a stone terrace with a grape pergola next door. Behind the houses, lower down, a strip of calm blue bay and steep grey limestone mountains in light haze. The lawn is a little drier, with rosemary and lavender by the plinth. The young tree on the left becomes a small olive tree in the same place."
+
+2) planina.png
+"Same house, same camera, same late afternoon sun from the front left. Change only the surroundings: now it stands in a small mountain village at 1400 metres, near Zabljak in Montenegro. Neighbouring family houses with steep dark metal and shingle roofs, timber gables and stone ground floors, stacked firewood, simple wooden fences instead of hedges, tall spruce trees, meadows with late summer grass, and rugged grey peaks with a few small snow patches behind. Clear, crisp mountain air, a few white clouds. The young tree on the left becomes a young spruce or rowan in the same place."
+
+3) vece.png
+"Exactly the same house, neighbourhood, trees and camera, but now about 25 minutes after sunset. Deep blue sky with a faint warm band at the horizon, soft even dusk light, no direct sun and no sun shadows. Warm light from inside the house windows with curtains visible, wall lamps on both sides of the garage and in the porch throw warm light up and down, small low garden lights along the stepping stones, some lit windows in the neighbouring houses, one street lamp on. White walls read as cool blue-grey in the shade and warm near the lamps. Realistic exposure, slight natural noise."
+
+After saving, view each result once. Repeat an edit at most once, only if the house moved or changed shape, and then overwrite that file. At the end print the file names and pixel sizes.

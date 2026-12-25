@@ -1,0 +1,26 @@
+/* Okućnica, jedini izvor stilova (pravac A, Nebo) */
+:root{
+  /* boje */
+  --nebo:#c1cde0;            /* podloga; mijenja se sa naseljem */
+  --tekst:#1b222c;           /* slovo na nebu i bijelom */
+  --tekst-tih:#465162;       /* sporedno slovo na nebu */
+  --krov:#20262f;            /* tamna podloga, trake */
+  --krov-svijetli:#2d343f;
+  --svijetlo:#eef1f5;        /* slovo na krovu */
+  --svijetlo-tiho:#b4bdc9;
+  --hrast:#dfae76;           /* samo glavna akcija i oznaka izabranog */
+  --hrast-svijetli:#eabf8d;
+  --na-hrastu:#221608;
+  --greska:#a02a1e;
+  /* pisma */
+  --naslov:Ysabeau,"Gill Sans",Optima,sans-serif;
+  --slovo:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;
+  --t-sitno:14px;--t-tekst:16px;--t-veci:18px;--t-h3:clamp(24px,2.4vw,34px);--t-h2:clamp(40px,5vw,76px);--t-h1:clamp(88px,9vw,148px);
+  /* razmaci */
+  --r1:4px;--r2:8px;--r3:12px;--r4:16px;--r5:24px;--r6:40px;--r7:64px;--r8:clamp(64px,8vw,120px);
+  --rub:clamp(16px,2.8vw,48px);
+  --radijus:6px;
+  /* kretanje */
+  --izlaz:cubic-bezier(.23,1,.32,1);--brzo:.18s;--srednje:.3s;--nebo-prelaz:.7s;
+}
+[data-mjesto=more]{--nebo:#adbed8;--tekst-tih:#3b4656}[data-mjesto=planina]{--nebo:#90b0da;--tekst-tih:#2f3949}[data-mjesto=vece]{--nebo:#2c5ca0;--tekst:#fff;--tekst-tih:#dfe7f3}

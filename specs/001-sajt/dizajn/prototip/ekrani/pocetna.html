@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Okućnica, montažne kuće</title>
+<link rel="stylesheet" href="../zajednicko/osnova.css"><link rel="stylesheet" href="../tokeni.css"><link rel="stylesheet" href="kuca-dio.css"><link rel="stylesheet" href="ekrani.css">
+<script type="importmap">{"imports":{"three":"../proba/lib/three.module.min.js"}}</script>
+</head>
+<body data-strana="pocetna" data-mjesto="ravnica">
+<main id="sadrzaj">
+  <section class="spolja" id="kuca" data-dugme="Otvori Lipu" data-cilj="kuca.html" aria-label="Kuća Lipa"></section>
+  <section class="nebo" id="kuce" aria-labelledby="nk">
+    <div class="red"><h2 id="nk">Dvanaest kuća, od 48 do 168 m²</h2><p>Četiri možeš odmah da oboješ, okreneš i prođeš iznutra. Za ostale pošalji upit. Cijene su primjer, za ključ u ruke.</p></div>
+    <div class="kartice-kuca izdvojene" id="lista"></div>
+    <a class="veza" href="ponuda.html">Pogledaj svih dvanaest kuća</a>
+  </section>
+  <section class="faze" id="faze" aria-label="Faze gradnje"></section>
+  <section class="zavrsno"><h2>Napravi svoju, pa pitaj</h2><p>Izaberi naselje, boje i paket. Uz upit dobijamo tačno ono što si složio, pa odgovaramo sa pravom ponudom.</p><a class="dugme" data-prenesi="kuca.html" href="kuca.html">Otvori Lipu</a></section>
+</main>
+<script type="module">import './okvir.js'; import { KUCE } from './podaci.js'; import { kartica } from './kartica.js'; document.querySelector('#lista').innerHTML = KUCE.slice(0, 4).map((k) => kartica(k, true)).join(''); import './prvi.js'; import './faze.js'</script>
+</body></html>

@@ -1,0 +1,70 @@
+---
+import '../stil/tokeni.css'
+import '../stil/osnova.css'
+import '../stil/prvi-ekran.css'
+import '../stil/ekrani.css'
+import { type Jezik, tekst } from '../tekst'
+
+interface Props {
+  naslov: string
+  opis?: string
+  strana: 'pocetna' | 'ponuda' | 'kuca' | 'upit' | 'privatnost' | 'proba' | '404'
+  jezik?: Jezik
+  /** Oznaka pune kuće čiji se izbori prenose kroz stranicu. */
+  kuca?: string
+}
+const { naslov, opis, strana, jezik = 'me', kuca } = Astro.props
+const t = tekst(jezik)
+const indeksiraj = import.meta.env.INDEKSIRANJE === 'da' && strana !== 'proba' && strana !== '404'
+const veze = [
+  { cilj: '/kuce', ime: t.opste.kuce, za: 'ponuda' },
+  { cilj: '/#faze', ime: t.opste.faze, kratko: t.opste.fazeKratko, za: 'faze' },
+  { cilj: '/upit', ime: t.opste.upit, za: 'upit' },
+]
+---
+<!doctype html>
+<html lang={t.jezik}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    {!indeksiraj && <meta name="robots" content="noindex" />}
+    <title>{naslov}</title>
+    <meta name="description" content={opis ?? t.opste.opis} />
+    <meta name="theme-color" content="#c1cde0" />
+    <link rel="icon" href="/znak.svg" type="image/svg+xml" />
+    <link rel="preload" href="/pisma/ysabeau-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="glava" />
+  </head>
+  <body data-strana={strana} data-mjesto="ravnica" data-kuca={kuca}>
+    <a class="preskoci" href="#sadrzaj">{t.opste.preskoci}</a>
+    <header class="vrh">
+      <a class="znak" href="/">Okućnica</a>
+      <nav aria-label={t.opste.glavniMeni}>
+        {
+          veze.map((v) => (
+            <a href={v.cilj} aria-current={v.za === strana ? 'page' : undefined}>
+              {v.kratko ? (
+                <>
+                  <span class="sir">{v.ime}</span>
+                  <span class="uz">{v.kratko}</span>
+                </>
+              ) : (
+                v.ime
+              )}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+    <slot />
+    <footer class="dno">
+      <a class="znak" href="/">Okućnica</a>
+      <p>{t.opste.izmisljeno}</p>
+      <nav aria-label={t.opste.dno}>
+        <a href="/kuce">{t.opste.kuce}</a>
+        <a href="/upit">{t.opste.upit}</a>
+        <a href="/privatnost">{t.opste.privatnost}</a>
+      </nav>
+    </footer>
+  </body>
+</html>

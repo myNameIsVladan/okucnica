@@ -1,0 +1,7 @@
+Use the imagegen skill with the built-in image_gen tool. Make exactly one image, landscape 3:2, and copy it to uzorci/stolarija.png in the current folder. Touch no other file.
+
+It is a material sample photo for a paint and material picker of a house builder. Seen straight on, filling the whole frame edge to edge, evenly sharp, soft daylight from the upper left so the texture is readable, neutral white balance, real photograph, no 3D render look. No background, no hands, no text, no labels, no logos, no watermark, no vignette.
+
+Prompt: "Close-up of a sectional garage door in matt anthracite powder-coated aluminium with fine woodless smooth satin texture, two wide horizontal panels with one crisp horizontal groove in the middle, an area about 60 by 40 cm."
+
+View the result once. Print the pixel size at the end.

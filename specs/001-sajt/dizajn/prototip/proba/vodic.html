@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Vodič</title><style>body{margin:0;background:#fff}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../proba/lib/three.module.min.js"}}</script>
+<script type="module">
+// vodič za slike: osnova odozgo ili soba iz visine očiju, isti namještaj kao na sajtu
+import * as THREE from 'three'
+import { maketa } from '../ekrani/maketa.js'
+import { svjetla, KADAR } from '../ekrani/osnova3d.js'
+const q = new URLSearchParams(location.search), n = q.get('n') ?? 'osnova', W = +(q.get('w') ?? 1254), V = +(q.get('h') ?? 1254)
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, V); r.setPixelRatio(1); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.setClearColor(0xffffff); document.body.append(r.domElement)
+const s = new THREE.Scene(); s.add(await maketa(n === 'osnova' ? 1.2 : 2.62)); svjetla(s, n !== 'osnova'); let k
+if (n === 'osnova') k = KADAR()
+else { const [p, c, f, bl = .05] = { soba1: [[8.6, 5.32, 1.5], [10.9, 7.1, .85], 80], soba2: [[7.35, 10.2, 1.5], [6.75, 12.6, .85], 84], soba3: [[8.98, 11.2, 1.5], [10.7, 12.9, .8], 84], kupatilo: [[9.42, 8.55, 1.55], [10.95, 10.4, .8], 82, .4], kuhinja: [[3.2, 8.1, 1.5], [2.85, 4.2, 1.15], 66], ulaz: [[6.75, 7.1, 1.5], [6.75, 3.9, 1.15], 66] }[n]
+  k = new THREE.PerspectiveCamera(1, W / V, .05, 60); k.near = bl; k.fov = 2 * Math.atan(Math.tan(f * Math.PI / 360) / k.aspect) * 180 / Math.PI; k.position.set(p[0], p[2], -p[1]); k.lookAt(c[0], c[2], -c[1]) }
+k.aspect = W / V; k.updateProjectionMatrix(); r.render(s, k); document.title = 'gotovo'
+</script>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lipa, 130 m², Okućnica</title>
+<link rel="stylesheet" href="../zajednicko/osnova.css"><link rel="stylesheet" href="../tokeni.css"><link rel="stylesheet" href="kuca-dio.css"><link rel="stylesheet" href="ekrani.css">
+<script type="importmap">{"imports":{"three":"../proba/lib/three.module.min.js"}}</script>
+</head>
+<body data-strana="kuca" data-mjesto="ravnica">
+<main id="sadrzaj">
+  <section class="spolja" id="kuca" data-dugme="Pošalji upit" data-cilj="upit.html" aria-label="Kuća Lipa"></section>
+  <section class="unutra" id="unutra" aria-labelledby="nu">
+    <div class="red"><h2 id="nu">Kako izgleda kad uđeš</h2><p>Izaberi stil, pa skroluj od ulaza do terase. Stil možeš da promijeniš usput. <a href="#osnova">Preskoči na osnovu</a></p></div>
+    <div class="prolazak" id="prolazak"><div class="scena"><div class="platno" id="platno"></div>
+      <div class="pdok"><div class="stilovi" id="stilovi" role="group" aria-label="Stil enterijera"></div><ol class="mjesta-u-kuci" id="put"></ol></div></div></div>
+    <div class="ostale" id="ostale"></div>
+  </section>
+  <section class="osnova" id="osnova" aria-labelledby="no">
+    <div class="tlocrt" id="tlocrt"><p class="uputa">Prevuci da nagneš osnovu</p></div>
+    <div class="sobe">
+      <h2 id="no">130 m², sve u prizemlju</h2>
+      <dl class="brojke"><div><dt>spavaće sobe</dt><dd>3</dd></div><div><dt>kuća i garaža</dt><dd>98 m²</dd></div><div><dt>terasa i trijem</dt><dd>17 m²</dd></div></dl>
+      <div class="izabrana" id="soba" role="status"></div>
+      <details class="povrsine"><summary>Sve površine</summary><div id="povrsine"></div></details>
+    </div>
+  </section>
+  <section class="bijelo" id="cijena" aria-labelledby="nc">
+    <h2 id="nc">Šta ulazi u cijenu</h2>
+    <div class="ponude" id="ponude"></div>
+    <div class="nije"><h3>Nije u cijeni</h3><dl><div><dt>Temelj i ploča</dt><dd>Radi tvoj izvođač, po našem crtežu.</dd></div><div><dt>Kuhinja i namještaj</dt><dd>Biraš i kupuješ posebno.</dd></div><div><dt>Priključci na placu</dt><dd>Struja, voda i odvod do kuće.</dd></div></dl></div>
+    <p class="sitno">Primjer cijena za izmišljen brend. Pravu ponudu firma daje poslije izlaska na teren.</p>
+  </section>
+  <section class="zavrsno"><h2>Ovo je tvoja Lipa</h2><div class="moji" id="zbir"></div><p id="ukupno"></p><a class="dugme" data-prenesi="upit.html" href="upit.html">Pošalji upit</a></section>
+</main>
+<script type="module" src="kuca-strana.js"></script>
+</body></html>

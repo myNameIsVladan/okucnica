@@ -1,0 +1,25 @@
+node_modules/
+.next/
+dist/
+build/
+.vercel/
+.expo/
+__pycache__/
+.venv/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.astro/
+.playwright-cli/
+test-results/
+playwright-report/
+*.pyc
+# izvorni materijal i velike privremene slike ostaju samo na računaru
+izvor/
+specs/001-sajt/dizajn/prototip/renderi/peceno_128/
+specs/001-sajt/dizajn/prototip/renderi/sirovo/
+specs/001-sajt/dizajn/prototip/renderi/*.png
+specs/001-sajt/dizajn/prototip/renderi/*.glb
+specs/001-sajt/dizajn/prototip/renderi/prolazak_*/

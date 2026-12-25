@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Okućnica: proba realizma</title>
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<main>
+  <section class="spolja" aria-label="Kuća Lipa spolja">
+    <div class="pozornica" id="pozornica">
+      <canvas id="model" aria-label="3D model kuće Lipa, prevuci za okretanje"></canvas>
+      <img id="rezerva" alt="Kuća Lipa u naselju" src="slike/ravnica.webp">
+      <canvas id="foto" aria-hidden="true"></canvas>
+      <p class="znak">Okućnica <span>proba realizma</span></p>
+      <p class="savjet" id="savjet">Prevuci sliku da okreneš kuću</p>
+      <button class="nazad" id="nazad" hidden>Vrati na fotografiju</button>
+      <p class="stanje" id="stanje" role="status">Učitavam…</p>
+    </div>
+    <div class="izbor">
+      <h1>Lipa</h1>
+      <div class="grupe" id="grupe"></div>
+    </div>
+  </section>
+  <section class="unutra" id="unutra" aria-label="Dnevna soba u šest stilova">
+    <header><h2>Ista dnevna soba, šest stilova</h2><p>Raspored, prozori i namještaj su na istom mjestu. Izaberi tri koja idu na sajt.</p></header>
+    <div class="soba" id="soba"></div>
+    <div class="stilovi" id="stilovi" role="group" aria-label="Stil"></div>
+  </section>
+</main>
+<script type="module" src="proba.js"></script>
+</body>
+</html>

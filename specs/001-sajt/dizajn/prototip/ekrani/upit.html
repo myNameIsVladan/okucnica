@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Upit, Okućnica</title>
+<link rel="stylesheet" href="../zajednicko/osnova.css"><link rel="stylesheet" href="../tokeni.css"><link rel="stylesheet" href="kuca-dio.css"><link rel="stylesheet" href="ekrani.css">
+<script type="importmap">{"imports":{"three":"../proba/lib/three.module.min.js"}}</script>
+</head>
+<body data-strana="upit" data-mjesto="ravnica">
+<main id="sadrzaj" class="upit-strana">
+  <section class="nebo sazetak" aria-labelledby="ns"><img id="sslika" src="../proba/slike/ravnica.webp" alt=""><div><h2 id="ns">Lipa</h2><dl id="stavke"></dl><dl class="novac" id="novac"></dl><a class="veza" data-prenesi="kuca.html" href="kuca.html">Promijeni izbor</a></div></section>
+  <section class="bijelo obrazac">
+    <form id="obrazac" novalidate>
+      <h1 class="naslov-strane">Pošalji upit</h1>
+      <p class="uvod">Izbori su već upisani. Ostavi kontakt i mjesto gradnje.</p>
+      <div class="polje"><label for="ime">Ime i prezime</label><input id="ime" name="ime" autocomplete="name" required aria-describedby="ime-g"><p class="g" id="ime-g"></p></div>
+      <div class="polje"><label for="kontakt">Telefon ili mejl</label><input id="kontakt" name="kontakt" required aria-describedby="kontakt-g"><p class="g" id="kontakt-g"></p></div>
+      <div class="polje"><label for="mjesto">Gdje gradiš</label><input id="mjesto" name="mjesto" placeholder="Grad ili selo" required aria-describedby="mjesto-g"><p class="g" id="mjesto-g"></p></div>
+      <div class="polje"><label for="poruka">Poruka <span>nije obavezno</span></label><textarea id="poruka" name="poruka" rows="4"></textarea></div>
+      <p class="g velika" id="opsta" role="alert"></p>
+      <button class="dugme" id="posalji" type="submit">Pošalji upit</button>
+      <p class="sitno">Podatke koristimo samo da odgovorimo i brišemo ih poslije 90 dana. <a href="privatnost.html">Privatnost</a></p>
+      <div class="drugacije"><p>Ili pošalji isti sažetak porukom:</p><div><button type="button" class="dugme tamno" id="wa">WhatsApp</button><button type="button" class="dugme tamno" id="vb">Viber</button><button type="button" class="dugme prazan" id="kopiraj2">Kopiraj sažetak</button></div></div>
+    </form>
+    <div class="poslato" id="poslato" hidden tabindex="-1"><h1 class="naslov-strane">Upit je poslat</h1><p class="uvod" id="hvala"></p><p>Stigli su svi tvoji izbori: kuća, boje, paket i okvirna cijena.</p><a class="dugme tamno" href="ponuda.html">Pogledaj ostale kuće</a></div>
+  </section>
+</main>
+<script type="module" src="upit.js"></script>
+</body></html>

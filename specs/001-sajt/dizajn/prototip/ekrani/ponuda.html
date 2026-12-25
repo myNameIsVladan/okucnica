@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kuće, Okućnica</title>
+<link rel="stylesheet" href="../zajednicko/osnova.css"><link rel="stylesheet" href="../tokeni.css"><link rel="stylesheet" href="kuca-dio.css"><link rel="stylesheet" href="ekrani.css">
+<script type="importmap">{"imports":{"three":"../proba/lib/three.module.min.js"}}</script>
+</head>
+<body data-strana="ponuda" data-mjesto="ravnica">
+<main id="sadrzaj" class="nebo strana">
+  <h1 class="naslov-strane">Kuće</h1>
+  <p class="uvod">Cijene su primjer, za paket ključ u ruke.</p>
+  <form class="filteri" id="filteri" aria-label="Izbor kuća">
+    <fieldset><legend>Veličina</legend><div class="izbor"><label><input type="radio" name="v" value="" checked><span>Sve</span></label><label><input type="radio" name="v" value="0-70"><span>do 70 m²</span></label><label><input type="radio" name="v" value="71-110"><span>71 do 110 m²</span></label><label><input type="radio" name="v" value="111-999"><span>preko 110 m²</span></label></div></fieldset>
+    <fieldset><legend>Tip</legend><div class="izbor"><label><input type="radio" name="t" value="" checked><span>Sve</span></label><label><input type="radio" name="t" value="prizemna"><span>Prizemna</span></label><label><input type="radio" name="t" value="potkrovlje"><span>Sa potkrovljem</span></label><label><input type="radio" name="t" value="na sprat"><span>Na sprat</span></label></div></fieldset>
+    <p id="broj" role="status"></p>
+  </form>
+  <div class="kartice-kuca" id="lista"></div>
+  <div class="prazno" id="prazno" hidden><p>Nema kuće sa tim izborom.</p><button class="dugme tamno" type="button" id="ponisti">Prikaži sve kuće</button></div>
+</main>
+<script type="module" src="ponuda.js"></script>
+</body></html>
