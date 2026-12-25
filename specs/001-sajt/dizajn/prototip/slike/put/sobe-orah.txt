@@ -1,0 +1,16 @@
+Use the imagegen skill with the built-in image_gen tool. Work in the current folder and make 4 image(s) of ONE house in ONE style, landscape 3:2, one at a time. Open the needed files with view_image first. Touch no other files.
+
+REFERENCE for materials, light and realism: ../stil-orah.png, the finished living room of the same house. Walnut and stone: dark walnut wall panel behind the sofa, medium oak floor, deep green velvet-like sofa, round black coffee tables, large format beige stone, brass details, light patterned rug. The only strong colour is deep green. Elegant and darker.
+
+COMMON RULES
+Each guide PNG is a plain 3D layout and the EDIT TARGET: same camera, same perspective with straight verticals, same walls, corners, windows and doors with slim dark frames, same furniture in the same place and size. Furniture becomes beautiful real pieces with natural proportions and soft forms. Never invent extra doors, windows or furniture.
+Everything visible in more than one image is the identical object in the identical material and colour.
+Outside: lawn, clipped green hedge, tiled roofs and trees of ordinary neighbouring houses, slightly brighter than the room but not blown out. Same late afternoon sun and same exposure mood as the reference.
+Real grain, weave, joints, tiny imperfections, contact shadows, slim skirting, restrained traces of life. Full-frame camera, f/8, natural contrast, fine film-like grain. Must look like an unretouched photograph of a real, lived-in home for an architecture magazine, not a 3D render, not glossy. No people, no text, no logos, no watermark, no readable letters.
+
+1) orah-soba1.png. Guide ../vodic-soba1.png. bed with deep green velvet-like bedspread and beige linen, upholstered beige headboard, walnut bedside tables with brass lamps, medium oak floor, warm beige plaster.
+2) orah-soba2.png. Guide vodic-soba2.png. bed with dark petrol blue bedspread, walnut desk with a closed laptop, beige upholstered chair, small walnut bedside table with a brass lamp, medium oak floor.
+3) orah-soba3.png. Guide ../vodic-soba3.png. child's room: single bed with a deep green blanket, walnut low bench with storage boxes in muted green, sand, brown and cream, small walnut bedside table with a lamp, round light rug, medium oak floor.
+4) orah-kupatilo.png. Guide ../vodic-kupatilo.png. large format beige stone on walls and floor, white bath and toilet, walnut vanity with white basin, brushed brass tap, folded beige towels, light bath mat.
+
+After each image view it once next to its guide. Repeat an image at most once, only if a wall, window, door or a piece of furniture is clearly missing, added or moved. A shift of a few pixels is fine. ALWAYS copy the better attempt to the given name, never skip a file. At the end print the file names and pixel sizes.

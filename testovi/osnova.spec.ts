@@ -21,11 +21,10 @@ test('US4.2: izbor sobe otvara njenu sliku, sa makete i iz spiska', async ({ pag
   const slika = page.locator('#izabrana > :not([hidden]) .slika')
   await expect(slika).toHaveAttribute('src', /stilovi\/orah/)
   await page.locator('.oznaka[data-soba=soba2]').click()
-  await expect(slika).toHaveAttribute('src', /soba2/)
+  await expect(slika).toHaveAttribute('src', /soba2-orah/)
   await expect(slika).toHaveJSProperty('complete', true)
   const { width, height } = (await slika.boundingBox()) ?? { width: 0, height: 1 }
   expect(width / height).toBeCloseTo(1.5, 1)
-  await expect(page.locator('#izabrana > :not([hidden])')).toContainText('Slika je u stilu Hrast i lan.')
   await page.locator('.povrsine summary').click()
   await page.locator('.povrsine [data-soba=garaza]').click()
   await expect(slika).toHaveAttribute('role', 'img')

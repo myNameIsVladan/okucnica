@@ -1,0 +1,13 @@
+Use the imagegen skill with the built-in image_gen tool. Work in the current folder and make 1 image of ONE house in ONE style, landscape 3:2, one at a time. Open the needed files with view_image first. Touch no other files.
+
+REFERENCE for materials, light and realism: ../stil-orah.png, the finished living room of the same house. Walnut and stone: dark walnut wall panel behind the sofa, medium oak floor, deep green velvet-like sofa, round black coffee tables, large format beige stone, brass details, light patterned rug. The only strong colour is deep green. Elegant and darker.
+
+COMMON RULES
+Each guide PNG is a plain 3D layout and the EDIT TARGET: same camera, same perspective with straight verticals, same walls, corners, windows and doors with slim dark frames, same furniture in the same place and size. Furniture becomes beautiful real pieces with natural proportions and soft forms. Never invent extra doors, windows or furniture.
+Everything visible in more than one image is the identical object in the identical material and colour.
+Outside: lawn, clipped green hedge, tiled roofs and trees of ordinary neighbouring houses, slightly brighter than the room but not blown out. Same late afternoon sun and same exposure mood as the reference.
+Real grain, weave, joints, tiny imperfections, contact shadows, slim skirting, restrained traces of life. Full-frame camera, f/8, natural contrast, fine film-like grain. Must look like an unretouched photograph of a real, lived-in home for an architecture magazine, not a 3D render, not glossy. No people, no text, no logos, no watermark, no readable letters.
+
+1) orah-hodnik.png. Guide ../vodic-ulaz.png: the entrance hall looking at the front door from inside. ../soba-ulaz.png shows the same hall in another style, only as help for geometry. tall cabinets in dark walnut veneer at the left, solid walnut front door with black handle, beige stone floor tiles, warm beige plaster, walnut floating bench, one dark green coat on a brass hook, dark doormat.
+
+After each image view it once next to its guide. Repeat an image at most once, only if a wall, window, door or a piece of furniture is clearly missing, added or moved. A shift of a few pixels is fine. ALWAYS copy the better attempt to the given name, never skip a file. At the end print the file names and pixel sizes.

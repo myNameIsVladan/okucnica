@@ -1,0 +1,16 @@
+Use the imagegen skill with the built-in image_gen tool. Work in the current folder and make 4 image(s) of ONE house in ONE style, landscape 3:2, one at a time. Open the needed files with view_image first. Touch no other files.
+
+REFERENCE for materials, light and realism: ../stil-gradski.png, the finished living room of the same house. Urban graphite: fine grey microcement wall, dark smoked oak floor, low charcoal sofa with one burnt orange part, black steel and smoked glass tables, black track lights, concrete coloured rug. The only strong colour is burnt orange.
+
+COMMON RULES
+Each guide PNG is a plain 3D layout and the EDIT TARGET: same camera, same perspective with straight verticals, same walls, corners, windows and doors with slim dark frames, same furniture in the same place and size. Furniture becomes beautiful real pieces with natural proportions and soft forms. Never invent extra doors, windows or furniture.
+Everything visible in more than one image is the identical object in the identical material and colour.
+Outside: lawn, clipped green hedge, tiled roofs and trees of ordinary neighbouring houses, slightly brighter than the room but not blown out. Same late afternoon sun and same exposure mood as the reference.
+Real grain, weave, joints, tiny imperfections, contact shadows, slim skirting, restrained traces of life. Full-frame camera, f/8, natural contrast, fine film-like grain. Must look like an unretouched photograph of a real, lived-in home for an architecture magazine, not a 3D render, not glossy. No people, no text, no logos, no watermark, no readable letters.
+
+1) gradski-soba1.png. Guide ../vodic-soba1.png. bed with charcoal bedspread, light grey linen and one burnt orange cushion, graphite upholstered headboard, black bedside tables with small lamps, dark smoked oak floor, grey microcement wall behind the bed.
+2) gradski-soba2.png. Guide vodic-soba2.png. bed with slate blue-grey bedspread, black steel desk with dark oak top and a closed laptop, grey upholstered chair, small black bedside table with a lamp, dark smoked oak floor.
+3) gradski-soba3.png. Guide ../vodic-soba3.png. child's room: single bed with a burnt orange blanket, dark oak low bench with storage boxes in grey, orange, slate and white, small bedside table with a lamp, round grey rug, dark smoked oak floor, light grey walls.
+4) gradski-kupatilo.png. Guide ../vodic-kupatilo.png. grey microcement walls, mid grey floor tiles, white bath and toilet, black vanity front with white basin, matt black tap, folded light grey towels, light bath mat.
+
+After each image view it once next to its guide. Repeat an image at most once, only if a wall, window, door or a piece of furniture is clearly missing, added or moved. A shift of a few pixels is fine. ALWAYS copy the better attempt to the given name, never skip a file. At the end print the file names and pixel sizes.

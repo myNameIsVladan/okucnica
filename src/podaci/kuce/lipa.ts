@@ -1,4 +1,6 @@
-import type { PunaKuca } from '../tipovi'
+import type { PunaKuca, Stil } from '../tipovi'
+
+const STILOVI: Stil[] = ['hrast', 'orah', 'gradski']
 
 // Cijene su primjer za izmišljen brend. Mjere su iz našeg 3D modela.
 export const lipa: PunaKuca = {
@@ -10,7 +12,7 @@ export const lipa: PunaKuca = {
     krov: {},
     stolarija: { orah: 1400 },
   },
-  stilovi: ['hrast', 'orah', 'gradski'],
+  stilovi: STILOVI,
   bruto: 130.1,
   prostorije: [
     { oznaka: 'ulaz', zona: 'ulaz', dijelovi: [[5.84, 7.75, 3.85, 5.95]] },
@@ -92,11 +94,12 @@ export const lipa: PunaKuca = {
     },
   },
   slikeSoba: {
-    ulaz: ['hrast'],
-    kuhinja: ['hrast'],
-    soba1: ['hrast'],
-    soba2: ['hrast'],
-    soba3: ['hrast'],
-    kupatilo: ['hrast'],
+    ulaz: STILOVI,
+    kuhinja: STILOVI,
+    soba1: STILOVI,
+    soba2: STILOVI,
+    soba3: STILOVI,
+    kupatilo: STILOVI,
+    terasa: STILOVI,
   },
 }

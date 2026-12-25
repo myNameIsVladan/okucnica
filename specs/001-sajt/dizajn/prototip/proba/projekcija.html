@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>Projekcija</title><style>body{margin:0;background:#111}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../proba/lib/three.module.min.js"}}</script>
+<script type="module">
+// proba: kamera se kreće kroz oblik kuće, a na njega su projektovane fotografije svih pet mjesta. window.kadar(t), t od 0 do 4
+import * as THREE from 'three'
+import { enterijer, kamera, PUT } from './enterijer.js'
+const q = new URLSearchParams(location.search), W = +(q.get('w') ?? 1280), V = +(q.get('h') ?? 720), stil = q.get('stil') ?? 'hrast', IME = Object.keys(PUT), N = IME.length, D = 2048
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, V); r.setPixelRatio(1); r.outputColorSpace = THREE.LinearSRGBColorSpace; document.body.append(r.domElement)
+const s = await enterijer(), ucitaj = new THREE.TextureLoader()
+const nebo = new THREE.Mesh(new THREE.SphereGeometry(60, 40, 24), new THREE.MeshBasicMaterial({ side: THREE.BackSide, color: '#cfe0ee' })); s.add(nebo)
+const foto = await Promise.all(IME.map((n) => ucitaj.loadAsync(`../zajednicko/slike/put/${stil}-${n}.webp`))); for (const f of foto) { f.anisotropy = 8; f.colorSpace = THREE.NoColorSpace }
+const kam = IME.map((n) => kamera(PUT[n], 16 / 9)), stakla = []
+s.traverse((e) => { if (e.isMesh && e.material.transparent) stakla.push(e) }); for (const e of stakla) e.visible = false
+const dub = kam.map((k) => { const t = new THREE.WebGLRenderTarget(D, Math.round(D * 9 / 16), { depthTexture: new THREE.DepthTexture(D, Math.round(D * 9 / 16), THREE.FloatType) }); r.setRenderTarget(t); r.render(s, k); return t }); r.setRenderTarget(null)
+const u = { foto: { value: foto }, dub: { value: dub.map((d) => d.depthTexture) }, M: { value: kam.map((k) => new THREE.Matrix4().multiplyMatrices(k.projectionMatrix, k.matrixWorldInverse)) }, oko: { value: kam.map((k) => k.position) }, tezina: { value: IME.map(() => 0) } }
+const uzmi = IME.map((_, i) => `{ vec4 c = M[${i}] * vec4(P, 1.); if (c.w > .06) { vec3 n = c.xyz / c.w * .5 + .5; vec2 rub = min(n.xy, 1. - n.xy); if (min(rub.x, rub.y) > 0.) {
+  float z = lin(n.z), v = 0., skok = 0.; for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) { float d = lin(texture2D(dub[${i}], n.xy + vec2(float(a), float(b)) * 2.2 / ${D}.).r); v += step(z - .012 - z * .006, d) / 9.; }
+  float ugao = abs(dot(No, normalize(oko[${i}] - P))); float w = smoothstep(.5, 1., v) * smoothstep(.02, .3, ugao) * smoothstep(0., .04, min(rub.x, rub.y)); w *= tezina[${i}] + .004 * ugao / (1. + z); boja += texture2D(foto[${i}], n.xy).rgb * w; zbir += w; } } }`).join('\n')
+s.traverse((e) => { if (!e.isMesh) return; const b = e.material.color ?? new THREE.Color('#b98a58'); e.material = new THREE.ShaderMaterial({ side: e === nebo ? THREE.BackSide : THREE.FrontSide, uniforms: { ...u, osnova: { value: b.clone().convertLinearToSRGB().multiplyScalar(.62) } },
+  vertexShader: 'varying vec3 P; void main(){ vec4 w = modelMatrix * vec4(position, 1.); P = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+  fragmentShader: `varying vec3 P; uniform sampler2D foto[${N}], dub[${N}]; uniform mat4 M[${N}]; uniform vec3 oko[${N}]; uniform float tezina[${N}]; uniform vec3 osnova; float lin(float d){ return .05 * 90. / (90. - d * 89.95); }
+  void main(){ vec3 No = normalize(cross(dFdx(P), dFdy(P))), boja = vec3(0.); float zbir = 0.; ${uzmi} gl_FragColor = vec4(zbir > .00002 ? boja / zbir : osnova, 1.); }` }) })
+const blago = (x) => x * x * (3 - 2 * x), L = (a, b, t) => a + (b - a) * t
+window.kadar = (t) => { const i = Math.min(N - 2, Math.floor(t)), x = blago(t - i), a = PUT[IME[i]], b = PUT[IME[i + 1]], k = kam[i].clone(); k.position.lerpVectors(kam[i].position, kam[i + 1].position, x); k.quaternion.slerpQuaternions(kam[i].quaternion, kam[i + 1].quaternion, x); k.aspect = W / V; const f = L(a[2], b[2], x); k.fov = 2 * Math.atan(Math.tan(f * Math.PI / 360) * V / W) * 180 / Math.PI; k.updateProjectionMatrix(); k.updateMatrixWorld()
+  u.tezina.value = IME.map((_, j) => j === i ? 1 - blago(Math.min(1, x * 1.15)) : j === i + 1 ? blago(Math.max(0, x * 1.15 - .15)) : 0); r.render(s, k) }
+window.kadar(+(q.get('t') ?? 0)); document.title = 'gotovo'
+</script>

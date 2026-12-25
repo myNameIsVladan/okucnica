@@ -50,6 +50,7 @@ Sajt je skup gotovih stranica sa jednim serverskim poslom: slanjem upita. Protot
 | O14 | Slika kuće u boji za upit pravi se na samoj stranici upita *(2026-12-25)* | radi i kad se upit otvori iz podijeljenog linka | prenos kroz memoriju pregledača |
 | O15 | `build.format: 'preserve'` *(2026-12-25)* | uz `file` je folder `/kuce/` zaklanjao stranicu `/kuce`, pa je server javljao da je nema | posebna adresa za ponudu |
 | O16 | 3D osnova je mreža na koju se projektuje slika makete *(2026-12-25)* | u miru izgleda isto kao fotografija, a ipak se naginje; naginjanje je ograničeno na 17° jer se dalje vide strane kojih na slici nema | obični 3D materijali, izgledali su kao crtež |
+| O17 | Prolazak ima pet kadrova na jednoj putanji; isti kadar je kraj jednog i početak sljedećeg klipa *(2026-12-25)* | slike i video dijele isti materijal, pa se video samo doda preko; stil se mijenja bez promjene mjesta | posebne slike za rezervu i posebni kadrovi za video |
 
 Obrazloženja i izvori: `istrazivanje.md`.
 

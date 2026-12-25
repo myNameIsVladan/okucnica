@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Vodič za prolazak</title><style>body{margin:0}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../proba/lib/three.module.min.js"}}</script>
+<script type="module">
+// vodič za slike i video prolaska: pet mjesta na jednoj putanji; isti kadar je kraj jednog i početak sljedećeg klipa
+import * as THREE from 'three'
+import { enterijer, kamera, PUT } from './enterijer.js'
+const q = new URLSearchParams(location.search), W = +(q.get('w') ?? 1536), V = +(q.get('h') ?? 864)
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, V); r.setPixelRatio(1); r.setClearColor(0xdfe9f2); document.body.append(r.domElement)
+const s = await enterijer(); s.add(new THREE.HemisphereLight(0xffffff, 0xd8cfc2, 2.6)); const su = new THREE.DirectionalLight(0xfff0dc, .9); su.position.set(-6, 8, -14); s.add(su)
+r.render(s, kamera(q.get('k') ? JSON.parse(q.get('k')) : PUT[q.get('n') ?? 'ulaz'], W / V)); document.title = 'gotovo'
+</script>

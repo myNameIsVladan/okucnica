@@ -1,6 +1,7 @@
 ---
 import { slikaSobe } from '../kuca/slike'
 import { kartica } from '../podaci/kartice'
+import { PUT } from '../podaci/prolazak'
 import type { PunaKuca, Zona } from '../podaci/tipovi'
 import { podrazumijevano } from '../racun/link'
 import { isjecakSobe, naSlici, natpis } from '../racun/pogled'
@@ -91,6 +92,11 @@ const isjecak = (s: (typeof mjesta)[number]) => {
               </p>
               <p>
                 {opis.sobe[s.oznaka]} <span class="drugi-stil" hidden />
+                {PUT.some((m) => m.mjesto === s.oznaka) && (
+                  <a class="veza" href="#unutra" data-prolaz={s.oznaka}>
+                    {t.prolazak.prodji}
+                  </a>
+                )}
               </p>
             </div>
           )

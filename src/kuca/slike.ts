@@ -9,3 +9,9 @@ export function slikaSobe(kuca: PunaKuca, oznaka: string, stil: Stil): { src: st
   const s = ima.includes(stil) ? stil : ima[0]
   return { src: `${put}/sobe/${oznaka}-${s}-900.webp`, stil: s }
 }
+
+/** Kadar sa puta kroz kuću, za telefon i za računar. */
+export function slikaPuta(kuca: PunaKuca, mjesto: string, stil: Stil) {
+  const put = `/media/${kuca.oznaka}/prolazak/${mjesto}-${stil}`
+  return { src: `${put}.webp`, srcset: `${put}-1100.webp 1100w, ${put}.webp 1672w` }
+}

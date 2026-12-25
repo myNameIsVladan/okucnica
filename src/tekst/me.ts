@@ -86,6 +86,21 @@ export const me = {
     slikaSobe: '{soba}, stil {stil}',
     drugiStil: 'Slika je u stilu {stil}.',
   },
+  prolazak: {
+    naslov: 'Kako izgleda kad uđeš',
+    uputa: 'Izaberi stil, pa skroluj od ulaza do terase. Stil možeš da promijeniš usput.',
+    uputaMirno: 'Izaberi stil i pogledaj kuću od ulaza do terase.',
+    preskoci: 'Preskoči na osnovu',
+    prodji: 'Prođi kroz kuću',
+    stil: 'Stil enterijera',
+    mjesta: {
+      ulaz: 'Ulaz',
+      kuhinja: 'Kuhinja',
+      trpeza: 'Trpeza',
+      dnevna: 'Dnevna soba',
+      terasa: 'Terasa',
+    } as Record<string, string>,
+  },
   stil: { hrast: 'Hrast i lan', orah: 'Orah i kamen', gradski: 'Gradski' },
   tip: { prizemna: 'prizemna', potkrovlje: 'sa potkrovljem', sprat: 'na sprat' },
   prvi: {
