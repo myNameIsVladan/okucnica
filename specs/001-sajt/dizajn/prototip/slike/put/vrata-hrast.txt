@@ -1,0 +1,12 @@
+Napravi jednu fotorealističnu fotografiju enterijera i sačuvaj je kao hrast-vrata.png u ovom folderu, 1672x941. Pravi je alatom za slike; ne crtaj je kodom.
+
+Slike u prilogu, redom:
+1. vodic-vrata.png: grub 3D prikaz iste kuće iz tačne tačke gledanja. Kadar, perspektiva i položaj svega (zid lijevo, kauč, stakleni zid sa crnim okvirima, zavjesa desno, stub, sto i stolice na terasi) moraju da se poklope sa njim.
+2. hrast-dnevna.png: ista soba, par koraka ranije. Odavde uzmi kauč, zid i sliku, zavjese, pod, tepih, boje i svjetlo.
+3. hrast-terasa.png: terasa u koju se ulazi. Odavde uzmi sto, stolice, saksije, drveni plafon, stub, živicu, kuće u komšiluku i nebo.
+
+Jedina razlika od vodiča: desno krilo kliznih vrata je potpuno otvoreno. Njegovo staklo je pomjereno ulijevo, iza srednjeg krila, pa je desni otvor od drugog crnog stuba do zavjese prazan i kroz njega može da se izađe na terasu. Donja šina je u ravni poda. Pogled kroz otvor je oštar i bez odsjaja.
+
+Nema drugih vrata ni prozora: desno od zavjese je samo ravan zid. Bez ljudi, teksta, logotipa i vodenog žiga. Izgleda kao fotografija iz časopisa o kućama, snimljena u kasno popodne.
+
+Uporedi rezultat sa vodičem. Ako se položaj zida, vrata ili namještaja vidno razlikuje ili otvor nije prazan, ponovi najviše jednom i sačuvaj bolji pokušaj. Pomak od nekoliko piksela je u redu.

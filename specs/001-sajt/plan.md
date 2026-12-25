@@ -40,7 +40,7 @@ Sajt je skup gotovih stranica sa jednim serverskim poslom: slanjem upita. Protot
 | O4 | Adresa `okucnica.vladandjurovic.com` | brend je izmišljen, pa ime u adresi nikoga ne otkriva; svoj domen se dodaje kasnije | `demo.…/okucnica`: ta putanja već pripada drugoj aplikaciji |
 | O5 | Mejl preko Resenda, bez baze | domen je već potvrđen; ne čuvamo više nego što treba | baza upita: nepotrebna za demo |
 | O6 | Izbori u adresi stranice | isti link otvara istu kuću; radi i pri prelasku na drugu stranicu | nalog ili čuvanje na serveru |
-| O7 | Prolazak: video sa gustim ključnim kadrovima, vođen skrolom; slike kao rezerva | jedan fajl po dijelu puta; pretapanje slika radi i bez videa | niz od stotina slika; crtanje videa na platnu, jer Safari tu ima poznate greške |
+| O7 | Prolazak: video sa gustim ključnim kadrovima, vođen skrolom; slike kao rezerva | jedan fajl po stilu, svako mjesto ima svoju sekundu u podacima kuće; pretapanje slika radi i bez videa | niz od stotina slika; crtanje videa na platnu, jer Safari tu ima poznate greške |
 | O8 | Brisanje upita poslije 90 dana: Resend ih čuva 30 dana, a pristigle briše kratka skripta u Gmailu | ispunjava NFR-004 bez baze | ručno brisanje: lako se zaboravi |
 | O9 | Realistična slika preko 3D osnove | prihvaćeno u dizajnu; isti postupak za sve četiri kuće | čist 3D: manje realno |
 | O10 | three 0.180 umjesto 0.188 *(2026-12-25, tokom gradnje)* | svjetlo 3D kuće je izmjereno prema fotografiji na 0.180; novija verzija drugačije računa nebo i mijenja odobreni izgled | novo podešavanje svih materijala |
@@ -50,7 +50,7 @@ Sajt je skup gotovih stranica sa jednim serverskim poslom: slanjem upita. Protot
 | O14 | Slika kuće u boji za upit pravi se na samoj stranici upita *(2026-12-25)* | radi i kad se upit otvori iz podijeljenog linka | prenos kroz memoriju pregledača |
 | O15 | `build.format: 'preserve'` *(2026-12-25)* | uz `file` je folder `/kuce/` zaklanjao stranicu `/kuce`, pa je server javljao da je nema | posebna adresa za ponudu |
 | O16 | 3D osnova je mreža na koju se projektuje slika makete *(2026-12-25)* | u miru izgleda isto kao fotografija, a ipak se naginje; naginjanje je ograničeno na 17° jer se dalje vide strane kojih na slici nema | obični 3D materijali, izgledali su kao crtež |
-| O17 | Prolazak ima pet kadrova na jednoj putanji; isti kadar je kraj jednog i početak sljedećeg klipa *(2026-12-25)* | slike i video dijele isti materijal, pa se video samo doda preko; stil se mijenja bez promjene mjesta | posebne slike za rezervu i posebni kadrovi za video |
+| O17 | Prolazak ima pet kadrova na jednoj putanji; svi su ključni kadrovi jednog Kling klipa od 16 s, uz šesti pomoćni kadar pred kliznim vratima *(2026-12-25)* | slike i video dijele isti materijal, pa se video samo doda preko; stil se mijenja bez promjene mjesta | posebne slike za rezervu i posebni kadrovi za video |
 
 Obrazloženja i izvori: `istrazivanje.md`.
 
@@ -92,7 +92,7 @@ montazne-kuce-2/
 | 7. Engleski (US7) i kvalitet | prevod, brzina, pristupačnost | pregled prevoda |
 | 8. Objava | adresa sa `noindex` | posebno „da“ za DNS, Caddy i objavu |
 
-**Video:** Lipa ima četiri dijela puta (ulaz → kuhinja → trpeza → dnevna → terasa) u tri stila, dakle 12 klipova. Tri ostale kuće imaju po jedan prolazak, dakle još do 12. Ukupno je do 24 klipa od 5 sekundi, ne računajući ponavljanja; koncept je brojao 7 prolazaka, a ne klipova. Faze gradnje ostaju slike. Cijena se računa tek poslije probnog klipa i ide Vladanu na odobrenje.
+**Video:** jedan prolazak je jedan klip od 16 s (ulaz → kuhinja → trpeza → dnevna → terasa), 240 kredita. Lipa ima tri prolaska, po jedan za stil, i napravljeni su 2026-12-25 od postojećih kredita. Tri ostale kuće imaju po jedan, ukupno oko 720 kredita bez ponavljanja; kupovina ide Vladanu na odobrenje. Faze gradnje ostaju slike.
 
 ## Okruženja i isporuka
 - **Lokalno:** `pnpm dev`. Upit se lokalno ne šalje, nego ispisuje u konzoli.

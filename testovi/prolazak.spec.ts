@@ -90,3 +90,40 @@ test('bez skripte se vidi pet mjesta i četiri sobe', async ({ browser, baseURL 
   await expect(page.locator('.pdok')).toBeHidden()
   await c.close()
 })
+
+test('US3.2: film prolaska prati skrol naprijed i nazad', async ({ page }) => {
+  await page.goto('/kuce/lipa')
+  const film = page.locator('#prolazak video')
+  const vrijeme = () => film.evaluate((v: HTMLVideoElement) => v.currentTime)
+  await idiNa(page, 0.3)
+  await expect(page.locator('#prolazak')).toHaveClass(/film/, { timeout: 15000 })
+  await expect.poll(vrijeme).toBeLessThan(0.1)
+  await idiNa(page, 3.3)
+  await expect.poll(vrijeme).toBeGreaterThan(9)
+  const dnevna = await vrijeme()
+  await idiNa(page, 1.3)
+  await expect.poll(vrijeme).toBeLessThan(dnevna - 3)
+})
+
+test('US3.2: kad film ne stigne, prolazak radi sa slikama', async ({ page }) => {
+  await page.route('**/*.mp4', (r) => r.abort())
+  await page.goto('/kuce/lipa')
+  await idiNa(page, 2.4)
+  await expect(mjesto(page)).toHaveText('Trpeza')
+  await expect(page.locator('#prolazak video')).toHaveCount(0)
+  await expect(page.locator('#prolazak')).not.toHaveClass(/film/)
+  await expect.poll(() => kadar(page).evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0)
+})
+
+test('US3.3: promjena stila mijenja film, a mjesto ostaje', async ({ page }) => {
+  await page.goto('/kuce/lipa')
+  await idiNa(page, 3.3)
+  const film = page.locator('#prolazak video')
+  for (const [ime, fajl] of [['Orah i kamen', /orah/]] as const) {
+    await page.locator('#prolazak').getByRole('button', { name: ime }).click()
+    await expect(film).toHaveAttribute('src', fajl)
+    await expect(page.locator('#prolazak')).toHaveClass(/film/, { timeout: 15000 })
+    await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(7)
+    await expect(mjesto(page)).toHaveText('Dnevna soba')
+  }
+})

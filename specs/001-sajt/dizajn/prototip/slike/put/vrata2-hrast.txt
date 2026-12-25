@@ -1,0 +1,6 @@
+Prepravi fotografiju hrast-vrata.png (prva slika u prilogu) i sačuvaj je preko istog imena, 1672x941. Koristi alat za slike; ne crtaj kodom. Sve što nije nabrojano ostaje potpuno isto: kadar, vrata, terasa, kauč, desna zavjesa, svjetlo.
+
+Izmjene, po uzoru na istu sobu na hrast-dnevna.png (druga slika) i na raspored iz vodic-vrata.png (treća slika):
+1. Lijevo od crnog okvira vrata, između vrata i zidne obloge, visi skupljena uska zavjesa od plafona do kauča, ista tkanina kao desna. Na vodiču je to bež traka lijevo od okvira.
+
+Ako prvi pokušaj ispuni nabrojano, stani. Ponovi najviše jednom i sačuvaj bolji.

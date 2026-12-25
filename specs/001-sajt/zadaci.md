@@ -80,9 +80,9 @@ Poslije svakog zadatka prolaze `pnpm provjeri` (Biome, tipovi, Vitest) i `pnpm b
 - [X] T037 [P] [US3] `testovi/prolazak.spec.ts`: smjer, naziv prostorije, stil zadržava mjesto, preskakanje, bez videa
 - [X] T038 [US3] Slike svih soba u sva tri stila iz istih vodiča, izmjereno poklapanje (FR-011, FR-014, NFR-003). Pet mjesta i pet soba u tri stila, 2026-12-25; soba 2 ponovljena prema novoj osnovi
 - [X] T039 [US3] `src/dijelovi/Prolazak.astro` i `src/kuca/prolazak.ts` sa slikama koje se pretapaju (FR-012, FR-013, FR-015)
-- [ ] T040 [US3] Pregled probnog Kling klipa; obračun kredita → **Vladan odobrava količinu i cijenu**
-- [ ] T041 [US3] Početni i krajnji kadrovi i tekst za 12 klipova; Vladan pokreće
-- [ ] T042 [US3] `izrada/video.mjs` (ključni kadrovi, telefon do 2 MB) i zamjena slika videom (FR-024)
+- [X] T040 [US3] Pregled probnog Kling klipa; obračun kredita (15 po sekundi). Vladan dao budžet od 20 €; za Lipu je bilo dovoljno postojećih kredita, bez kupovine
+- [X] T041 [US3] Ključni kadrovi i tekst; umjesto 12 klipova od 5 s po jedan klip od 16 s za stil (Hrast i lan iz tri dijela)
+- [ ] T042 [US3] `izrada/video.mjs` (ključni kadrovi, telefon do 2 MB) i zamjena slika videom (FR-024). Hrast i lan i Orah i kamen su gotovi; Gradski je napravljen na Klingu, čeka preuzimanje, pa upis vremena u `lipa.ts` i u test promjene stila
 
 **Kontrolna tačka:** prolazak radi u sva tri stila, sa videom ili bez njega.
 

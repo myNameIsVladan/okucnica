@@ -1,9 +1,11 @@
 import type { PunaKuca, Stil } from '../podaci/tipovi'
+import { vrijemeFilma } from '../racun/film'
 import { popuni, tekstStranice } from '../tekst'
 import type { StanjeIzbora } from './izbori'
 import { MIRNO } from './kretanje'
 import { izmedju, vodiSkrol } from './skrol'
-import { slikaPuta, slikaSobe } from './slike'
+import { vodiVideo } from './skrol-video'
+import { filmPuta, slikaPuta, slikaSobe } from './slike'
 
 /** Udio svakog mjesta u kojem se već pojavljuje sljedeće. */
 const PRETAPANJE = 0.16
@@ -23,6 +25,7 @@ export function pokreniProlazak(kuca: PunaKuca, izbori: StanjeIzbora) {
   const sobe = document.querySelectorAll<HTMLElement>('#unutra .ostale [data-soba]')
   const stilovi = dio.querySelectorAll<HTMLButtonElement>('[data-stil]')
   let sada = 0
+  let film: ReturnType<typeof pokreniFilm> | null = null
 
   /** Stari stil ostaje preko novog dok nova slika ne stigne, pa izblijedi; nema praznog kadra. */
   async function zamijeni(img: HTMLImageElement, nova: { src: string; srcset?: string }, alt: string, vidi: boolean) {
@@ -44,6 +47,7 @@ export function pokreniProlazak(kuca: PunaKuca, izbori: StanjeIzbora) {
 
   izbori.prati(({ stil }, promijenjeno) => {
     if (promijenjeno && promijenjeno !== 'stil') return
+    film?.stil(stil)
     for (const d of stilovi) d.setAttribute('aria-pressed', String(d.dataset.stil === stil))
     const opis = (soba: string, s: Stil) => popuni(t.osnova.slikaSobe, { soba, stil: t.stil[s] })
     for (const [i, { oznaka, slika }] of mjesta.entries())
@@ -61,9 +65,11 @@ export function pokreniProlazak(kuca: PunaKuca, izbori: StanjeIzbora) {
   })
   for (const d of stilovi) d.addEventListener('click', () => izbori.postavi('stil', d.dataset.stil as Stil))
   if (MIRNO) return
+  film = pokreniFilm(kuca, dio, izbori.stanje.stil)
 
   const { idiNa } = vodiSkrol(dio, dio.querySelectorAll<HTMLButtonElement>('#put button'), (x, n) => {
     sada = n
+    film?.postavi(x)
     for (const [i, { okvir }] of mjesta.entries()) {
       // učitava se samo trenutno i sljedeće mjesto
       if (i <= n + 1) okvir.classList.add('moze')
@@ -83,4 +89,73 @@ export function pokreniProlazak(kuca: PunaKuca, izbori: StanjeIzbora) {
     e.preventDefault()
     idiNa(i)
   })
+}
+
+/**
+ * Film prolaska ide preko slika tek kad je spreman. Ako ga za stil nema, ne stigne ili posjetilac štedi
+ * podatke, ostaju slike.
+ */
+function pokreniFilm(kuca: PunaKuca, dio: HTMLElement, prvi: Stil) {
+  const veza = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+  const platno = dio.querySelector<HTMLElement>('.platno')
+  let stil = prvi
+  let mjesto = 0
+  let blizu = false
+  let sada: { video: HTMLVideoElement; vodic: ReturnType<typeof vodiVideo>; vremena: readonly number[] } | null = null
+
+  const postavi = () => {
+    if (!sada?.video.duration) return
+    sada.vodic.postavi(vrijemeFilma(mjesto, sada.vremena) / sada.video.duration)
+  }
+  const skloni = () => {
+    dio.classList.remove('film')
+    sada?.video.remove()
+    sada = null
+  }
+  function ucitaj() {
+    const vremena = kuca.film[stil]
+    skloni()
+    if (!vremena || !blizu || !platno || veza?.saveData) return
+    const video = document.createElement('video')
+    const ovaj = { video, vodic: vodiVideo(video), vremena }
+    sada = ovaj
+    video.setAttribute('aria-hidden', 'true')
+    video.tabIndex = -1
+    video.addEventListener('error', () => sada === ovaj && skloni())
+    video.addEventListener(
+      'loadeddata',
+      async () => {
+        await ovaj.vodic.pripremi()
+        if (sada !== ovaj) return
+        // film se pokaže tek kad stoji na pravom mjestu
+        video.addEventListener('seeked', () => sada === ovaj && dio.classList.add('film'), { once: true })
+        video.currentTime = vrijemeFilma(mjesto, vremena) + 0.001
+        postavi()
+      },
+      { once: true },
+    )
+    video.src = filmPuta(kuca, stil, matchMedia('(max-width: 760px) and (orientation: portrait)').matches)
+    platno.append(video)
+  }
+  new IntersectionObserver(
+    (e, posmatrac) => {
+      if (!e.some((x) => x.isIntersecting)) return
+      posmatrac.disconnect()
+      blizu = true
+      ucitaj()
+    },
+    { rootMargin: '50% 0px' },
+  ).observe(dio)
+
+  return {
+    postavi(t: number) {
+      mjesto = t
+      postavi()
+    },
+    stil(novi: Stil) {
+      if (novi === stil) return
+      stil = novi
+      ucitaj()
+    },
+  }
 }

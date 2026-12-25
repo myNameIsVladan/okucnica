@@ -1,26 +1,31 @@
 # Klipovi za prolazak kroz Lipu
 
-Četiri dijela puta u tri stila, dakle 12 klipova od 5 s. Krajnji kadar jednog klipa je početni kadar sljedećeg. Podešavanja i zabrane su iste kao u `kling-proba/uputstvo.md`. **Kreću tek kad proba uspije i kad Vladan odobri količinu kredita i cijenu.**
+Kling 4.0, Keyframes, 1080p, bez zvuka, jedan izlaz. Kadrovi su u `specs/001-sajt/dizajn/prototip/slike/put/` kao `<stil>-<mjesto>.png`, a stil je `hrast`, `orah` ili `gradski`.
 
-Kadrovi su u `specs/001-sajt/dizajn/prototip/slike/put/` kao `<stil>-<mjesto>.png`, a stil je `hrast`, `orah` ili `gradski`. Gotov klip se čuva kao `<stil>-<broj>.mp4`.
+**Provjeren način:** jedan klip od 16 s sa šest ključnih kadrova: ulaz, kuhinja, trpeza, dnevna, **vrata**, terasa. „Vrata“ nijesu mjesto na sajtu, nego pomoćni kadar pred otvorenim kliznim vratima. Bez njega je Kling na zidu desno od zavjese izmislio druga vrata.
 
-| Broj | Od | Do | Kretanje (druga rečenica teksta) |
+> Single continuous shot, no cuts. Interior of a small modern house. The camera walks slowly at eye level from the entrance toward the kitchen with the window above the sink, turns smoothly right to the dining table, then on to the living room with the sofa, then straight forward past the sofa toward the only glass sliding door between the two curtains. The right glass panel is slid open. The camera goes through that opening and stops on the covered terrace, looking at the round table and the garden. The wall right of the curtain is a plain solid wall with no other door. Smooth stabilized gimbal movement, constant slow speed, level horizon, straight verticals, wide lens. Walls, furniture, cabinets and curtains stay fixed and keep their exact shape and material. No people, no text, no morphing, no new objects, no second door. Warm late afternoon sunlight, steady exposure. Photorealistic footage. Silent.
+
+Preuzimanje: Download → uključiti **Remove Watermark** (dio paketa) → Video. Ako MP4 ne stigne, probati MOV.
+
+## Napravljeno 2026-12-25 (postojeći krediti, bez kupovine)
+
+| Klip | Trajanje | Kredita | Fajl u `izvor/kling/` |
 |---|---|---|---|
-| 1 | ulaz | kuhinja | The camera walks slowly forward about three metres at eye level from the entrance toward the dining table while panning smoothly to the left, until it faces the kitchen with the window above the sink. |
-| 2 | kuhinja | trpeza | The camera steps slowly back about one metre while panning smoothly to the right, until it faces the dining table in the glazed bay. |
-| 3 | trpeza | dnevna | The camera drifts slowly back and to the right about one and a half metres while panning to the right, until the whole living room with the sofa, the picture and the terrace door is in view. |
-| 4 | dnevna | terasa | The camera walks slowly forward about four metres past the coffee tables, through the open sliding door, and stops on the threshold looking at the covered terrace and the garden. |
+| Hrast, ulaz do kuhinje (proba) | 5 s | 75 | `hrast-ulaz-kuhinja-5s.mov` |
+| Hrast, kuhinja do terase | 12 s | 180 | `hrast-kuhinja-terasa-12s.mp4` (koristi se samo do dnevne) |
+| Hrast, dnevna, vrata, terasa | 5 s | 75 | `hrast-dnevna-vrata-terasa-5s.mp4` |
+| Orah i kamen, cijeli put | 16 s | 240 | `orah-ceo-16s.mp4` |
+| Gradski, cijeli put | 16 s | 240 | `gradski-ceo-16s.mp4` (napravljen na Klingu, **još nije preuzet**) |
 
-Ostatak teksta je isti za sve:
+Ukupno 810 od 826 kredita, ostalo 16. Cijena je 15 kredita po sekundi, dakle 240 po stilu kuće.
 
-> Single continuous shot, no cuts. Interior of a small modern house. **[kretanje]** Smooth stabilized gimbal movement, constant slow speed, level horizon, straight verticals, wide lens. Walls, furniture, lamps, curtains and cabinets stay fixed and keep their exact shape and material. Warm late afternoon sunlight, steady exposure. Photorealistic interior footage.
+```
+node izrada/video.mjs lipa hrast izvor/kling/hrast-ulaz-kuhinja-5s.mov@1-120 izvor/kling/hrast-kuhinja-terasa-12s.mp4@1-140 izvor/kling/hrast-dnevna-vrata-terasa-5s.mp4@1-120
+node izrada/video.mjs lipa orah izvor/kling/orah-ceo-16s.mp4@1-381
+node izrada/video.mjs lipa gradski izvor/kling/gradski-ceo-16s.mp4@1-381
+```
 
-## Budžet i redoslijed (2026-12-25)
+## Budžet
 
-Vladan je odredio budžet od 20 € za Kling. Svaka kupovina i dalje traži njegovo „da“, sa količinom i cijenom.
-
-Cijene sa kling.ai na taj dan: Standard paket 6,99 $ prvi mjesec (660 kredita, važe mjesec dana, 1080p, bez vodenog žiga, komercijalna upotreba), poslije 8,80 $ mjesečno ako se ne otkaže. Dodatni krediti: 1 $ = 66 kredita, važe dvije godine. Kling 4.0 podržava više ključnih kadrova i klip do 30 s. Prema nezvaničnom izvoru troši oko 15 kredita po sekundi u 1080p; tačan broj se čita u alatu prije pokretanja.
-
-1. Proba: ulaz do kuhinje, Hrast i lan, 5 s (oko 75 kredita).
-2. Ako je proba dobra: cijeli put u stilu Hrast i lan, jedan klip od 20 s sa svih pet kadrova kao ključnim (oko 300). Ako alat to ne dozvoli, četiri klipa od 5 s.
-3. Orah i kamen, pa Gradski (po oko 300), dokle budžet dozvoli. Stil bez klipa ostaje sa slikama.
+Vladan je 2026-12-25 odredio budžet od 20 € za Kling. **Svaka kupovina kredita i dalje traži njegovo „da“, sa količinom i cijenom.** Dodatni krediti: 1 $ = 66 kredita. Po jedan prolazak za Dunju, Orah i Brezu: 3 × 240 = 720 kredita, oko 11 $, bez ponavljanja.
