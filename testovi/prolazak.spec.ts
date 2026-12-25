@@ -119,7 +119,10 @@ test('US3.3: promjena stila mijenja film, a mjesto ostaje', async ({ page }) => 
   await page.goto('/kuce/lipa')
   await idiNa(page, 3.3)
   const film = page.locator('#prolazak video')
-  for (const [ime, fajl] of [['Orah i kamen', /orah/]] as const) {
+  for (const [ime, fajl] of [
+    ['Orah i kamen', /orah/],
+    ['Gradski', /gradski/],
+  ] as const) {
     await page.locator('#prolazak').getByRole('button', { name: ime }).click()
     await expect(film).toHaveAttribute('src', fajl)
     await expect(page.locator('#prolazak')).toHaveClass(/film/, { timeout: 15000 })

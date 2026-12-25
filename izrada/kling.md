@@ -16,14 +16,14 @@ Preuzimanje: Download → uključiti **Remove Watermark** (dio paketa) → Video
 | Hrast, kuhinja do terase | 12 s | 180 | `hrast-kuhinja-terasa-12s.mp4` (koristi se samo do dnevne) |
 | Hrast, dnevna, vrata, terasa | 5 s | 75 | `hrast-dnevna-vrata-terasa-5s.mp4` |
 | Orah i kamen, cijeli put | 16 s | 240 | `orah-ceo-16s.mp4` |
-| Gradski, cijeli put | 16 s | 240 | `gradski-ceo-16s.mp4` (napravljen na Klingu, **još nije preuzet**) |
+| Gradski, cijeli put | 16 s | 240 | `gradski-ceo-16s-720p.mp4` (poslat preko telefona, smanjen na 1280×720; **original od 1080p preuzeti sa Klinga prije objave**, pa ponoviti komandu) |
 
 Ukupno 810 od 826 kredita, ostalo 16. Cijena je 15 kredita po sekundi, dakle 240 po stilu kuće.
 
 ```
 node izrada/video.mjs lipa hrast izvor/kling/hrast-ulaz-kuhinja-5s.mov@1-120 izvor/kling/hrast-kuhinja-terasa-12s.mp4@1-140 izvor/kling/hrast-dnevna-vrata-terasa-5s.mp4@1-120
 node izrada/video.mjs lipa orah izvor/kling/orah-ceo-16s.mp4@1-381
-node izrada/video.mjs lipa gradski izvor/kling/gradski-ceo-16s.mp4@1-381
+node izrada/video.mjs lipa gradski izvor/kling/gradski-ceo-16s-720p.mp4
 ```
 
 ## Budžet

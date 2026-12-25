@@ -93,7 +93,11 @@ export const lipa: PunaKuca = {
       terasa: [3.2, 11.75, 0.3],
     },
   },
-  film: { hrast: [0, 4.96, 7.96, 10.79, 15.79], orah: [0, 3.63, 6.25, 8.63, 15.83] },
+  film: {
+    hrast: [0, 4.96, 7.96, 10.79, 15.79],
+    orah: [0, 3.63, 6.25, 8.63, 15.83],
+    gradski: [0, 3.67, 6.67, 9.17, 15.96],
+  },
   slikeSoba: {
     ulaz: STILOVI,
     kuhinja: STILOVI,
