@@ -4,7 +4,7 @@ import { defineConfig } from '@playwright/test'
 export default defineConfig({
   testDir: 'testovi',
   timeout: 45_000,
-  workers: 2,
+  workers: 4,
   reporter: 'list',
   use: { baseURL: 'http://localhost:4661', channel: 'chrome' },
   webServer: { command: 'pnpm preview', url: 'http://localhost:4661', reuseExistingServer: true },

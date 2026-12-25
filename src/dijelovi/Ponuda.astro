@@ -1,0 +1,111 @@
+---
+import { DIJELOVI, PAKETI } from '../podaci/boje'
+import { kartica } from '../podaci/kartice'
+import type { PunaKuca } from '../podaci/tipovi'
+import { eur } from '../racun/cijena'
+import { podrazumijevano } from '../racun/link'
+import { type Jezik, popuni, tekst } from '../tekst'
+
+interface Props {
+  kuca: PunaKuca
+  jezik?: Jezik
+}
+const { kuca, jezik = 'me' } = Astro.props
+const t = tekst(jezik)
+const ime = kartica(kuca.oznaka)?.ime ?? ''
+const prvi = podrazumijevano(kuca)
+const put = `/media/${kuca.oznaka}`
+const slika = { siva: `${put}/faze/faza-6-krov`, kljuc: `${put}/naselja/ravnica` }
+const paketi = [...PAKETI].sort((a, b) => kuca.paketi[a] - kuca.paketi[b])
+---
+<section class="bijelo" id="cijena" aria-labelledby="naslov-cijene">
+  <h2 id="naslov-cijene">{t.ponuda.naslov}</h2>
+  <div class="ponude" id="ponude">
+    {
+      paketi.map((p) => (
+        <article data-paket={p} class:list={{ moj: p === prvi.paket }}>
+          <img
+            src={`${slika[p]}.webp`}
+            srcset={`${slika[p]}-1100.webp 1100w, ${slika[p]}.webp 1672w`}
+            sizes="(max-width: 1000px) 130vw, 75vw"
+            alt={popuni(t.ponuda[p].slika, { kuca: ime })}
+            width="1672"
+            height="941"
+            loading="lazy"
+          />
+          <div class="gl">
+            <h3>{t.paket[p].ime}</h3>
+            <b>{eur(kuca.paketi[p])}</b>
+          </div>
+          <p>{t.ponuda[p].opis}</p>
+          {p === 'kljuc' && (
+            <p class="jos">{popuni(t.ponuda.jos, { iznos: eur(kuca.paketi.kljuc - kuca.paketi.siva) })}</p>
+          )}
+          <ul>
+            {t.ponuda[p].stavke.map((s) => (
+              <li>
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                  <path
+                    d="M5 12.5l4.5 4.5L19 7.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                {s}
+              </li>
+            ))}
+          </ul>
+          <p class="doplata" hidden />
+          <button type="button" class="dugme" data-izbor="paket" value={p} aria-pressed={p === prvi.paket ? 'true' : 'false'}>
+            {p === prvi.paket ? t.ponuda.izabrano : popuni(t.ponuda.izaberi, { paket: t.paket[p].ime.toLowerCase() })}
+          </button>
+        </article>
+      ))
+    }
+  </div>
+  <div class="nije">
+    <h3>{t.ponuda.nije}</h3>
+    <dl>
+      {
+        t.ponuda.nijeStavke.map(([naziv, opis]) => (
+          <div>
+            <dt>{naziv}</dt>
+            <dd>{opis}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+  <p class="sitno">{t.ponuda.napomena}</p>
+</section>
+<section class="zavrsno" id="moja" aria-labelledby="naslov-moje">
+  <h2 id="naslov-moje">{popuni(t.zavrsno.naslov, { kuca: ime })}</h2>
+  <div class="moji" id="moji">
+    {
+      DIJELOVI.map((dio) => (
+        <figure data-dio={dio}>
+          <img src={`/uzorci/${dio}-${prvi[dio]}.webp`} alt="" width="160" height="100" loading="lazy" />
+          <figcaption>
+            <span>{t.dio[dio].naziv}</span>
+            <b>{t.dio[dio].stavke[prvi[dio]]}</b>
+          </figcaption>
+        </figure>
+      ))
+    }
+    <figure data-dio="stil">
+      <img src={`${put}/stilovi/${prvi.stil}.webp`} alt="" width="160" height="100" loading="lazy" />
+      <figcaption>
+        <span>{t.upit.enterijer}</span>
+        <b>{t.stil[prvi.stil]}</b>
+      </figcaption>
+    </figure>
+  </div>
+  <p id="ukupno">
+    <b>{eur(kuca.paketi[prvi.paket])}</b>
+    <span>{popuni(t.zavrsno.cijena, { paket: t.paket[prvi.paket].ime })}</span>
+  </p>
+  <a class="dugme" data-prenesi={`/upit?kuca=${kuca.oznaka}`} href={`/upit?kuca=${kuca.oznaka}`}>{t.upit.posalji}</a>
+</section>

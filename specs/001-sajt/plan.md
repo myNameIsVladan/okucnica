@@ -47,6 +47,7 @@ Sajt je skup gotovih stranica sa jednim serverskim poslom: slanjem upita. Protot
 | O11 | Slike kuća su u `public/media/<kuca>/` *(2026-12-25)* | folder `/kuce/lipa/` je imao istu adresu kao stranica Lipe | isti folder kao stranice |
 | O12 | Bojenje fotografije kreće na prvi dodir ili prelaz mišem *(2026-12-25)* | podrazumijevana fotografija već ima prave boje; ocjena brzine na telefonu 67 → 97 | odmah pri otvaranju |
 | O13 | Okviri prozora u maski su pravi četvorouglovi (`izrada/maske.py`) *(2026-12-25)* | maska po pikselima je davala neravne bijele okvire | maska po pikselima |
+| O14 | Slika kuće u boji za upit pravi se na samoj stranici upita *(2026-12-25)* | radi i kad se upit otvori iz podijeljenog linka | prenos kroz memoriju pregledača |
 
 Obrazloženja i izvori: `istrazivanje.md`.
 
@@ -95,7 +96,7 @@ montazne-kuce-2/
 - **Staging:** nema posebnog; isti kontejner se prvo pokrene lokalno u Dockeru.
 - **Produkcija:** kontejner `okucnica` na mreži `web`, do 256 MB memorije, slika napravljena na računaru i prenesena na server. Caddy dobija jedan nov blok, uz kopiju starog fajla, `caddy validate` i provjeru portfolija odmah poslije. Povratak: prethodna slika kontejnera ostaje na serveru.
 - **Git:** lokalni commit poslije svake etape. GitHub repo samo ako ga Vladan zatraži; do tada se provjere pokreću lokalno.
-- **Tajne (.env ključevi, bez vrijednosti):** `RESEND_API_KEY` (poseban ključ, samo za slanje), `UPIT_PRIMA`, `UPIT_SALJE`, `PUBLIC_WHATSAPP`, `PUBLIC_VIBER`, `SAJT_ADRESA`, `INDEKSIRANJE`
+- **Tajne (.env ključevi, bez vrijednosti):** `RESEND_API_KEY` (poseban ključ, samo za slanje), `UPIT_PRIMA`, `UPIT_SALJE`, `PUBLIC_WHATSAPP`, `PUBLIC_VIBER`, `SAJT_ADRESA`, `IZA_POSREDNIKA`, `INDEKSIRANJE`
 - **Mjesečni trošak:** 0 € novog. Resend besplatno šalje 100 mejlova dnevno.
 
 ## Rizici

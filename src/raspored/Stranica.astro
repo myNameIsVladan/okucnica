@@ -19,7 +19,7 @@ const indeksiraj = import.meta.env.INDEKSIRANJE === 'da' && strana !== 'proba' &
 const veze = [
   { cilj: '/kuce', ime: t.opste.kuce, za: 'ponuda' },
   { cilj: '/#faze', ime: t.opste.faze, kratko: t.opste.fazeKratko, za: 'faze' },
-  { cilj: '/upit', ime: t.opste.upit, za: 'upit' },
+  { cilj: '/upit', ime: t.opste.upit, za: 'upit', prenesi: kuca && `/upit?kuca=${kuca}` },
 ]
 ---
 <!doctype html>
@@ -53,7 +53,7 @@ const veze = [
       <nav aria-label={t.opste.glavniMeni}>
         {
           veze.map((v) => (
-            <a href={v.cilj} aria-current={v.za === strana ? 'page' : undefined}>
+            <a href={v.cilj} data-prenesi={v.prenesi} aria-current={v.za === strana ? 'page' : undefined}>
               {v.kratko ? (
                 <>
                   <span class="sir">{v.ime}</span>

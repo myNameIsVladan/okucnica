@@ -40,23 +40,23 @@ Poslije svakog zadatka prolaze `pnpm provjeri` (Biome, tipovi, Vitest) i `pnpm b
 - [X] T019 [US1] Dotjerati mrlje na zidovima i ivice prozora iz probe: maske i slike u `public/media/lipa/` → provjera: uvećani isječci sve tri boje stolarije u sva četiri naselja
 - [X] T020 [US1] Slike u više veličina (`izrada/slike.py`), manja pisma (`izrada/pisma.py`), prva slika unaprijed → provjera: SC-001 u Lighthouseu na telefonu (urađeno 2026-12-25: 97, kuća vidljiva za 2,5 s, pristupačnost 100)
 
-**Kontrolna tačka:** US1 radi samostalno → pokazati Vladanu.
+**Kontrolna tačka:** US1 radi samostalno → Vladan pregledao i odobrio 2026-12-25.
 
 ## Faza 4: US2: Znam okvirnu cijenu i šaljem upit (P1) (etapa 2)
 **Cilj:** cijena prati izbore, a upit stiže sa svim izborima.
 **Samostalna provjera:** poslat upit stiže na mejl sa tačnom cijenom.
 
 ### Testovi
-- [ ] T021 [P] [US2] `src/racun/upit.test.ts`, `sazetak.test.ts`: pravila iz `ugovori/upit.md` i `link.md`
-- [ ] T022 [P] [US2] `testovi/upit.spec.ts`: upisani izbori, greške, uspjeh, neuspjeh, kartica bez pune stranice
+- [X] T021 [P] [US2] `src/racun/upit.test.ts`, `sazetak.test.ts`: pravila iz `ugovori/upit.md` i `link.md`
+- [X] T022 [P] [US2] `testovi/upit.spec.ts`: upisani izbori, greške, uspjeh, neuspjeh, kartica bez pune stranice
 
 ### Implementacija
-- [ ] T023 [US2] `src/racun/upit.ts` (zod) i `sazetak.ts`
-- [ ] T024 [US2] `src/pages/api/upit.ts`: cijena na serveru, robot, porijeklo, 5 na sat, Resend, zapis bez ličnih podataka (FR-007, FR-008)
-- [ ] T025 [US2] `src/pages/upit.astro` i `src/kuca/upit-strana.ts` po `P/ekrani/upit.html` (FR-024)
-- [ ] T026 [US2] WhatsApp, Viber i kopiranje sažetka (FR-009)
-- [ ] T027 [US2] `src/dijelovi/Ponuda.astro` (šta ulazi u cijenu) i `Zavrsno.astro` na stranici kuće (FR-006)
-- [ ] T028 [P] [US2] `src/pages/privatnost.astro`; `izrada/gmail-brisanje.gs` sa uputstvom, uključuje je Vladan (NFR-004)
+- [X] T023 [US2] `src/racun/upit.ts` (zod) i `sazetak.ts`
+- [X] T024 [US2] `src/pages/api/upit.ts`: cijena na serveru, robot, porijeklo, 5 na sat, Resend, zapis bez ličnih podataka (FR-007, FR-008)
+- [X] T025 [US2] `src/pages/upit.astro` i `src/kuca/upit-strana.ts` po `P/ekrani/upit.html` (FR-024)
+- [X] T026 [US2] WhatsApp, Viber i kopiranje sažetka (FR-009)
+- [X] T027 [US2] `src/dijelovi/Ponuda.astro` (šta ulazi u cijenu) i `Zavrsno.astro` na stranici kuće (FR-006)
+- [X] T028 [P] [US2] `src/pages/privatnost.astro`; `izrada/gmail-brisanje.gs` sa uputstvom, uključuje je Vladan (NFR-004)
 - [ ] T029 [US2] 10 probnih upita na pravi mejl (SC-007) → treba primalac, broj i ključ od Vladana
 
 **Kontrolna tačka:** upit stiže → pokazati Vladanu.

@@ -57,12 +57,18 @@ interface Dijelovi {
   platno: HTMLCanvasElement
   /** Obična fotografija ispod platna: prva slika, i zamjena kad grafika ne radi. */
   rezerva: HTMLImageElement
+  /** Manje slike, za snimak od 1200 px. */
+  mala?: boolean
 }
 
-export function napraviFotografiju({ pozornica, platno, rezerva }: Dijelovi, kuca: PunaKuca, pocetni: Izbori) {
+export function napraviFotografiju(
+  { pozornica, platno, rezerva, mala: trazeno }: Dijelovi,
+  kuca: PunaKuca,
+  pocetni: Izbori,
+) {
   const put = `/media/${kuca.oznaka}`
   // telefon dobija manju sliku, istu onu koju je pregledač već učitao za prvi prikaz
-  const mala = rezerva.currentSrc.includes('-1100') ? '-1100' : ''
+  const mala = trazeno || rezerva.currentSrc.includes('-1100') ? '-1100' : ''
   const slikaNaselja = (s: Scena) =>
     s === 'siva' ? `${put}/faze/faza-6-krov${mala}.webp` : `${put}/naselja/${s}${mala}.webp`
   const slikaMaske = (s: Scena) => `${put}/naselja/maska-${s === 'siva' ? 'ravnica' : s}.webp`
@@ -236,12 +242,11 @@ export function napraviFotografiju({ pozornica, platno, rezerva }: Dijelovi, kuc
     },
     /** Unaprijed učitava ostala naselja, da prelaz bude odmah. */
     pripremi: (mjesta: readonly Mjesto[]) => Promise.allSettled(mjesta.map(scena)),
-    /** Slika cijele kuće u izabranim bojama, za upit i ponudu. */
-    async snimi(s: Scena = izbori.mjesto): Promise<string> {
+    /** Slika cijele kuće u izabranim bojama; prazno ako grafika ne radi. */
+    async snimi(novi: Izbori, s: Scena = novi.mjesto): Promise<string> {
       if (!gl || !radi()) return ''
-      prekini()
-      await Promise.all([scena(s), scena(izbori.mjesto)])
-      const prije = isj
+      await scena(s)
+      izbori = novi
       iz = s
       ka = null
       prelaz = 0
@@ -251,14 +256,30 @@ export function napraviFotografiju({ pozornica, platno, rezerva }: Dijelovi, kuc
       platno.height = 675
       isj = [0, 0, 1, 1]
       await crtaj()
-      const slika = platno.toDataURL('image/jpeg', 0.86)
-      iz = izbori.mjesto
-      sad = boje(izbori)
-      isj = prije
-      await velicina()
-      return slika
+      return platno.toDataURL('image/jpeg', 0.86)
     },
   }
 }
 
 export type Fotografija = ReturnType<typeof napraviFotografiju>
+
+/** Slika kuće u boji za upit i ponudu, na platnu koje se ne vidi. Snima jednu po jednu. */
+export function napraviSnimatelja(kuca: PunaKuca, pocetni: Izbori) {
+  let foto: Fotografija | null = null
+  let red: Promise<string> = Promise.resolve('')
+  return (izbori: Izbori, scena?: Scena) => {
+    foto ??= napraviFotografiju(
+      {
+        pozornica: document.createElement('div'),
+        platno: document.createElement('canvas'),
+        rezerva: new Image(),
+        mala: true,
+      },
+      kuca,
+      pocetni,
+    )
+    const f = foto
+    red = red.catch(() => '').then(() => f.snimi(izbori, scena))
+    return red
+  }
+}

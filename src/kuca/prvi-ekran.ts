@@ -167,19 +167,6 @@ export function pokreniPrviEkran(kuca: PunaKuca, izbori: StanjeIzbora) {
     platno3d.focus({ preventScroll: true })
   })
 
-  // Uz upit ide i slika kuće u izabranim bojama.
-  document.addEventListener('click', async (e) => {
-    const veza = (e.target as Element).closest<HTMLAnchorElement>('a[data-prenesi^="/upit"]')
-    if (!veza || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return
-    e.preventDefault()
-    try {
-      sessionStorage.setItem('slika', JSON.stringify([veza.search, await (await dajFoto()).snimi()]))
-    } catch {
-      // bez slike u boji upit pokazuje običnu fotografiju naselja
-    }
-    location.href = veza.href
-  })
-
   // Obična fotografija već pokazuje podrazumijevane boje, pa se bojenje pokreće tek na prvi dodir ili
   // prelaz mišem. Kad link nosi drugo naselje ili boje, kreće odmah.
   const spolja = nadji('.spolja')
