@@ -113,3 +113,20 @@ test('prva promjena boje radi i bez prethodnog dodira, a link sa bojama odmah po
   await page.goto('/kuce/lipa?fasada=terakota')
   await expect(page.locator('#pozornica')).toHaveClass(/spremna/)
 })
+
+test('nazivi izabranih boja staju u svoja dugmad na svim širinama', async ({ page }) => {
+  await otvori(page, '/kuce/lipa?stolarija=antracit&fasada=terakota')
+  for (const width of [360, 414, 761, 817, 900, 1024, 1041, 1100, 1240, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 860 })
+    const viri = await page.locator('#vrste button').evaluateAll((dugmad) =>
+      dugmad
+        .filter((d) => {
+          const naziv = document.createRange()
+          naziv.selectNodeContents(d.querySelector('b') as HTMLElement)
+          return naziv.getBoundingClientRect().right > d.getBoundingClientRect().right
+        })
+        .map((d) => d.textContent),
+    )
+    expect(viri, `širina ${width}`).toEqual([])
+  }
+})
