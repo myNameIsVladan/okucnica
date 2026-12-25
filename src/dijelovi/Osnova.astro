@@ -1,0 +1,127 @@
+---
+import { slikaSobe } from '../kuca/slike'
+import { kartica } from '../podaci/kartice'
+import type { PunaKuca, Zona } from '../podaci/tipovi'
+import { podrazumijevano } from '../racun/link'
+import { isjecakSobe, naSlici, natpis } from '../racun/pogled'
+import { broj, povrsina, ukupno, zbir } from '../racun/povrsine'
+import { type Jezik, popuni, tekst } from '../tekst'
+
+interface Props {
+  kuca: PunaKuca
+  jezik?: Jezik
+}
+const { kuca, jezik = 'me' } = Astro.props
+const t = tekst(jezik)
+const opis = t.kuce[kuca.oznaka].osnova
+const k = kartica(kuca.oznaka)
+const stil = podrazumijevano(kuca).stil
+const z = zbir(kuca)
+const maketa = `/media/${kuca.oznaka}/osnova/maketa.webp`
+const PRVA = 'dnevna'
+const zone = Object.keys(t.zona) as Zona[]
+const postotak = (n: number) => `${(n * 100).toFixed(2)}%`
+const mjesta = kuca.prostorije.map((s) => {
+  const [x, y] = naSlici(kuca.osnova, natpis(kuca.osnova, s))
+  return { ...s, m2: broj(povrsina(s)), stil: `left:${postotak(x)};top:${postotak(y)}` }
+})
+const isjecak = (s: (typeof mjesta)[number]) => {
+  const i = isjecakSobe(kuca.osnova, s)
+  const mjesto = (od: number, velicina: number) => postotak(od / (1 - velicina || 1))
+  return `background-image:url(${maketa});background-size:${postotak(1 / i.w)} auto;background-position:${mjesto(i.x, i.w)} ${mjesto(i.y, i.h)}`
+}
+---
+<section class="osnova" id="osnova" aria-labelledby="naslov-osnove">
+  <div class="tlocrt" id="tlocrt">
+    <img
+      class="mirna"
+      src={maketa}
+      alt={popuni(t.osnova.slikaOpis, { kuca: k?.ime ?? '' })}
+      width="1254"
+      height="1254"
+      loading="lazy"
+    />
+    <div class="oznake">
+      {
+        mjesta.map((s) => (
+          <button
+            type="button"
+            class="oznaka"
+            data-soba={s.oznaka}
+            style={s.stil}
+            aria-pressed={s.oznaka === PRVA ? 'true' : 'false'}
+          >
+            <span>{t.soba[s.oznaka].kratko}</span>
+            <b>{s.m2} m²</b>
+          </button>
+        ))
+      }
+    </div>
+    <p class="uputa">{t.osnova.prevuci}</p>
+  </div>
+  <div class="sobe">
+    <h2 id="naslov-osnove">{opis.naslov}</h2>
+    <dl class="brojke">
+      <div><dt>{t.osnova.spavace}</dt><dd>{k?.sobe}</dd></div>
+      <div><dt>{opis.unutra}</dt><dd>{Math.round(z.unutra)} m²</dd></div>
+      <div><dt>{opis.napolju}</dt><dd>{Math.round(z.napolju)} m²</dd></div>
+    </dl>
+    <div class="izabrana" id="izabrana" role="status">
+      {
+        mjesta.map((s) => {
+          const ime = t.soba[s.oznaka].ime
+          const slika = slikaSobe(kuca, s.oznaka, stil)
+          return (
+            <div data-opis={s.oznaka} hidden={s.oznaka !== PRVA}>
+              {slika ? (
+                <img
+                  class="slika"
+                  src={slika.src}
+                  alt={popuni(t.osnova.slikaSobe, { soba: ime, stil: t.stil[slika.stil] })}
+                  width="900"
+                  height="600"
+                  loading="lazy"
+                />
+              ) : (
+                <div class="slika" role="img" aria-label={popuni(t.osnova.naOsnovi, { soba: ime })} style={isjecak(s)} />
+              )}
+              <p class="ime">
+                <b>{ime}</b>
+                <span>{s.m2} m²</span>
+              </p>
+              <p>
+                {opis.sobe[s.oznaka]} <span class="drugi-stil" hidden />
+              </p>
+            </div>
+          )
+        })
+      }
+    </div>
+    <details class="povrsine">
+      <summary>{t.osnova.svePovrsine}</summary>
+      <div>
+        {
+          zone.map((zona) => {
+            const sobe = mjesta.filter((s) => s.zona === zona)
+            return (
+              <div>
+                <p>
+                  <b>{t.zona[zona]}</b>
+                  <b>{broj(ukupno(sobe))} m²</b>
+                </p>
+                {sobe.map((s) => (
+                  <button type="button" data-soba={s.oznaka} aria-pressed={s.oznaka === PRVA ? 'true' : 'false'}>
+                    <span>{t.soba[s.oznaka].ime}</span>
+                    <span>{s.m2}</span>
+                  </button>
+                ))}
+              </div>
+            )
+          })
+        }
+        <p class="ukupno"><span>{t.osnova.zidovi}</span><span>{broj(z.zidovi)} m²</span></p>
+        <p class="ukupno"><b>{t.osnova.ukupno}</b><b>{broj(kuca.bruto)} m²</b></p>
+      </div>
+    </details>
+  </div>
+</section>

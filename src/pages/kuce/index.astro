@@ -1,0 +1,49 @@
+---
+import Kartica from '../../dijelovi/Kartica.astro'
+import { KARTICE, TIPOVI, VELICINE, type Velicina } from '../../podaci/kartice'
+import Stranica from '../../raspored/Stranica.astro'
+import { tekst, uzBroj } from '../../tekst'
+
+const sve = tekst()
+const t = sve.kuceStrana
+const grupe = [
+  { ime: 'velicina', naziv: t.velicina, stavke: Object.keys(VELICINE).map((v) => [v, t.velicine[v as Velicina]]) },
+  { ime: 'tip', naziv: t.tip, stavke: TIPOVI.map((v) => [v, t.tipovi[v]]) },
+]
+---
+<Stranica naslov={`${t.naslov}, Okućnica`} strana="ponuda">
+  <main id="sadrzaj" class="nebo strana">
+    <h1 class="naslov-strane">{t.naslov}</h1>
+    <p class="uvod">{t.uvod}</p>
+    <form class="filteri" id="filteri" aria-label={t.izbor}>
+      {
+        grupe.map((g) => (
+          <fieldset>
+            <legend>{g.naziv}</legend>
+            <div class="izbor">
+              {[['', t.sve], ...g.stavke].map(([vrijednost, naziv]) => (
+                <label>
+                  <input type="radio" name={g.ime} value={vrijednost} checked={!vrijednost} />
+                  <span>{naziv}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))
+      }
+      <p id="broj" role="status">{uzBroj(t.broj, KARTICE.length, sve.jezik)}</p>
+    </form>
+    <div class="kartice-kuca" id="lista">
+      {KARTICE.map((k, i) => <Kartica k={k} odmah={i < 3} />)}
+    </div>
+    <div class="prazno" id="prazno" hidden>
+      <p>{t.prazno}</p>
+      <button class="dugme tamno" type="button" id="ponisti">{t.ponisti}</button>
+    </div>
+  </main>
+</Stranica>
+<script>
+  import { pokreniFiltere } from '../../kuca/filteri'
+
+  pokreniFiltere()
+</script>

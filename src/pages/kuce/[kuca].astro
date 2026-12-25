@@ -1,4 +1,5 @@
 ---
+import Osnova from '../../dijelovi/Osnova.astro'
 import Ponuda from '../../dijelovi/Ponuda.astro'
 import PrviEkran from '../../dijelovi/PrviEkran.astro'
 import { kartica } from '../../podaci/kartice'
@@ -22,13 +23,16 @@ const k = kartica(kuca.oznaka)
 >
   <main id="sadrzaj">
     <PrviEkran kuca={kuca} cilj={`/upit?kuca=${kuca.oznaka}`} dugme={t.prvi.posalji} />
+    <Osnova kuca={kuca} />
     <Ponuda kuca={kuca} />
   </main>
 </Stranica>
 <script>
+  import { pokreniOsnovu } from '../../kuca/osnova-strana'
   import { pokreniPonudu } from '../../kuca/ponuda'
   import { pokreniKucu } from '../../kuca/stranica'
 
   const { kuca, izbori } = pokreniKucu()
+  pokreniOsnovu(kuca, izbori)
   pokreniPonudu(kuca, izbori)
 </script>

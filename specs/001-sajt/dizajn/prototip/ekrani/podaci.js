@@ -28,7 +28,7 @@ const OPIS = Object.fromEntries([
 // sobe prema unutrašnjim zidovima modela Lipe (metri); površina se računa iz pravougaonika
 export const SOBE = [
   ['Ulaz', [[5.84, 7.75, 3.85, 5.95]], 'ulaz'], ['Kuhinja', [[1.65, 4.28, 3.85, 5.95]], 'dnevni'], ['Dnevna soba i trpeza', [[1.65, 6.35, 5.95, 10.95], [6.35, 7.75, 5.95, 8.42], [.25, 1.65, 6.05, 8.35]], 'dnevni'], ['Hodnik', [[6.47, 9.6, 8.42, 9.95]], 'ulaz'],
-  ['Spavaća soba 1', [[7.87, 11.45, 5.17, 8.3]], 'spavaci'], ['Spavaća soba 2', [[5.35, 8.2, 10.07, 13.47]], 'spavaci'], ['Spavaća soba 3', [[8.32, 11.45, 11.12, 13.47], [8.32, 9.6, 10.07, 11.12]], 'spavaci'], ['Kupatilo', [[9.72, 11.45, 8.42, 11]], 'spavaci'], ['Toalet', [[4.4, 5.72, 3.85, 5.95]], 'ulaz'],
+  ['Spavaća soba 1', [[7.87, 11.45, 5.17, 8.3]], 'spavaci'], ['Spavaća soba 2', [[5.35, 8.2, 11.07, 13.47], [6.47, 8.2, 10.07, 11.07]], 'spavaci'], ['Spavaća soba 3', [[8.32, 11.45, 11.12, 13.47], [8.32, 9.6, 10.07, 11.12]], 'spavaci'], ['Kupatilo', [[9.72, 11.45, 8.42, 11]], 'spavaci'], ['Toalet', [[4.4, 5.72, 3.85, 5.95]], 'ulaz'],
   ['Garaža', [[7.95, 11.45, .25, 5.05]], 'ulaz'], ['Terasa', [[1.4, 5.1, 11.2, 13.72]], 'napolju'], ['Trijem', [[5.6, 7.75, 0, 3.6]], 'napolju'],
 ].map(([ime, p, dio]) => ({ ime, p, dio, ...OPIS[ime], m2: p.reduce((a, [x0, x1, y0, y1]) => a + (x1 - x0) * (y1 - y0), 0) }))
 export const eur = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '.') + ' €'

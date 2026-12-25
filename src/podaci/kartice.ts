@@ -17,3 +17,14 @@ export const KARTICE: Kartica[] = [
 ]
 
 export const kartica = (oznaka: string) => KARTICE.find((k) => k.oznaka === oznaka)
+
+/** Izbor po veličini u ponudi, u m². */
+export const VELICINE = { mala: [0, 70], srednja: [71, 110], velika: [111, Number.POSITIVE_INFINITY] } as const
+export type Velicina = keyof typeof VELICINE
+export const TIPOVI = ['prizemna', 'potkrovlje', 'sprat'] as const
+
+/** Kuće koje odgovaraju izboru; prazan izbor znači sve. */
+export const izaberiKuce = (velicina: string, tip: string) => {
+  const [od, doMjere] = VELICINE[velicina as Velicina] ?? [0, Number.POSITIVE_INFINITY]
+  return KARTICE.filter((k) => k.m2 >= od && k.m2 <= doMjere && (!tip || k.tip === tip))
+}

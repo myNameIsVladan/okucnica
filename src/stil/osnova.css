@@ -51,6 +51,7 @@ a {
   color: inherit;
 }
 img {
+  height: auto; /* mjere u HTML-u čuvaju mjesto, a ne visinu */
   display: block;
   max-width: 100%;
 }

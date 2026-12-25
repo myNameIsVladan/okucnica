@@ -17,7 +17,7 @@ test('površina sobe je zbir njenih dijelova', () => {
 
 test('Lipa: korisna površina odgovara onoj uz osnovu', () => {
   const z = zbir(lipa)
-  expect(broj(z.unutra)).toBe('97,0')
+  expect(broj(z.unutra)).toBe('96,7')
   expect(broj(z.napolju)).toBe('17,1')
   expect(z.unutra + z.napolju + z.zidovi).toBeCloseTo(lipa.bruto, 5)
 })

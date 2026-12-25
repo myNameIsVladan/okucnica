@@ -234,6 +234,27 @@ legend {
   position: relative;
   background: var(--krov);
 }
+.faze:not(.skrol) .gradnja {
+  display: none;
+}
+.faze.skrol {
+  height: calc(var(--faza) * 75svh + 25svh);
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .faze:not(.blizu) img {
+    display: none;
+  }
+}
+.skrol .mirno-naslov,
+.gradnja .naziv:not(.sada),
+.gradnja dl:not(.sada) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 .gradnja {
   position: sticky;
   top: 0;
@@ -252,8 +273,8 @@ legend {
   right: var(--rub);
   top: 22px;
 }
-.gradnja h2 {
-  line-height: 0.95;
+.gradnja h3 {
+  font: 300 var(--t-h2) / 0.95 var(--naslov);
 }
 .gradnja .tekst p {
   position: absolute;
@@ -323,7 +344,7 @@ legend {
   font-weight: 600;
   margin-right: 8px;
 }
-.sada p {
+.dijelovi .sada p {
   color: #fff;
 }
 .fdok ol,
@@ -366,7 +387,21 @@ legend {
   padding: var(--r6) var(--rub);
   max-width: 1100px;
 }
+.mirno h3 {
+  color: #fff;
+}
+.mirno p,
+.mirno dd {
+  color: var(--svijetlo);
+}
+.mirno dl {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
 .mirno img {
+  display: block;
+  width: 100%;
   border-radius: var(--radijus);
   margin-bottom: 16px;
 }
@@ -508,6 +543,7 @@ legend {
 }
 .tlocrt {
   position: relative;
+  container-type: size;
   height: min(94svh, 860px);
   min-height: 520px;
   margin-left: calc(-1 * var(--rub));
@@ -529,12 +565,21 @@ legend {
 .ima3d canvas {
   opacity: 1;
 }
-.mirna {
+.mirna,
+.oznake {
   position: absolute;
   left: 50%;
   top: 50%;
+  width: min(100cqh / 0.98, 100cqw / 0.92);
+  height: auto;
+  aspect-ratio: 1;
   transform: translate(-50%, -50%);
   max-width: none;
+}
+.oznake {
+  pointer-events: none;
+}
+.mirna {
   mix-blend-mode: multiply;
 }
 .ima3d .mirna {
@@ -542,8 +587,8 @@ legend {
 }
 .oznaka {
   position: absolute;
-  left: 0;
-  top: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
   min-height: 32px;
   padding: 5px 9px 6px;
   background: rgb(255 255 255 / 0.94);
@@ -587,7 +632,6 @@ legend {
   color: #465162;
   pointer-events: none;
 }
-.bez3d .uputa,
 .tlocrt:not(.ima3d) .uputa {
   visibility: hidden;
 }
@@ -1236,7 +1280,7 @@ textarea:focus-visible {
     padding: 22px var(--rub) 0;
     min-height: 176px;
   }
-  .gradnja h2 {
+  .gradnja h3 {
     font-size: 52px;
   }
   .gradnja .tekst p {

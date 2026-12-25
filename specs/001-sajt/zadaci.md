@@ -64,19 +64,21 @@ Poslije svakog zadatka prolaze `pnpm provjeri` (Biome, tipovi, Vitest) i `pnpm b
 **Napomena 2026-12-25:** poslije dodavanja cijena kuća se na sporoj mreži vidi za 2,9 s (bilo 2,5; bez slike sive faze 2,7). Ta slika se učitava rano jer je zasad odmah ispod prvog ekrana. Ponovo izmjeriti kad između dođu prolazak i osnova, i na serveru gdje je uključeno sažimanje; SC-001 mora biti ispunjen prije objave.
 
 ## Faza 5: US4, US5, US6: osnova, faze, ponuda (P2) (etapa 3)
-- [ ] T030 [P] [US4] `src/kuca/maketa.ts` i `osnova3d.ts`; raspored makete ide u podatke kuće da važi za sve četiri. **Ispravka iz prototipa:** između dnevne i spavaće sobe 2 fali zid (x 5,35 do 6,47, y 10,95 do 11,07), a ormar stoji u otvoru; dodati zid, ormar pomjeriti uz hodnik, slika makete se pravi ponovo
-- [ ] T031 [US4] `src/dijelovi/Osnova.astro` i `src/kuca/osnova-strana.ts`: oznake, izbor sobe, površine, slika bez 3D-a (FR-016, FR-017)
-- [ ] T032 [P] [US5] `src/dijelovi/Faze.astro` i `src/kuca/faze.ts`: osam faza, oba smjera, niz slika uz smanjeno kretanje (FR-018)
-- [ ] T033 [P] [US6] Fotografije za osam kartica: uputstva, izrada, izbor u `public/kartice/` → Vladan bira izgled
-- [ ] T034 [US6] `src/dijelovi/Kartica.astro`, `src/pages/kuce/index.astro`, filteri u adresi (FR-019, FR-021)
-- [ ] T035 [US6] Početna do kraja: četiri kuće, faze, završni dio
-- [ ] T036 [P] `testovi/ponuda.spec.ts`, `osnova.spec.ts`, `faze.spec.ts`
+- [X] T030 [P] [US4] `src/kuca/maketa.ts` i `osnova3d.ts`; raspored makete ide u podatke kuće da važi za sve četiri. **Ispravka iz prototipa:** između dnevne i spavaće sobe 2 fali zid (x 5,35 do 6,47, y 10,95 do 11,07), a ormar stoji u otvoru; dodati zid, ormar pomjeriti uz hodnik, slika makete se pravi ponovo
+- [X] T031 [US4] `src/dijelovi/Osnova.astro` i `src/kuca/osnova-strana.ts`: oznake, izbor sobe, površine, slika bez 3D-a (FR-016, FR-017)
+- [X] T032 [P] [US5] `src/dijelovi/Faze.astro` i `src/kuca/faze.ts`: osam faza, oba smjera, niz slika uz smanjeno kretanje (FR-018)
+- [ ] T033 [P] [US6] Fotografije za osam kartica: uputstva, izrada, izbor u `public/kartice/` → Vladan bira izgled (slike su ubačene 2026-12-25, izbor se čeka; Dunja, Orah i Breza su samo prvi predlog do svojih modela)
+- [X] T034 [US6] `src/dijelovi/Kartica.astro`, `src/pages/kuce/index.astro`, filteri u adresi (FR-019, FR-021)
+- [X] T035 [US6] Početna do kraja: četiri kuće, faze, završni dio
+- [X] T036 [P] `testovi/ponuda.spec.ts`, `osnova.spec.ts`, `faze.spec.ts`
 
 **Kontrolna tačka:** početna i ponuda su gotove → Vladan bira izgled osam kuća.
 
+**Napomena 2026-12-25:** sa sažimanjem kao na serveru najveći kadar na sporoj mreži stiže za 3,1 s na početnoj, 2,9 s na Lipi i 2,7 s u ponudi; ocjene su 93 do 96, pristupačnost 100. Cilj od 2,5 s (SC-001) još nije ispunjen i mora biti prije objave. Prvo probati: manja prva fotografija za telefon i kasnije učitavanje slika ispod prvog ekrana.
+
 ## Faza 6: US3: Prolazim kroz kuću (P1, poslije osnove jer koristi maketu) (etapa 4)
 - [ ] T037 [P] [US3] `testovi/prolazak.spec.ts`: smjer, naziv prostorije, stil zadržava mjesto, preskakanje, bez videa
-- [ ] T038 [US3] Slike svih soba u sva tri stila iz istih vodiča, izmjereno poklapanje (FR-011, FR-014, NFR-003)
+- [ ] T038 [US3] Slike svih soba u sva tri stila iz istih vodiča, izmjereno poklapanje (FR-011, FR-014, NFR-003). Soba 2: ormar je u novoj osnovi pomjeren, pa se pravi nova slika, sa malo pomjerenom kamerom
 - [ ] T039 [US3] `src/dijelovi/Prolazak.astro` i `src/kuca/prolazak.ts` sa slikama koje se pretapaju (FR-012, FR-013, FR-015)
 - [ ] T040 [US3] Pregled probnog Kling klipa; obračun kredita → **Vladan odobrava količinu i cijenu**
 - [ ] T041 [US3] Početni i krajnji kadrovi i tekst za 12 klipova; Vladan pokreće

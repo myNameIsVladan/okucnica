@@ -1,0 +1,43 @@
+---
+import { KUCE } from '../podaci/kuce'
+import type { Kartica } from '../podaci/tipovi'
+import { eur } from '../racun/cijena'
+import { type Jezik, popuni, tekst, uzBroj } from '../tekst'
+
+interface Props {
+  k: Kartica
+  jezik?: Jezik
+  /** Prva slika na stranici se ne odlaže. */
+  odmah?: boolean
+}
+const { k, jezik = 'me', odmah = false } = Astro.props
+const t = tekst(jezik)
+// kartica vodi u kuću tek kad je njena stranica gotova
+const otvara = k.oznaka in KUCE
+const slika = `/kartice/${k.oznaka}`
+---
+<a
+  class:list={['kartica-kuce', { puna: otvara }]}
+  href={otvara ? `/kuce/${k.oznaka}` : `/upit?kuca=${k.oznaka}`}
+  data-kartica={k.oznaka}
+>
+  <span class="sl">
+    <img
+      src={`${slika}-800.webp`}
+      srcset={`${slika}-800.webp 800w, ${slika}.webp 1536w`}
+      sizes="(max-width: 760px) 100vw, (max-width: 900px) 50vw, 33vw"
+      alt={popuni(t.kuceStrana.slika, { kuca: k.ime, tip: t.tip[k.tip] })}
+      width="1536"
+      height="1024"
+      loading={odmah ? 'eager' : 'lazy'}
+    />
+  </span>
+  <span class="tk">
+    <strong>{k.ime}</strong>
+    <span>{k.m2} m², {uzBroj(t.kuceStrana.spavace, k.sobe, t.jezik)}, {t.tip[k.tip]}</span>
+  </span>
+  <span class="cj">
+    {popuni(t.kuceStrana.od, { cijena: eur(k.cijenaOd) })}
+    <span>{otvara ? t.kuceStrana.otvori : t.kuceStrana.upit}</span>
+  </span>
+</a>

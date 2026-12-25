@@ -66,7 +66,7 @@ Dunja, Orah i Breza koriste stranicu Lipe, sa jednim stilom i jednim prolaskom (
 
 **Šta je u prototipu privremeno:** crteži na 11 kartica dok nema fotografija; prolazak je proba: slike se smjenjuju dok ne stigne video sa neprekidnim kretanjem; ulaz, kuhinja, spavaće sobe i kupatilo imaju slike samo u stilu Hrast i lan; namještaj na osnovi je probni i isti u sva tri stila; upit se ne šalje; WhatsApp i Viber samo kopiraju sažetak.
 
-**Površina Lipe:** 130 m² je bruto, sa terasom i trijemom. Korisno je 97,0 m² u kući i garaži i 17,1 m² napolju, i to piše uz osnovu. *(ispravka 2026-12-25: u prototipu je pisalo 98,1 jer se spavaća soba 2 preklapala sa dnevnom; na maketi tu fali zid, dodaje se u T030)* Pun spisak soba, zidova i ukupne površine otvara se na „Sve površine“.
+**Površina Lipe:** 130 m² je bruto, sa terasom i trijemom. Korisno je 96,7 m² u kući i garaži i 17,1 m² napolju, i to piše uz osnovu. *(ispravka 2026-12-25: u prototipu je pisalo 98,1 jer se spavaća soba 2 preklapala sa dnevnom; na maketi tu fali zid, dodat u T030; i 97,0 je ispravljeno na 96,7: dnevna je računala 12 cm zida prema ulazu, a garaži je falila traka od 8 cm)* Pun spisak soba, zidova i ukupne površine otvara se na „Sve površine“.
 
 **Osnova Lipe:** 3D maketa (`ekrani/maketa.js`) sa zidovima, podovima i namještajem na stvarnim mjerama. Preko nje je realistična slika iste makete, snimljena iz istog ugla i poravnata skriptom `prototip/slike/poravnaj.py`. Zato mirna osnova izgleda kao fotografija, a može da se nagne. Vodiči za slike soba prave se iz iste makete (`proba/vodic.html`), pa se raspored na slici i na osnovi poklapa.
 

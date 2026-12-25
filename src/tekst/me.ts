@@ -1,3 +1,9 @@
+interface TekstKuce {
+  uvod: string
+  opis: string
+  osnova: { naslov: string; unutra: string; napolju: string; sobe: Record<string, string> }
+}
+
 // Svi tekstovi sajta na crnogorskom. en.ts mora imati isti oblik (tip Tekst).
 export const me = {
   jezik: 'sr-Latn-ME',
@@ -54,6 +60,32 @@ export const me = {
     kljuc: { ime: 'Ključ u ruke', opis: 'Useljiva kuća, bez temelja i kuhinje.' },
     siva: { ime: 'Siva faza', opis: 'Zatvorena kuća. Fasadu i unutrašnjost radiš poslije.' },
   },
+  soba: {
+    ulaz: { ime: 'Ulaz', kratko: 'Ulaz' },
+    kuhinja: { ime: 'Kuhinja', kratko: 'Kuhinja' },
+    dnevna: { ime: 'Dnevna soba i trpeza', kratko: 'Dnevna soba' },
+    hodnik: { ime: 'Hodnik', kratko: 'Hodnik' },
+    soba1: { ime: 'Spavaća soba 1', kratko: 'Soba 1' },
+    soba2: { ime: 'Spavaća soba 2', kratko: 'Soba 2' },
+    soba3: { ime: 'Spavaća soba 3', kratko: 'Soba 3' },
+    kupatilo: { ime: 'Kupatilo', kratko: 'Kupatilo' },
+    toalet: { ime: 'Toalet', kratko: 'Toalet' },
+    garaza: { ime: 'Garaža', kratko: 'Garaža' },
+    terasa: { ime: 'Terasa', kratko: 'Terasa' },
+    trijem: { ime: 'Trijem', kratko: 'Trijem' },
+  } as Record<string, { ime: string; kratko: string }>,
+  zona: { dnevni: 'Dnevni dio', spavaci: 'Spavaći dio', ulaz: 'Ulaz i garaža', napolju: 'Napolju' },
+  osnova: {
+    slikaOpis: 'Osnova kuće {kuca} sa namještajem, pogled odozgo',
+    prevuci: 'Prevuci da nagneš osnovu',
+    spavace: 'spavaće sobe',
+    svePovrsine: 'Sve površine',
+    zidovi: 'Zidovi',
+    ukupno: 'Ukupno',
+    naOsnovi: '{soba} na osnovi',
+    slikaSobe: '{soba}, stil {stil}',
+    drugiStil: 'Slika je u stilu {stil}.',
+  },
   stil: { hrast: 'Hrast i lan', orah: 'Orah i kamen', gradski: 'Gradski' },
   tip: { prizemna: 'prizemna', potkrovlje: 'sa potkrovljem', sprat: 'na sprat' },
   prvi: {
@@ -73,8 +105,27 @@ export const me = {
     lipa: {
       uvod: 'Prizemna montažna kuća sa garažom, 130\u00a0m². Postavi je u svoj kraj i izaberi boje.',
       opis: 'Lipa, prizemna montažna kuća od 130 m² sa garažom, terasom i trijemom.',
+      osnova: {
+        naslov: '130\u00a0m², sve u prizemlju',
+        unutra: 'kuća i garaža',
+        napolju: 'terasa i trijem',
+        sobe: {
+          ulaz: 'Ormar do plafona odmah do vrata i klupa za obuvanje.',
+          kuhinja: 'Radna ploča ide pod prozor ka ulici, a visoki elementi su uz zid.',
+          dnevna: 'Sto stoji u erkeru, a klizno staklo izlazi na terasu.',
+          hodnik: 'Odvaja spavaće sobe od dnevnog dijela.',
+          soba1: 'Bračni krevet, dva noćna stočića i ormar od dva metra.',
+          soba2: 'Radni sto je uz staklena vrata ka terasi.',
+          soba3: 'Dječija soba, sa prozorima na dvije strane.',
+          kupatilo: 'Kada, umivaonik i visok prozor, pa niko ne vidi unutra.',
+          toalet: 'Za goste, odmah do ulaza.',
+          garaza: 'Jedan auto i polica za alat uz zid.',
+          terasa: 'Natkrivena, sa stolom za četvoro.',
+          trijem: 'Suv prilaz do ulaza, iza drvenih letvica.',
+        },
+      },
     },
-  } as Record<string, { uvod: string; opis: string }>,
+  } as Record<string, TekstKuce>,
   ponuda: {
     naslov: 'Šta ulazi u cijenu',
     siva: {
@@ -160,7 +211,104 @@ export const me = {
       ['Brisanje na zahtjev', 'Javi se istim kontaktom sa kojeg je poslat upit i podaci se brišu odmah.'],
     ],
   },
-  pocetna: { naslov: 'Okućnica, montažne kuće', otvori: 'Otvori Lipu' },
+  faze: {
+    naslov: 'Faze gradnje',
+    traje: 'Traje',
+    radi: 'Radi',
+    ti: 'Obezbjeđuješ ti',
+    dijelovi: {
+      temelj: { ime: 'Priprema i temelj', traje: '3 do 4 sedmice' },
+      siva: { ime: 'Siva faza', traje: '2 do 3 sedmice' },
+      kljuc: { ime: 'Ključ u ruke', traje: '7 do 10 sedmica' },
+    },
+    stavke: {
+      plac: {
+        ime: 'Plac',
+        opis: 'Izlazimo na teren, mjerimo i obilježavamo kuću. Provjeravamo prilaz za kamion i dizalicu.',
+        traje: '1 dan',
+        radi: 'naš inženjer',
+        ti: 'dozvolu, struju i vodu na placu',
+      },
+      iskop: {
+        ime: 'Iskop',
+        opis: 'Skida se zemlja i kopaju temeljne trake, tačno po obilježenoj kući.',
+        traje: '2 do 3 dana',
+        radi: 'tvoj izvođač temelja',
+        ti: 'bager i odvoz zemlje',
+      },
+      salovanje: {
+        ime: 'Šalovanje',
+        opis: 'Daske drže oblik ploče. U njih ide izolacija, armatura i cijevi za vodu i odvod.',
+        traje: '4 do 6 dana',
+        radi: 'tvoj izvođač, po našem crtežu',
+        ti: 'materijal za ploču',
+      },
+      ploca: {
+        ime: 'Ploča',
+        opis: 'Beton se izliva u jednom danu, pa odležava. Dolazimo da provjerimo mjere prije montaže.',
+        traje: '2 do 3 sedmice',
+        radi: 'tvoj izvođač, mi mjerimo',
+        ti: 'beton i pumpu',
+      },
+      zidovi: {
+        ime: 'Zidovi',
+        opis: 'Paneli stižu gotovi iz hale i slažu se dizalicom. Raspored kuće vidi se već prvog dana.',
+        traje: '3 do 5 dana',
+        radi: 'naša ekipa',
+        ti: 'slobodan prilaz placu',
+      },
+      krov: {
+        ime: 'Krov',
+        opis: 'Konstrukcija, crijep i oluci. Uz krov se ugrađuju i prozori, pa je kuća zatvorena.',
+        traje: '1 do 2 sedmice',
+        radi: 'naša ekipa',
+        ti: 'ništa',
+      },
+      fasada: {
+        ime: 'Fasada',
+        opis: 'Malter, drvena obloga i garažna vrata, u bojama sa sajta.',
+        traje: '3 do 4 sedmice',
+        radi: 'naša ekipa',
+        ti: 'potvrdu boja i materijala',
+      },
+      gotova: {
+        ime: 'Gotova kuća',
+        opis: 'Podovi, kupatilo, vrata i rasvjeta su završeni. Obilazimo kuću zajedno i predajemo ključ.',
+        traje: '4 do 6 sedmica',
+        radi: 'naša ekipa',
+        ti: 'kuhinju, namještaj i dvorište',
+      },
+    },
+  },
+  kuceStrana: {
+    naslov: 'Kuće',
+    uvod: 'Cijene su primjer, za paket ključ u ruke.',
+    izbor: 'Izbor kuća',
+    velicina: 'Veličina',
+    velicine: { mala: 'do 70 m²', srednja: '71 do 110 m²', velika: 'preko 110 m²' },
+    tip: 'Tip',
+    tipovi: { prizemna: 'Prizemna', potkrovlje: 'Sa potkrovljem', sprat: 'Na sprat' },
+    sve: 'Sve',
+    // jedna, dvije do četiri, pet i više; bira računski jezik (Intl.PluralRules)
+    broj: { one: '{n} kuća', few: '{n} kuće', other: '{n} kuća' } as Record<string, string>,
+    spavace: { one: '{n} spavaća soba', few: '{n} spavaće sobe', other: '{n} spavaćih soba' } as Record<string, string>,
+    prazno: 'Nema kuće sa tim izborom.',
+    ponisti: 'Prikaži sve kuće',
+    od: 'od {cijena}',
+    otvori: 'Oboji i okreni',
+    upit: 'Pošalji upit',
+    slika: 'Kuća {kuca}, {tip}',
+  },
+  pocetna: {
+    naslov: 'Okućnica, montažne kuće',
+    otvori: 'Otvori Lipu',
+    kuce: 'Dvanaest kuća, od 48 do 168 m²',
+    kuceOpis:
+      'Četiri možeš odmah da obojiš, okreneš i prođeš iznutra. Za ostale pošalji upit. Cijene su primjer, za ključ u ruke.',
+    sveKuce: 'Pogledaj svih dvanaest kuća',
+    kraj: 'Napravi svoju, pa pitaj',
+    krajOpis: 'Izaberi naselje, boje i paket. Uz upit dobijamo tačno ono što si izabrao, pa odgovaramo pravom ponudom.',
+  },
 }
 
 export type Tekst = typeof me

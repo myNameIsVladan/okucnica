@@ -48,6 +48,8 @@ Sajt je skup gotovih stranica sa jednim serverskim poslom: slanjem upita. Protot
 | O12 | Bojenje fotografije kreće na prvi dodir ili prelaz mišem *(2026-12-25)* | podrazumijevana fotografija već ima prave boje; ocjena brzine na telefonu 67 → 97 | odmah pri otvaranju |
 | O13 | Okviri prozora u maski su pravi četvorouglovi (`izrada/maske.py`) *(2026-12-25)* | maska po pikselima je davala neravne bijele okvire | maska po pikselima |
 | O14 | Slika kuće u boji za upit pravi se na samoj stranici upita *(2026-12-25)* | radi i kad se upit otvori iz podijeljenog linka | prenos kroz memoriju pregledača |
+| O15 | `build.format: 'preserve'` *(2026-12-25)* | uz `file` je folder `/kuce/` zaklanjao stranicu `/kuce`, pa je server javljao da je nema | posebna adresa za ponudu |
+| O16 | 3D osnova je mreža na koju se projektuje slika makete *(2026-12-25)* | u miru izgleda isto kao fotografija, a ipak se naginje; naginjanje je ograničeno na 17° jer se dalje vide strane kojih na slici nema | obični 3D materijali, izgledali su kao crtež |
 
 Obrazloženja i izvori: `istrazivanje.md`.
 
@@ -60,7 +62,7 @@ montazne-kuce-2/
 │  ├─ dijelovi/         PrviEkran · Izbori · Faze · Kartica · Prolazak · Osnova · Ponuda · Zavrsno
 │  ├─ kuca/             fotografija.ts (boje) · model3d.ts · osnova3d.ts · maketa.ts · prolazak.ts · izbori.ts
 │  ├─ racun/            cijena.ts · link.ts · povrsine.ts · sazetak.ts · upit.ts   (čista logika, testovi pored)
-│  ├─ podaci/           kuce/{lipa,dunja,orah,breza}.ts · kartice.ts · faze.ts · boje.ts
+│  ├─ podaci/           kuce/{lipa,dunja,orah,breza}.ts · makete/ (zidovi i namještaj osnove) · kartice.ts · faze.ts · boje.ts
 │  ├─ tekst/            me.ts · en.ts
 │  └─ stil/             tokeni.css · osnova.css · dijelovi
 ├─ public/media/<kuca>/ naselja, maske, faze, osnova, sobe, stilovi, video, model.glb

@@ -7,6 +7,7 @@ export default defineConfig({
   adapter: node({ mode: 'standalone' }),
   trailingSlash: 'never',
   // stil je u samoj stranici, da kuća na sporoj mreži ne čeka još jedan zahtjev
-  build: { format: 'file', inlineStylesheets: 'always' },
+  // preserve: /kuce je kuce/index.html, inače folder /kuce/ zakloni istoimenu stranicu
+  build: { format: 'preserve', inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
 })

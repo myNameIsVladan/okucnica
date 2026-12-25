@@ -37,6 +37,18 @@ export interface Prostorija {
 
 export type Tacka = [number, number, number]
 
+/** Pogled na maketu odozgo; slika makete je snimljena iz istog položaja. */
+export interface Osnova {
+  sredina: Tacka
+  daljina: number
+  /** Nagib od okomitog pogleda, u radijanima. */
+  nagib: number
+  /** Vidno polje u stepenima. */
+  ugao: number
+  /** Gdje stoji natpis kad bi sredina sobe pala na važan komad namještaja. */
+  natpisi: Record<string, Tacka>
+}
+
 export interface PunaKuca {
   oznaka: string
   paketi: Record<Paket, number>
@@ -52,4 +64,7 @@ export interface PunaKuca {
   staze: Pravougaonik[]
   /** Zidne lampe koje gore uveče. */
   lampe: [number, number][]
+  osnova: Osnova
+  /** U kojim stilovima postoji slika sobe; dnevna je slika samog stila. */
+  slikeSoba: Record<string, Stil[]>
 }

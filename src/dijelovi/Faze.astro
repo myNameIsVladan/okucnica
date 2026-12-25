@@ -1,0 +1,81 @@
+---
+import { DIJELOVI_GRADNJE, FAZE } from '../podaci/faze'
+import type { PunaKuca } from '../podaci/tipovi'
+import { type Jezik, tekst } from '../tekst'
+
+interface Props {
+  kuca: PunaKuca
+  jezik?: Jezik
+}
+const { kuca, jezik = 'me' } = Astro.props
+const t = tekst(jezik).faze
+const put = `/media/${kuca.oznaka}`
+const slika = (s: string | null) => (s ? `${put}/faze/${s}` : `${put}/naselja/ravnica`)
+let prva = 0
+const dijelovi = DIJELOVI_GRADNJE.map((d) => {
+  const od = prva
+  prva += d.faza
+  return { ...d, od, faze: FAZE.slice(od, prva) }
+})
+---
+{/* Bez skripte i uz smanjeno kretanje ovo je niz od osam faza; inače ga faze.ts slaže u jedan kadar koji prati skrol. */}
+<section class="faze" id="faze" aria-labelledby="naslov-faza" style={`--faza:${FAZE.length}`}>
+  <h2 class="mirno-naslov" id="naslov-faza">{t.naslov}</h2>
+  <div class="gradnja">
+    <div class="tekst"></div>
+    <div class="slojevi"></div>
+    <div class="fdok">
+      <div class="podaci"></div>
+      <div class="dijelovi">
+        {
+          dijelovi.map((d) => (
+            <div style={`flex:${d.faza}`}>
+              <p>
+                <b>{t.dijelovi[d.oznaka].ime}</b> <span>{t.dijelovi[d.oznaka].traje}</span>
+              </p>
+              <ol start={d.od + 1}>
+                {d.faze.map((f) => (
+                  <li>
+                    <button type="button">
+                      <i />
+                      <span>{t.stavke[f.oznaka].ime}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+  {
+    FAZE.map((f) => {
+      const s = t.stavke[f.oznaka]
+      const deo = dijelovi.find((d) => d.faze.includes(f))
+      return (
+        <article class="mirno" data-faza={f.oznaka}>
+          <img
+            src={`${slika(f.slika)}.webp`}
+            srcset={`${slika(f.slika)}-1100.webp 1100w, ${slika(f.slika)}.webp 1672w`}
+            sizes="(max-width: 760px) 90vw, 100vw"
+            alt={s.ime}
+            width="1672"
+            height="941"
+            loading="lazy"
+          />
+          <div class="naziv">
+            <h3>{s.ime}</h3>
+            <p>{s.opis}</p>
+          </div>
+          <dl>
+            <div><dt>{t.traje}</dt><dd>{s.traje}</dd></div>
+            <div><dt>{t.radi}</dt><dd>{s.radi}</dd></div>
+            <div><dt>{t.ti}</dt><dd>{s.ti}</dd></div>
+          </dl>
+          {deo && <p class="dio">{t.dijelovi[deo.oznaka].ime}</p>}
+        </article>
+      )
+    })
+  }
+</section>

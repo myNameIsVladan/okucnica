@@ -5,6 +5,8 @@ Izvor svega za Lipu je u `specs/001-sajt/dizajn/prototip/` (Blender skripte, upu
 | Šta | Kako |
 |---|---|
 | Manje slike za telefon | `python izrada/slike.py lipa` |
+| Slike za ponudu | `python izrada/kartice.py` |
+| Slika osnove | iz prototipa: vodič `vodic-osnova.png`, izrada slike, pa `python poravnaj.py`; rezultat u `public/media/<kuca>/osnova/` |
 | 3D model (4,9 → 1,5 MB) | `pnpm dlx @gltf-transform/cli@4.5.1 weld ulaz.glb w.glb`, pa `meshopt w.glb public/media/lipa/model.glb --level medium` |
 | Probni klip za skrol | Blender `prolazak.py -- dnevna dnevna_kraj 5 skrol`, pa ffmpeg sa `-g 4 -bf 0` |
 | Mjerenje skrola | `pnpm preview`, pa `node izrada/mjeri-skrol.mjs 390 844 4` |
