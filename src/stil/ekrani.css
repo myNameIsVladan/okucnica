@@ -466,11 +466,16 @@ legend {
 }
 .galerija .okvir {
   position: relative;
-  flex: 1;
-  aspect-ratio: 3 / 2;
+  flex: 1 0 auto;
   overflow: hidden;
   border-radius: var(--radijus);
   background: var(--krov-svijetli);
+}
+/* visina iz razmaka, da okvir ni u starijem Safariju ne padne na nulu */
+.galerija .okvir::before {
+  content: "";
+  display: block;
+  padding-top: 66.6%;
 }
 .galerija img {
   position: absolute;
@@ -515,6 +520,11 @@ legend {
 .hod {
   position: relative;
   background: #11151b;
+}
+.hod figure,
+.galerija .okvir {
+  background-size: cover;
+  background-position: 50%;
 }
 .hod img,
 .hod video {
@@ -624,9 +634,6 @@ legend {
   }
   .hod figure:not(:first-child) {
     visibility: hidden;
-  }
-  .hod figure:not(:first-child):not(.moze) img {
-    display: none;
   }
   .hod .prethodna {
     position: absolute;

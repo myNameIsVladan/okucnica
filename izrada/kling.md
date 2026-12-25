@@ -26,9 +26,9 @@ node izrada/video.mjs lipa orah izvor/kling/orah-ceo-16s.mp4@1-381
 node izrada/video.mjs lipa gradski izvor/kling/gradski-ceo-16s-720p.mp4
 ```
 
-## Drugi dio obilaska (čeka Vladanovo „da“ za kredite)
+## Drugi dio obilaska
 
-Film sada ide od ulaza do terase. Za hodnik, tri spavaće sobe, kupatilo, toalet i garažu postoje ključni kadrovi u `specs/001-sajt/dizajn/prototip/slike/obilazak/` (`<stil>-<soba>.png`, `garaza.png`), snimljeni sa vrata sobe. Procjena: još jedan klip od 16 s po stilu, 240 kredita, za sva tri stila 720. Prvo samo Hrast i lan, pa ostali tek kad je dobar.
+Hodnik, spavaće sobe, kupatilo, toalet i garaža su napravljeni bez Klinga (`izrada/hod.mjs`), pa za njih krediti nijesu potrebni.
 
 ## Budžet
 

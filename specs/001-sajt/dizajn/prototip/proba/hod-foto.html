@@ -1,0 +1,43 @@
+<!doctype html><meta charset="utf-8"><title>Hod kroz fotografiju</title><style>body{margin:0}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../proba/lib/three.module.min.js"}}</script>
+<script type="module">
+// fotografija prostorije se projektuje na 3D model iste prostorije, pa kamera kroz nju stvarno prolazi
+import * as THREE from 'three'
+import { enterijer, kamera } from './enterijer.js'
+const q = new URLSearchParams(location.search), W = +(q.get('w') ?? 1280), V = +(q.get('h') ?? 720)
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, V); r.setPixelRatio(1); r.outputColorSpace = THREE.LinearSRGBColorSpace; document.body.append(r.domElement)
+const s = await enterijer()
+const nebo = new THREE.Mesh(new THREE.SphereGeometry(60, 48, 24)); s.add(nebo)
+const U = { slika: { value: null }, dubina: { value: null }, izvor: { value: new THREE.Matrix4() }, bl: { value: .05 }, da: { value: 90 } }
+const m = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: U,
+  vertexShader: 'varying vec4 w; void main(){ w = modelMatrix * vec4(position,1.); gl_Position = projectionMatrix * viewMatrix * w; }',
+  fragmentShader: `varying vec4 w; uniform sampler2D slika, dubina; uniform mat4 izvor; uniform float bl, da;
+  float lin(float d){ return bl*da/(da-d*(da-bl)); }
+  void main(){ vec4 p = izvor*w; vec2 u = p.xy/p.w*.5+.5; vec2 v = clamp(u, .001, .999);
+    float d = lin(textureLod(dubina, v, 0.).r); float sakriven = smoothstep(.03, .10, (p.w - d)/max(d,.3));
+    vec3 c = texture2D(slika, v).rgb; 
+    if (sakriven > 0.) { // šta stoji iza ivice ne postoji na fotografiji: uzmi najbližu tačku iste dubine
+      vec3 z = vec3(0.); float n = 0.;
+      for (int i = 0; i < 24; i++) for (int k = 1; k <= 16; k++) { float a = float(i)*.2618, h = float(k); vec2 t = v + vec2(cos(a), sin(a)*1.78)*h*h*.0014; if (t.x<0.||t.x>1.||t.y<0.||t.y>1.) continue;
+        float e = lin(textureLod(dubina, t, 0.).r); float g = exp(-abs(e-p.w)/p.w*22.)/(h*h*h); z += textureLod(slika, t, clamp(log2(h*h*.5), 0., 6.)).rgb*g; n += g; }
+      if (n > 1e-5) c = mix(c, z/n, sakriven); }
+    gl_FragColor = vec4(c, 1.); }` })
+s.traverse((o) => { if (o.isMesh) o.material = m }); s.background = null
+const spusti = (c, k) => { c.projectionMatrix.elements[9] = -(k[3] ?? 0); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return c }
+const sobe = {}, bit = async (b) => createImageBitmap(await (await fetch(b)).blob())
+window.dodaj = async (ime, slika, k) => {
+  if (!k) { sobe[ime] = { ravna: await bit(slika) }; return }
+  const ka = spusti(kamera(k, 16 / 9), k), dub = new THREE.WebGLRenderTarget(2048, 1152, { depthTexture: new THREE.DepthTexture(2048, 1152, THREE.FloatType) })
+  r.setRenderTarget(dub); r.clear(); r.render(s, ka); r.setRenderTarget(null)
+  const t = await new THREE.TextureLoader().loadAsync(slika); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 16
+  sobe[ime] = { k, t, dubina: dub.depthTexture, izvor: new THREE.Matrix4().multiplyMatrices(ka.projectionMatrix, ka.matrixWorldInverse) } }
+const platno = Object.assign(document.createElement('canvas'), { width: W, height: V }), g = platno.getContext('2d', { alpha: false })
+// pomak: desno, gore, naprijed (m), okret (stepeni, + desno); ravna slika se samo približi
+const crtaj = (ime, [x, y, z, o], a) => { const S = sobe[ime]; g.globalAlpha = a
+  if (S.ravna) { const u = 1 + z * .12; g.drawImage(S.ravna, W * (1 - u) / 2, V * (1 - u) / 2, W * u, V * u); return }
+  U.slika.value = S.t; U.dubina.value = S.dubina; U.izvor.value.copy(S.izvor)
+  const c = kamera(S.k, W / V), n = new THREE.Vector3(), d = new THREE.Vector3(); c.matrixWorld.extractBasis(d, new THREE.Vector3(), n); n.y = 0; n.normalize()
+  c.position.addScaledVector(d, x).addScaledVector(n, -z); c.position.y += y; c.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), -o * Math.PI / 180); c.updateMatrixWorld(); r.render(s, spusti(c, S.k)); g.drawImage(r.domElement, 0, 0) }
+window.kadar = (slojevi) => { for (const [ime, pomak, a] of slojevi) if (a > 0) crtaj(ime, pomak, a); return platno.toDataURL('image/jpeg', .97).slice(23) }
+document.title = 'gotovo'
+</script>

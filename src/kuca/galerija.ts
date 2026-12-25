@@ -35,7 +35,10 @@ export function pratiStil(kuca: PunaKuca, izbori: StanjeIzbora, dio: HTMLElement
     for (const o of slike) {
       const mjesto = o.dataset.mjestoSlike ?? ''
       const opis = popuni(t.osnova.slikaSobe, { soba: t.obilazak.mjesta[mjesto], stil: t.stil[stil] })
-      zamijeni(o.querySelector('img') as HTMLImageElement, slikaPuta(kuca, mjesto, stil), opis)
+      const nova = slikaPuta(kuca, mjesto, stil)
+      const okvir = o.querySelector<HTMLElement>('.okvir') ?? o
+      okvir.style.backgroundImage = nova.naznaka
+      zamijeni(o.querySelector('img') as HTMLImageElement, nova, opis)
     }
   })
 }

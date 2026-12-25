@@ -1,4 +1,4 @@
-import { PUT } from '../podaci/prolazak'
+import { BEZ_REZA, PUT } from '../podaci/prolazak'
 import type { PunaKuca, Stil } from '../podaci/tipovi'
 import { mirovanje, vrijemeFilma } from '../racun/film'
 import { popuni, tekstStranice } from '../tekst'
@@ -14,7 +14,9 @@ const PRST = 0.45
 /** Za koliko ms kamera pređe veći dio puta do prsta. */
 const GLATKO = 95
 /** Koliko dugo film smije da ne napreduje prije nego što ostanu fotografije. */
-const STRPLJENJE = 12000
+const STRPLJENJE = 20000
+/** Koliko se najduže čeka film na početku; poslije se ide po fotografijama dok ne stigne. */
+const CEKANJE = 6000
 
 const ZADNJE = PUT.length - 1
 
@@ -55,7 +57,7 @@ export function pokreniObilazak(kuca: PunaKuca, izbori: StanjeIzbora) {
   let zakljucano = false
   let nacrtano = -1
 
-  const filmDo = () => (film?.vidi ? film.vremena.length - 1 : 0)
+  const filmDo = () => (film?.vidi ? BEZ_REZA : 0)
 
   function nacrtaj() {
     const i = Math.min(ZADNJE, Math.floor(sada))
@@ -81,7 +83,6 @@ export function pokreniObilazak(kuca: PunaKuca, izbori: StanjeIzbora) {
     kadar?.setAttribute('data-sada', PUT[n])
     if (natpis) natpis.textContent = t.obilazak.mjesta[PUT[n]]
     for (const [j, d] of dugmad.entries()) d.setAttribute('aria-current', j === n ? 'step' : 'false')
-    for (const [j, o] of okviri.entries()) if (Math.abs(j - n) <= 2) o.classList.add('moze')
     const d = dugmad[n]
     lista?.scrollTo({
       left: d.offsetLeft - (lista.clientWidth - d.offsetWidth) / 2,
@@ -135,12 +136,12 @@ export function pokreniObilazak(kuca: PunaKuca, izbori: StanjeIzbora) {
   async function idiNa(i: number) {
     const moj = ++skok
     if (Math.abs(i - sada) <= 1.01 || MIRNO) return idi(i)
-    okviri[i].classList.add('moze')
     await kadar?.animate({ opacity: [1, 0] }, { duration: 140, fill: 'forwards' }).finished.catch(() => {})
     if (moj !== skok) return
     cilj = sada = i
     kreni()
     const slika = okviri[i].querySelector('img')
+    if (slika) slika.fetchPriority = 'high'
     const f = film
     const stiglo =
       f?.vidi && i < f.vremena.length
@@ -229,23 +230,27 @@ export function pokreniObilazak(kuca: PunaKuca, izbori: StanjeIzbora) {
     if (ucitava) ucitava.hidden = true
     stani()
   }
+  function otkljucaj() {
+    zakljucano = false
+    if (ucitava) ucitava.hidden = true
+  }
   async function ucitaj(stil: Stil, prvi: boolean) {
     skloni()
     const vremena = kuca.film[stil]
-    const stednja = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
-    if (!vremena || MIRNO || stednja) return
+    // obilazak se otvara namjerno i ide samo dok ga prst vodi, pa film radi i uz štednju baterije ili podataka
+    if (!vremena) return
     const video = document.createElement('video')
     const ovaj: Film = { video, vremena, prekini: new AbortController(), adresa: '', spreman: false, vidi: false }
     film = ovaj
     video.muted = true
+    video.defaultMuted = true
     video.playsInline = true
     video.preload = 'auto'
     video.disablePictureInPicture = true
     video.tabIndex = -1
     video.setAttribute('aria-hidden', 'true')
     video.style.visibility = 'hidden'
-    // film je iznad svojih prostorija, a ispod ostalih koje se poslije pretapaju preko njega
-    okviri[vremena.length].before(video)
+    okviri[okviri.length - 1].after(video)
     zakljucano = prvi && cilj < vremena.length
     const javi = (dio: number) => {
       if (!ucitava || film !== ovaj || !zakljucano) return
@@ -253,6 +258,7 @@ export function pokreniObilazak(kuca: PunaKuca, izbori: StanjeIzbora) {
       ucitava.textContent = popuni(t.obilazak.ucitava, { n: String(Math.round(dio * 100)) })
     }
     javi(0)
+    if (zakljucano) setTimeout(() => film === ovaj && !ovaj.vidi && otkljucaj(), CEKANJE)
     try {
       const put = filmPuta(kuca, stil, matchMedia('(max-width: 760px) and (orientation: portrait)').matches)
       video.dataset.film = put
@@ -282,20 +288,21 @@ export function pokreniObilazak(kuca: PunaKuca, izbori: StanjeIzbora) {
   })
 }
 
-/** Gotovo kad je prvi kadar tu; greška, prekid ili predugo čekanje odustaju. */
+/** Gotovo kad je prvi kadar tu; greška ili prekid odustaju. Dotle posjetilac ide po fotografijama. */
 function otvoriVideo(video: HTMLVideoElement, adresa: string, prekid: AbortSignal) {
   return new Promise<void>((gotovo, odustani) => {
     const kraj = new AbortController()
     const opcije = { once: true, signal: kraj.signal }
     const zavrsi = (f: () => void) => {
-      clearTimeout(rok)
       kraj.abort()
       f()
     }
-    const rok = setTimeout(() => zavrsi(() => odustani(new Error('predugo'))), STRPLJENJE)
     video.addEventListener('loadeddata', () => zavrsi(gotovo), opcije)
     video.addEventListener('error', () => zavrsi(() => odustani(video.error)), opcije)
     prekid.addEventListener('abort', () => zavrsi(() => odustani(prekid.reason)), opcije)
+    // iPhone koji štedi bateriju pusti film tek na dodir; click i touchend su dodiri koje priznaje
+    for (const d of ['touchend', 'click'] as const)
+      document.addEventListener(d, () => probudi(video), { signal: kraj.signal, passive: true })
     video.src = adresa
     video.load()
     // iPhone učitava kadrove tek kad se video pusti

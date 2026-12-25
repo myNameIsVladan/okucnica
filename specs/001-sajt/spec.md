@@ -182,7 +182,7 @@ Tekst i slike priprema Claude, videe pokreće Vladan na svom Kling nalogu. Tuđe
 - [P2] Upiti sa demo sajta stižu Vladanu.
 - [P3] Maker je uzor samo za tip i oblik kuće.
 - [P4] Kvadratura se računa iz našeg modela.
-- [P5] Obilazak ide kroz sve prostorije. Film za sada pokriva put od ulaza do terase, a ostale prostorije su fotografije koje se pretapaju; film za njih čeka Vladanovo odobrenje kredita. *(izmjena 2026-12-25)*
+- [P5] Obilazak ide filmom kroz svih 12 prostorija. Od ulaza do terase kamera ide bez reza, a dalje se između prostorija kratko pretopi. Fotografije ostaju kao rezerva dok se film učitava ili kad ne stigne. *(izmjena 2026-12-25)*
 - [P6] Ako AI video ne bude dovoljno dobar, prolazak se pravi od slika koje se na skrol približavaju i pretapaju. Priča US3 ostaje ista.
 - [P7] Upiti se brišu poslije 90 dana.
 - [P8] Kupovina kredita za video ide samo uz Vladanovo odobrenje, sa količinom i cijenom.

@@ -91,7 +91,7 @@ Poslije svakog zadatka prolaze `pnpm provjeri` (Biome, tipovi, Vitest) i `pnpm b
 ## Faza 7: Pregled Lipe (etapa 5)
 - [X] T042a [US3] Obilazak kao posebna stranica `/obilazak/lipa` po uzoru na Staru Varoš; na stranici kuće samo slike svih prostorija (FR-012 do FR-015, odluka Vladana 2026-12-25)
 - [X] T042b [US3] Fotografije hodnika, toaleta i garaže i ravni kadrovi spavaćih soba i kupatila, u sva tri stila (FR-012, FR-014, NFR-003)
-- [ ] T042c [US3] Film i za hodnik, spavaće sobe, kupatilo, toalet i garažu. **Čeka Vladanovo „da“ za kredite.**
+- [X] T042c [US3] Film i za hodnik, spavaće sobe, kupatilo, toalet i garažu, bez Klinga: `izrada/hod.mjs` projektuje fotografiju na 3D model prostorije i kroz nju vodi kameru. Film radi i kad telefon štedi bateriju; mutna slika stoji umjesto praznog okvira na sporoj mreži
 - [ ] T043 Svi scenariji US1 do US5 na telefonu i računaru, tabela prolazi/ne prolazi
 - [ ] T044 **Vladan odobrava kvalitet Lipe (SC-004).** Do tada se druge kuće ne prave.
 

@@ -31,7 +31,7 @@ const stil = kuca.stilovi[0]
         PUT.map((m, i) => {
           const s = slikaPuta(kuca, m, stil)
           return (
-            <figure data-mjesto-slike={m}>
+            <figure data-mjesto-slike={m} style={`background-image:${s.naznaka}`}>
               <img
                 src={s.src}
                 srcset={s.srcset}

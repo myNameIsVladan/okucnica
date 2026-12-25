@@ -1,3 +1,4 @@
+import naznake from '../podaci/naznake.json'
 import type { PunaKuca, Stil } from '../podaci/tipovi'
 
 /** Prostorija bez slike u izabranom stilu (garaža je ista u svakom) uzima prvi stil koji postoji. */
@@ -21,6 +22,13 @@ export const filmPuta = (kuca: PunaKuca, stil: Stil, telefon: boolean) =>
 
 /** Prostorija preko cijelog ekrana i u galeriji. */
 export function slikaPuta(kuca: PunaKuca, mjesto: string, stil: Stil) {
-  const put = `/media/${kuca.oznaka}/prolazak/${mjesto}-${stilSlike(kuca, mjesto, stil)}`
-  return { src: `${put}.webp`, srcset: `${put}-640.webp 640w, ${put}-1100.webp 1100w, ${put}.webp 1672w` }
+  const ime = `${mjesto}-${stilSlike(kuca, mjesto, stil)}`
+  const put = `/media/${kuca.oznaka}/prolazak/${ime}`
+  // sitna mutna slika u samoj stranici: na sporoj mreži se odmah vidi prostorija, a ne prazan okvir
+  const sitna = (naznake as Record<string, Record<string, string>>)[kuca.oznaka]?.[ime]
+  return {
+    naznaka: sitna ? `url(data:image/webp;base64,${sitna})` : 'none',
+    src: `${put}.webp`,
+    srcset: `${put}-640.webp 640w, ${put}-1100.webp 1100w, ${put}.webp 1672w`,
+  }
 }

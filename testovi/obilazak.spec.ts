@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
-import { PUT } from '../src/podaci/prolazak'
+import { lipa } from '../src/podaci/kuce/lipa'
 import { otvori } from './pomoc'
 
 const IMENA = [
@@ -19,6 +19,7 @@ const IMENA = [
 ]
 const soba = (page: Page) => page.locator('#soba')
 const film = (page: Page) => page.locator('#kadar video')
+const trajanje = (page: Page) => film(page).evaluate((v: HTMLVideoElement) => v.duration)
 const vrijeme = (page: Page) => film(page).evaluate((v: HTMLVideoElement) => v.currentTime)
 const spreman = (page: Page) => expect(page.locator('#kadar')).toHaveAttribute('data-film', '', { timeout: 20000 })
 const slikaSobe = (page: Page, mjesto: string) => page.locator(`#kadar [data-mjesto-slike=${mjesto}] > img`).first()
@@ -97,7 +98,8 @@ test('US3.2: prst nadolje ide naprijed, nagore nazad', async ({ page }) => {
   await expect.poll(() => vrijeme(page)).toBeLessThan(daleko - 1.5)
 })
 
-test('US3.2: poslije filma se prst uvijek zaustavi na čistoj fotografiji', async ({ page }) => {
+test('US3.2: bez filma se prst uvijek zaustavi na čistoj fotografiji', async ({ page }) => {
+  await page.route('**/*.mp4', (r) => r.abort())
   await page.goto('/obilazak/lipa#hodnik')
   await expect(soba(page)).toHaveText('Hodnik')
   await vidiSe(page, 'hodnik')
@@ -117,8 +119,8 @@ test('US3.2: dugmad i tastatura vode u svih 12 prostorija', async ({ page }) => 
     await page.locator('#prostorije').getByRole('button', { name: ime, exact: true }).click()
     await expect(soba(page)).toHaveText(ime)
     await expect(page.locator('#prostorije [aria-current=step]')).toHaveText(ime)
-    if (i > 4) await vidiSe(page, PUT[i])
-    else await expect(film(page)).toHaveCSS('visibility', 'visible')
+    await expect(film(page)).toHaveCSS('visibility', 'visible')
+    await expect.poll(() => vrijeme(page)).toBeCloseTo(Math.min(lipa.film.orah?.[i] ?? -1, await trajanje(page)), 0)
   }
   await page.keyboard.press('Home')
   await expect(soba(page)).toHaveText('Ulaz')
@@ -169,11 +171,15 @@ test('US3.2: Safari odbije film iz memorije, pa se otvori sa adrese', async ({ p
   await expect.poll(() => vrijeme(page)).toBeGreaterThan(4)
 })
 
-test('US3.2: jedan potez kroz fotografije ne preskače prostoriju', async ({ page }) => {
+test('US3.2: poslije terase jedan potez vodi u sljedeću prostoriju i staje tačno u njoj', async ({ page }) => {
   await page.goto('/obilazak/lipa#hodnik')
+  await spreman(page)
   await expect(soba(page)).toHaveText('Hodnik')
+  const prije = await vrijeme(page)
   await povuci(page, 420)
   await expect(soba(page)).toHaveText('Spavaća soba 1')
+  await expect.poll(() => vrijeme(page)).toBeCloseTo(lipa.film.hrast?.[6] ?? -1, 1)
+  expect(prije).toBeCloseTo(lipa.film.hrast?.[5] ?? -1, 1)
 })
 
 test('US3.5: iz galerije se ulazi pravo u sobu, a zatvaranje vraća na kuću sa istim izborima', async ({ page }) => {
@@ -186,14 +192,14 @@ test('US3.5: iz galerije se ulazi pravo u sobu, a zatvaranje vraća na kuću sa 
   await expect(page).toHaveURL(/\/kuce\/lipa\?fasada=grafit&stil=orah$/)
 })
 
-test('obilazak je pristupačan, a uz smanjeno kretanje ide po fotografijama', async ({ browser, baseURL }) => {
+test('obilazak je pristupačan, a film radi i kad telefon štedi bateriju', async ({ browser, baseURL }) => {
   const c = await browser.newContext({ baseURL, reducedMotion: 'reduce' })
   const page = await c.newPage()
   await page.goto('/obilazak/lipa')
-  await expect(film(page)).toHaveCount(0)
+  await spreman(page)
   await page.keyboard.press('ArrowRight')
   await expect(soba(page)).toHaveText('Kuhinja')
-  await vidiSe(page, 'kuhinja')
+  await expect.poll(() => vrijeme(page)).toBeGreaterThan(4)
   expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([])
   await page.goto('/kuce/lipa')
   const { violations } = await new AxeBuilder({ page }).include('#unutra').analyze()
@@ -209,4 +215,16 @@ test('bez skripte se vidi svih 12 prostorija', async ({ browser, baseURL }) => {
   await expect(page.locator('#kadar img').last()).toBeVisible()
   await expect(page.locator('.upravljanje')).toBeHidden()
   await c.close()
+})
+
+test('na sporoj mreži se umjesto praznog okvira odmah vidi mutna slika prostorije', async ({ page }) => {
+  await page.route('**/prolazak/*', (r) => r.abort())
+  await page.goto('/kuce/lipa?stil=gradski')
+  for (const o of await page.locator('.galerija .okvir').all()) {
+    await expect(o).toHaveCSS('background-image', /^url\("data:image\/webp/)
+    expect((await o.boundingBox())?.height).toBeGreaterThan(80)
+  }
+  await page.goto('/obilazak/lipa#garaza')
+  await expect(page.locator('#kadar [data-mjesto-slike=garaza]')).toHaveCSS('visibility', 'visible')
+  await expect(page.locator('#kadar [data-mjesto-slike=garaza]')).toHaveCSS('background-image', /^url\("data:image/)
 })

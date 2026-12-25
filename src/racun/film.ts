@@ -7,8 +7,8 @@ export function vrijemeFilma(x: number, vremena: readonly number[]): number {
 }
 
 /**
- * Gdje obilazak stane kad posjetilac pusti prst. U filmu može bilo gdje, a između dvije fotografije
- * ide do sljedeće u smjeru kretanja, da slike ne ostanu preklopljene.
+ * Gdje obilazak stane kad posjetilac pusti prst. U neprekidnom dijelu filma može bilo gdje, a dalje
+ * ide do sljedeće prostorije u smjeru kretanja, da kadar ne ostane na pola pretapanja.
  */
 export function mirovanje(x: number, smjer: number, filmDo: number, zadnje: number): number {
   const u = Math.max(0, Math.min(zadnje, x))
