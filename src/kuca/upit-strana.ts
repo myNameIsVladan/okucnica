@@ -21,8 +21,8 @@ export function pokreniUpit() {
   // ---------- sažetak ----------
   const slicica = ({ kljuc }: Red) => {
     if (!kljuc || !izbori) return ''
-    if (kljuc === 'mjesto') return `/media/${k.oznaka}/naselja/${izbori.mjesto}-1100.webp`
-    if (kljuc === 'stil') return `/media/${k.oznaka}/stilovi/${izbori.stil}.webp`
+    if (kljuc === 'mjesto') return `/media/${k.oznaka}/naselja/${izbori.mjesto}-400.webp`
+    if (kljuc === 'stil') return `/media/${k.oznaka}/stilovi/${izbori.stil}-400.webp`
     return `/uzorci/${kljuc}-${izbori[kljuc as Dio]}.webp`
   }
   const crtaj = (redovi: Red[]) =>

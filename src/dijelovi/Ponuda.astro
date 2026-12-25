@@ -32,6 +32,7 @@ const paketi = [...PAKETI].sort((a, b) => kuca.paketi[a] - kuca.paketi[b])
             width="1672"
             height="941"
             loading="lazy"
+            fetchpriority="low"
           />
           <div class="gl">
             <h3>{t.paket[p].ime}</h3>
@@ -96,7 +97,7 @@ const paketi = [...PAKETI].sort((a, b) => kuca.paketi[a] - kuca.paketi[b])
       ))
     }
     <figure data-dio="stil">
-      <img src={`${put}/stilovi/${prvi.stil}.webp`} alt="" width="160" height="100" loading="lazy" />
+      <img src={`${put}/stilovi/${prvi.stil}-400.webp`} alt="" width="160" height="100" loading="lazy" />
       <figcaption>
         <span>{t.upit.enterijer}</span>
         <b>{t.stil[prvi.stil]}</b>

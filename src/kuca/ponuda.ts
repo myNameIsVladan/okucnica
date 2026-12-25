@@ -67,7 +67,7 @@ export function pokreniPonudu(kuca: PunaKuca, izbori: StanjeIzbora) {
       const dio = f.dataset.dio as Dio | 'stil'
       const slika = f.querySelector('img') as HTMLImageElement
       const naziv = f.querySelector('b') as HTMLElement
-      slika.src = dio === 'stil' ? `/media/${kuca.oznaka}/stilovi/${i.stil}.webp` : `/uzorci/${dio}-${i[dio]}.webp`
+      slika.src = dio === 'stil' ? `/media/${kuca.oznaka}/stilovi/${i.stil}-400.webp` : `/uzorci/${dio}-${i[dio]}.webp`
       naziv.textContent = dio === 'stil' ? t.stil[i.stil] : t.dio[dio].stavke[i[dio]]
     }
     const [iznos, paket] = document.querySelectorAll('#ukupno > *')

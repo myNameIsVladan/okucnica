@@ -61,6 +61,8 @@ Poslije svakog zadatka prolaze `pnpm provjeri` (Biome, tipovi, Vitest) i `pnpm b
 
 **Kontrolna tačka:** upit stiže → pokazati Vladanu.
 
+**Napomena 2026-12-25:** poslije dodavanja cijena kuća se na sporoj mreži vidi za 2,9 s (bilo 2,5; bez slike sive faze 2,7). Ta slika se učitava rano jer je zasad odmah ispod prvog ekrana. Ponovo izmjeriti kad između dođu prolazak i osnova, i na serveru gdje je uključeno sažimanje; SC-001 mora biti ispunjen prije objave.
+
 ## Faza 5: US4, US5, US6: osnova, faze, ponuda (P2) (etapa 3)
 - [ ] T030 [P] [US4] `src/kuca/maketa.ts` i `osnova3d.ts`; raspored makete ide u podatke kuće da važi za sve četiri. **Ispravka iz prototipa:** između dnevne i spavaće sobe 2 fali zid (x 5,35 do 6,47, y 10,95 do 11,07), a ormar stoji u otvoru; dodati zid, ormar pomjeriti uz hodnik, slika makete se pravi ponovo
 - [ ] T031 [US4] `src/dijelovi/Osnova.astro` i `src/kuca/osnova-strana.ts`: oznake, izbor sobe, površine, slika bez 3D-a (FR-016, FR-017)

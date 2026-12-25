@@ -14,7 +14,7 @@ const viber = import.meta.env.PUBLIC_VIBER ?? ''
 <Stranica naslov={`${t.naslov}, Okućnica`} strana="upit">
   <main id="sadrzaj" class="upit-strana">
     <section class="nebo sazetak" aria-label={t.izabrano}>
-      <img id="slika-kuce" alt="" width="1200" height="675" />
+      <img id="slika-kuce" alt="" width="1200" height="675" fetchpriority="high" />
       <div>
         <h2 id="ime-kuce"></h2>
         <dl id="stavke"></dl>
