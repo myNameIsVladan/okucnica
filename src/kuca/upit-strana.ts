@@ -85,7 +85,7 @@ export function pokreniUpit() {
     polje(p).addEventListener('input', () => polje(p).getAttribute('aria-invalid') === 'true' && provjeri(p))
   }
 
-  async function posalji(): Promise<{ status: number; greske?: Record<string, string> }> {
+  async function posalji(): Promise<{ status: number; demo?: boolean; greske?: Record<string, string> }> {
     try {
       const r = await fetch('/api/upit', {
         method: 'POST',
@@ -114,7 +114,7 @@ export function pokreniUpit() {
     if (lose.length) return polje(lose[0]).focus()
     dugme.disabled = true
     dugme.textContent = t.saljem
-    const { status, greske = {} } = await posalji()
+    const { status, demo, greske = {} } = await posalji()
     dugme.disabled = false
     dugme.textContent = t.posalji
     if (status === 200) {
@@ -123,6 +123,11 @@ export function pokreniUpit() {
         ime: polje('ime').value.trim().split(/\s+/)[0],
         kontakt: polje('kontakt').value.trim(),
       })
+      if (demo) {
+        nadji('poslat-naslov').textContent = t.demoNaslov
+        nadji('hvala').textContent = t.demo
+        nadji('stigli').hidden = true
+      }
       obrazac.hidden = true
       poslato.hidden = false
       poslato.focus()

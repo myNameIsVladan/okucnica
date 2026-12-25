@@ -111,7 +111,7 @@ Posjetilac bira crnogorski ili engleski.
 **Cijena i upit**
 - **FR-006**: Sistem MORA prikazati okvirnu cijenu koja prati izbore i paket (siva faza ili ključ u ruke), sa oznakom da je primjer. (US2)
 - **FR-007**: Upit MORA sadržati kuću, sve izbore, stil enterijera, paket i cijenu, a kupac dodaje ime, telefon ili mejl, mjesto gradnje i poruku. (US2)
-- **FR-008**: Upit MORA stići primaocu, uz potvrdu kupcu i zaštitu od robota. (US2)
+- **FR-008**: Upit MORA stići primaocu, uz potvrdu kupcu i zaštitu od robota. Dok podaci za slanje nijesu upisani, sajt je demo: obrazac radi i provjerava unos, ništa se ne šalje, a kupcu piše da je demo *(Vladan, 2026-12-25)*. (US2)
 - **FR-009**: Korisnik MORA moći da isti sažetak pošalje preko WhatsAppa ili Vibera. (US2)
 - **FR-010**: Izbori MORAJU ostati sačuvani dok kupac prelazi sa stranice na stranicu i mogu se podijeliti linkom. (US1, US2)
 
@@ -169,7 +169,7 @@ Tekst i slike priprema Claude, videe pokreće Vladan na svom Kling nalogu. Tuđe
 - **SC-004**: Vladan odobri fotografije, 3D i prolazak svake kuće kao dovoljno realistične prije objave.
 - **SC-005**: Prolazak i 3D rade bez vidljivog zastajkivanja na telefonu srednje klase.
 - **SC-006**: Ocjena brzine, pristupačnosti i vidljivosti na telefonu je najmanje 90 od 100.
-- **SC-007**: Svih 10 od 10 probnih upita stigne sa tačnim izborima.
+- **SC-007**: Svih 10 od 10 probnih upita stigne sa tačnim izborima. *(Važi tek kad se uključi pravo slanje; za demo se ne traži.)*
 
 ## Van obima
 - AI asistent, slobodan obilazak, kupčev plac sa fotografije, PDF, klizač doba dana, presjek zida, poređenje kuća, online plaćanje.

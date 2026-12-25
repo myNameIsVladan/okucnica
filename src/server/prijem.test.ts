@@ -47,6 +47,14 @@ const posalji = (tijelo: unknown, zaglavlja: Record<string, string> = {}, adresa
   )
 
 describe('prijem upita', () => {
+  it('bez podešavanja je demo: ispravan upit prolazi, ništa se ne šalje, a odgovor to kaže', async () => {
+    primi = napraviPrijem({ sajt: '', prima: '', salje: '', posalji: null, zapis: (z) => zapisi.push(z) })
+    const r = await posalji(dobar)
+    expect([r.status, await r.json()]).toEqual([200, { ok: true, demo: true }])
+    expect((await posalji({ ...dobar, kontakt: '' })).status).toBe(400)
+    expect(zapisi).toEqual(['demo, nije poslat', 'neispravan'])
+  })
+
   it('šalje mejl sa svim izborima, a cijenu računa sam', async () => {
     const r = await posalji({ ...dobar, cijena: 1, ukupno: 1 })
     expect(r.status).toBe(200)

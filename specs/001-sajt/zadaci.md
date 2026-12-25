@@ -57,7 +57,7 @@ Poslije svakog zadatka prolaze `pnpm provjeri` (Biome, tipovi, Vitest) i `pnpm b
 - [X] T026 [US2] WhatsApp, Viber i kopiranje sažetka (FR-009)
 - [X] T027 [US2] `src/dijelovi/Ponuda.astro` (šta ulazi u cijenu) i `Zavrsno.astro` na stranici kuće (FR-006)
 - [X] T028 [P] [US2] `src/pages/privatnost.astro`; `izrada/gmail-brisanje.gs` sa uputstvom, uključuje je Vladan (NFR-004)
-- [ ] T029 [US2] 10 probnih upita na pravi mejl (SC-007) → treba primalac, broj i ključ od Vladana
+- [X] T029 [US2] Demo način: bez podešavanja upit prođe provjeru, ne šalje se, i to piše kupcu; WhatsApp i Viber otvaraju poruku bez broja. Pravih 10 probnih upita (SC-007) tek kad Vladan odluči da se slanje uključi *(odluka 2026-12-25)*
 
 **Kontrolna tačka:** upit stiže → pokazati Vladanu.
 

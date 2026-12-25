@@ -210,6 +210,8 @@ export const me = {
     poslat: 'Upit je poslat',
     hvala: 'Hvala, {ime}. Javljamo se na {kontakt}.',
     stigli: 'Uz upit su otišli i kuća, izbori i okvirna cijena.',
+    demoNaslov: 'Upit je spreman',
+    demo: 'Ovo je demo sajt, pa upit nije poslat ni sačuvan. Na pravom sajtu bi sada stigao firmi, sa kućom, izborima i okvirnom cijenom.',
     ostale: 'Pogledaj ostale kuće',
   },
   privatnost: {

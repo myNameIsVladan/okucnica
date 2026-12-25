@@ -66,9 +66,9 @@ const viber = import.meta.env.PUBLIC_VIBER ?? ''
         </div>
       </form>
       <div class="poslato" id="poslato" hidden tabindex="-1">
-        <h1 class="naslov-strane">{t.poslat}</h1>
+        <h1 class="naslov-strane" id="poslat-naslov">{t.poslat}</h1>
         <p class="uvod" id="hvala"></p>
-        <p>{t.stigli}</p>
+        <p id="stigli">{t.stigli}</p>
         <a class="dugme tamno" href="/kuce">{t.ostale}</a>
       </div>
     </section>

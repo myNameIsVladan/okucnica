@@ -77,6 +77,16 @@ test('US2.3: poslat upit nosi izbore bez iznosa, a kupac dobija potvrdu', async 
   expect(greske).toEqual([])
 })
 
+test('demo: bez podešenog slanja piše da upit nije poslat', async ({ page }) => {
+  await otvori(page, VERZIJA, { boji: false })
+  await odgovaraj(page, 200, { ok: true, demo: true })
+  await popuni(page)
+  await page.click('#posalji')
+  await expect(page.locator('#poslat-naslov')).toHaveText('Upit je spreman')
+  await expect(page.locator('#hvala')).toContainText('demo sajt, pa upit nije poslat')
+  await expect(page.locator('#stigli')).toBeHidden()
+})
+
 test('US2.4: WhatsApp, Viber i kopiranje nose isti sažetak', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await otvori(page, VERZIJA, { boji: false })
@@ -153,7 +163,7 @@ test('pravi server: odbija neispravan upit i drugu adresu, a robota ne odaje', a
   expect(neispravan.status()).toBe(400)
   expect((await neispravan.json()).greske).toMatchObject({ ime: 'fali', kontakt: 'fali' })
   expect((await posalji({}, 'https://drugi.primjer')).status()).toBe(403)
-  expect(await (await posalji({ web: 'x' })).json()).toEqual({ ok: true })
+  expect(await (await posalji({ web: 'x' })).json()).toMatchObject({ ok: true })
 })
 
 test('pristupačnost i širina: kuća, upit i privatnost', async ({ page }) => {

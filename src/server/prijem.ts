@@ -22,7 +22,8 @@ export interface Okolina {
   sajt: string
   prima: string
   salje: string
-  posalji: (mejl: Mejl) => Promise<void>
+  /** null: sajt je demo, upit se provjeri i ne šalje nikome. */
+  posalji: ((mejl: Mejl) => Promise<void>) | null
   sada?: () => number
   zapis?: (ishod: string) => void
 }
@@ -107,9 +108,12 @@ export function napraviPrijem(o: Okolina) {
     }
     const { web, otvoreno } = (podaci ?? {}) as { web?: unknown; otvoreno?: unknown }
     // robot dobija isti odgovor kao i kupac, ali se njegov upit ne šalje
-    if (web || typeof otvoreno !== 'number' || otvoreno < NAJBRZE) return kraj(200, 'robot', { ok: true })
+    const uspjeh = o.posalji ? { ok: true } : { ok: true, demo: true }
+    if (web || typeof otvoreno !== 'number' || otvoreno < NAJBRZE) return kraj(200, 'robot', uspjeh)
     const u = upit.safeParse(podaci)
     if (!u.success) return kraj(400, 'neispravan', { greske: greske(u.error) })
+
+    if (!o.posalji) return kraj(200, 'demo, nije poslat', uspjeh)
 
     const t = sada()
     for (const [a, v] of poslati) if (v.every((x) => t - x >= SAT)) poslati.delete(a)
@@ -119,7 +123,7 @@ export function napraviPrijem(o: Okolina) {
     poslati.set(adresa, [...skoro, t])
     try {
       await o.posalji(napraviMejl(u.data, o))
-      return kraj(200, 'poslat', { ok: true })
+      return kraj(200, 'poslat', uspjeh)
     } catch (g) {
       const preostali = [...(poslati.get(adresa) ?? [])]
       preostali.splice(preostali.indexOf(t), 1)
