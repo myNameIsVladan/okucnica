@@ -40,7 +40,7 @@ Sajt je skup gotovih stranica sa jednim serverskim poslom: slanjem upita. Protot
 | O4 | Adresa `okucnica.vladandjurovic.com` | brend je izmišljen, pa ime u adresi nikoga ne otkriva; svoj domen se dodaje kasnije | `demo.…/okucnica`: ta putanja već pripada drugoj aplikaciji |
 | O5 | Mejl preko Resenda, bez baze | domen je već potvrđen; ne čuvamo više nego što treba | baza upita: nepotrebna za demo |
 | O6 | Izbori u adresi stranice | isti link otvara istu kuću; radi i pri prelasku na drugu stranicu | nalog ili čuvanje na serveru |
-| O7 | Prolazak: video sa gustim ključnim kadrovima, vođen skrolom; slike kao rezerva | jedan fajl po stilu, svako mjesto ima svoju sekundu u podacima kuće; pretapanje slika radi i bez videa | niz od stotina slika; crtanje videa na platnu, jer Safari tu ima poznate greške |
+| O7 | Obilazak: posebna stranica `/obilazak/<kuća>` bez skrola; točkić, prst i tastatura vode video sa gustim ključnim kadrovima, kao na Staroj Varoši; video se preuzme cijeli prije prvog pokreta; slike kao rezerva i za prostorije bez filma *(2026-12-25)* | na telefonu se stranica i traka pregledača ne pomjeraju ispod videa, pa nema trzaja; pretapanje uvijek stane na čistoj slici | ljepljivi prikaz vođen skrolom stranice (prva verzija, Vladan našao greške na telefonu) |
 | O8 | Brisanje upita poslije 90 dana: Resend ih čuva 30 dana, a pristigle briše kratka skripta u Gmailu | ispunjava NFR-004 bez baze | ručno brisanje: lako se zaboravi |
 | O9 | Realistična slika preko 3D osnove | prihvaćeno u dizajnu; isti postupak za sve četiri kuće | čist 3D: manje realno |
 | O10 | three 0.180 umjesto 0.188 *(2026-12-25, tokom gradnje)* | svjetlo 3D kuće je izmjereno prema fotografiji na 0.180; novija verzija drugačije računa nebo i mijenja odobreni izgled | novo podešavanje svih materijala |
@@ -60,8 +60,8 @@ montazne-kuce-2/
 ├─ src/
 │  ├─ pages/            index · kuce/index · kuce/[kuca] · upit · privatnost · 404 · en/(isto) · api/upit.ts
 │  ├─ raspored/         Stranica.astro (zaglavlje, podnožje, jezik, SEO)
-│  ├─ dijelovi/         PrviEkran · Izbori · Faze · Kartica · Prolazak · Osnova · Ponuda · Zavrsno
-│  ├─ kuca/             fotografija.ts (boje) · model3d.ts · osnova3d.ts · maketa.ts · prolazak.ts · izbori.ts
+│  ├─ dijelovi/         PrviEkran · Izbori · Faze · Kartica · Unutra · Stilovi · Osnova · Ponuda · Zavrsno
+│  ├─ kuca/             fotografija.ts (boje) · model3d.ts · osnova3d.ts · maketa.ts · galerija.ts · obilazak.ts · izbori.ts
 │  ├─ racun/            cijena.ts · link.ts · povrsine.ts · sazetak.ts · upit.ts   (čista logika, testovi pored)
 │  ├─ podaci/           kuce/{lipa,dunja,orah,breza}.ts · makete/ (zidovi i namještaj osnove) · kartice.ts · faze.ts · boje.ts
 │  ├─ tekst/            me.ts · en.ts

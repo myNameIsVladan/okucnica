@@ -65,8 +65,8 @@ export interface PunaKuca {
   /** Zidne lampe koje gore uveče. */
   lampe: [number, number][]
   osnova: Osnova
-  /** U kojim stilovima postoji slika sobe; dnevna je slika samog stila. */
+  /** U kojim stilovima postoji slika prostorije; dnevna i trpeza postoje u svim stilovima. */
   slikeSoba: Record<string, Stil[]>
-  /** Film prolaska po stilu: u kojoj je sekundi svako mjesto na putu. Stil bez filma ima samo slike. */
+  /** Film obilaska po stilu: u kojoj je sekundi svaka od prvih prostorija na putu. Stil bez filma ima samo slike. */
   film: Partial<Record<Stil, readonly number[]>>
 }

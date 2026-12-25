@@ -1,8 +1,8 @@
 ---
 import Osnova from '../../dijelovi/Osnova.astro'
 import Ponuda from '../../dijelovi/Ponuda.astro'
-import Prolazak from '../../dijelovi/Prolazak.astro'
 import PrviEkran from '../../dijelovi/PrviEkran.astro'
+import Unutra from '../../dijelovi/Unutra.astro'
 import { kartica } from '../../podaci/kartice'
 import { KUCE } from '../../podaci/kuce'
 import type { PunaKuca } from '../../podaci/tipovi'
@@ -24,19 +24,19 @@ const k = kartica(kuca.oznaka)
 >
   <main id="sadrzaj">
     <PrviEkran kuca={kuca} cilj={`/upit?kuca=${kuca.oznaka}`} dugme={t.prvi.posalji} />
-    <Prolazak kuca={kuca} />
+    <Unutra kuca={kuca} />
     <Osnova kuca={kuca} />
     <Ponuda kuca={kuca} />
   </main>
 </Stranica>
 <script>
+  import { pratiStil } from '../../kuca/galerija'
   import { pokreniOsnovu } from '../../kuca/osnova-strana'
   import { pokreniPonudu } from '../../kuca/ponuda'
-  import { pokreniProlazak } from '../../kuca/prolazak'
   import { pokreniKucu } from '../../kuca/stranica'
 
   const { kuca, izbori } = pokreniKucu()
-  pokreniProlazak(kuca, izbori)
+  pratiStil(kuca, izbori, document.querySelector('#unutra') as HTMLElement)
   pokreniOsnovu(kuca, izbori)
   pokreniPonudu(kuca, izbori)
 </script>

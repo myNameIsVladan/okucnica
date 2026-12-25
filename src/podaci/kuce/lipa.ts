@@ -106,5 +106,8 @@ export const lipa: PunaKuca = {
     soba3: STILOVI,
     kupatilo: STILOVI,
     terasa: STILOVI,
+    hodnik: STILOVI,
+    toalet: STILOVI,
+    garaza: ['hrast'],
   },
 }

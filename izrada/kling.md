@@ -26,6 +26,10 @@ node izrada/video.mjs lipa orah izvor/kling/orah-ceo-16s.mp4@1-381
 node izrada/video.mjs lipa gradski izvor/kling/gradski-ceo-16s-720p.mp4
 ```
 
+## Drugi dio obilaska (čeka Vladanovo „da“ za kredite)
+
+Film sada ide od ulaza do terase. Za hodnik, tri spavaće sobe, kupatilo, toalet i garažu postoje ključni kadrovi u `specs/001-sajt/dizajn/prototip/slike/obilazak/` (`<stil>-<soba>.png`, `garaza.png`), snimljeni sa vrata sobe. Procjena: još jedan klip od 16 s po stilu, 240 kredita, za sva tri stila 720. Prvo samo Hrast i lan, pa ostali tek kad je dobar.
+
 ## Budžet
 
 Vladan je 2026-12-25 odredio budžet od 20 € za Kling. **Svaka kupovina kredita i dalje traži njegovo „da“, sa količinom i cijenom.** Dodatni krediti: 1 $ = 66 kredita. Po jedan prolazak za Dunju, Orah i Brezu: 3 × 240 = 720 kredita, oko 11 $, bez ponavljanja.

@@ -1,0 +1,50 @@
+---
+import { slikaPuta } from '../kuca/slike'
+import { PUT } from '../podaci/prolazak'
+import type { PunaKuca } from '../podaci/tipovi'
+import { popuni, tekst } from '../tekst'
+import Stilovi from './Stilovi.astro'
+
+const { kuca } = Astro.props as { kuca: PunaKuca }
+const t = tekst()
+const stil = kuca.stilovi[0]
+const obilazak = `/obilazak/${kuca.oznaka}`
+// dnevna soba prva i najveća, ostale redom obilaska; za ulaz se ovdje vide ulazna vrata, a ne pogled sa njih
+const slike = ['dnevna', ...PUT.filter((m) => m !== 'dnevna')].map((ka) => ({ ka, m: ka === 'ulaz' ? 'vrata' : ka }))
+---
+<section class="unutra" id="unutra" aria-labelledby="naslov-unutra">
+  <div class="red">
+    <h2 id="naslov-unutra">{t.obilazak.unutra}</h2>
+    <div>
+      <p>{t.obilazak.uvod}</p>
+      <a class="dugme" id="otvori-obilazak" href={obilazak} data-prenesi={obilazak}>{t.obilazak.otvori}</a>
+    </div>
+  </div>
+  <Stilovi kuca={kuca} />
+  <ul class="galerija">
+    {
+      slike.map(({ ka, m }, i) => {
+        const s = slikaPuta(kuca, m, stil)
+        const ime = t.obilazak.mjesta[m]
+        return (
+          <li data-mjesto-slike={m}>
+            <a href={`${obilazak}#${ka}`} data-prenesi={`${obilazak}#${ka}`}>
+              <span class="okvir">
+                <img
+                  src={s.src}
+                  srcset={s.srcset}
+                  sizes={i ? '(max-width: 760px) 50vw, 33vw' : '(max-width: 760px) 100vw, 66vw'}
+                  alt={popuni(t.osnova.slikaSobe, { soba: ime, stil: t.stil[stil] })}
+                  width="1672"
+                  height="941"
+                  loading="lazy"
+                />
+              </span>
+              <span class="ime">{ime}</span>
+            </a>
+          </li>
+        )
+      })
+    }
+  </ul>
+</section>

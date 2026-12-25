@@ -5,7 +5,7 @@ Izvor svega za Lipu je u `specs/001-sajt/dizajn/prototip/` (Blender skripte, upu
 | Šta | Kako |
 |---|---|
 | Manje slike za telefon | `python izrada/slike.py lipa` |
-| Slike prolaska i soba | vodič: prototip `proba/vodic-put.html?n=<mjesto>`; uputstva u `prototip/slike/put/`; pa `python izrada/prolazak.py` |
+| Slike obilaska i soba | vodič: prototip `proba/vodic-put.html?n=<mjesto>`, a za prostorije van filma `prototip/slike/obilazak/kadrovi.json` i `vodici.mjs`; uputstva u `prototip/slike/put/` i `prototip/slike/obilazak/`; pa `python izrada/prolazak.py` |
 | Klipovi za prolazak | `izrada/kling.md`; originali bez žiga su u `izvor/kling/` (nijesu u gitu) |
 | Film za skrol (1600×900 i telefon do 2 MB) | `node izrada/video.mjs lipa <stil> <klip>[@od-do] ...` (komande za Lipu su u `izrada/kling.md`), pa vremena mjesta u `src/podaci/kuce/lipa.ts` |
 | Slike za ponudu | `python izrada/kartice.py` |

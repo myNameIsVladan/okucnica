@@ -347,8 +347,7 @@ legend {
 .dijelovi .sada p {
   color: #fff;
 }
-.fdok ol,
-#put {
+.fdok ol {
   list-style: none;
   padding: 0;
   display: grid;
@@ -356,8 +355,7 @@ legend {
   grid-auto-columns: 1fr;
   gap: 6px;
 }
-.fdok li button,
-#put button {
+.fdok li button {
   width: 100%;
   min-height: 44px;
   text-align: left;
@@ -365,8 +363,7 @@ legend {
   font-size: 15px;
   transition: color var(--brzo);
 }
-.fdok i,
-#put i {
+.fdok i {
   display: block;
   height: 4px;
   margin-bottom: 9px;
@@ -405,125 +402,27 @@ legend {
   border-radius: var(--radijus);
   margin-bottom: 16px;
 }
-/* prolazak kroz kuću */
-.prolazak {
-  position: relative;
-}
-.unutra .red a {
-  color: inherit;
-}
-.prolazak.skrol {
-  height: calc(var(--mjesta) * 80svh + 20svh);
-}
-.skrol .scena {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 540px;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-}
-.skrol .platno {
-  position: relative;
-  overflow: hidden;
-  background: #11151b;
-}
-.skrol [data-mjesto],
-.skrol [data-mjesto] img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.skrol [data-mjesto] img {
-  object-fit: cover;
-  transform: scale(var(--z, 1));
-}
-.skrol [data-mjesto]:not(.moze) img {
-  display: none;
-}
-.prolazak video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transform: scale(var(--z, 1));
-}
-.prolazak.film video {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 240ms ease-out,
-    transform 400ms ease-out;
-}
-.prolazak.film [data-mjesto] img {
-  transform: none;
-  transition: transform 400ms ease-out;
-}
-.skrol figcaption {
-  display: none;
-}
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .prolazak:not(.blizu) [data-mjesto] img,
-  .bez-skrola {
-    display: none;
-  }
-}
-/* niz slika: bez skripte ili uz smanjeno kretanje */
-.prolazak:not(.skrol) .scena {
-  display: flex;
-  flex-direction: column-reverse;
-}
-.prolazak:not(.skrol) .platno {
-  display: grid;
-  gap: var(--r5);
-  max-width: 1100px;
-  padding: var(--r5) var(--rub) 0;
-}
-.prolazak:not(.skrol) [data-mjesto] img {
-  width: 100%;
-  border-radius: var(--radijus);
-}
-.prolazak:not(.skrol) figcaption {
-  padding-top: 10px;
-}
-.prolazak:not(.skrol) #put {
-  display: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .uz-skrol {
-    display: none;
-  }
-}
-@media (scripting: none) {
-  .prolazak .pdok,
-  .uz-skrol {
-    display: none;
-  }
-}
-.pdok {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--r7);
-  align-items: center;
-  padding: 14px var(--rub) 16px;
-  background: var(--krov);
-}
-.pdok .stilovi {
+/* stil enterijera, u galeriji i u obilasku */
+.izbor-stila {
   display: flex;
   gap: 26px;
-  padding: 0;
 }
-.pdok .stilovi button {
+.izbor-stila button {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 0;
   min-height: 52px;
+  color: var(--svijetlo-tiho);
   font: 400 23px / 1 var(--naslov);
   white-space: nowrap;
+  transition: color var(--brzo);
+}
+.izbor-stila [aria-pressed="true"] {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--hrast);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
 }
 .cipovi {
   display: flex;
@@ -541,36 +440,217 @@ legend {
 [aria-pressed="true"] .cipovi {
   opacity: 1;
 }
-.pdok .stilovi [aria-pressed="true"] {
-  text-decoration: underline;
-  text-decoration-color: var(--hrast);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 8px;
+/* slike prostorija na stranici kuće */
+#otvori-obilazak {
+  margin-top: 20px;
 }
-#put {
-  margin: 0;
+.unutra .izbor-stila {
+  padding: 0 var(--rub) var(--r5);
 }
-#put button {
+.galerija {
+  list-style: none;
   display: grid;
-  align-content: start;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--r5) var(--r4);
+  padding: 0 var(--rub) var(--r8);
+}
+.galerija li:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.galerija a {
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  padding-top: 8px;
+  text-decoration: none;
 }
-.ostale {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--r4);
-  padding: var(--r6) var(--rub) var(--r8);
+.galerija .okvir {
+  position: relative;
+  flex: 1;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radijus);
+  background: var(--krov-svijetli);
 }
-.ostale img {
-  display: block;
+.galerija img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
+  transition: transform 0.5s var(--izlaz);
+}
+.galerija .ime {
+  padding-top: 10px;
+  font-size: 16px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .galerija a:hover img {
+    transform: scale(1.03);
+  }
+}
+/* obilazak preko cijelog ekrana */
+.obilazak {
+  color: var(--svijetlo);
+  background: var(--krov);
+  outline: 0;
+}
+.obilazak header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r4);
+  padding: 8px 8px 8px var(--rub);
+}
+.obilazak h1 {
+  font: 400 24px / 1.15 var(--naslov);
+}
+.zatvori {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
   border-radius: var(--radijus);
 }
-.ostale figcaption {
-  padding-top: 10px;
+.hod {
+  position: relative;
+  background: #11151b;
+}
+.hod img,
+.hod video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.upravljanje {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px var(--r7);
+  padding: 12px var(--rub) max(12px, env(safe-area-inset-bottom));
+}
+.gdje {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+.soba {
+  font: 400 30px / 1.1 var(--naslov);
+  color: #fff;
+}
+.kako {
+  font-size: 15px;
+  color: var(--svijetlo-tiho);
+}
+.prst {
+  display: none;
+}
+@media (pointer: coarse) {
+  .mis {
+    display: none;
+  }
+  .prst {
+    display: inline;
+  }
+}
+#prostorije {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  position: relative;
+  display: flex;
+  gap: 22px;
+  list-style: none;
+  margin: 0 calc(-1 * var(--rub));
+  padding: 0 var(--rub);
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+#prostorije li {
+  flex: none;
+}
+#prostorije button {
+  min-height: 44px;
+  font-size: 15px;
+  white-space: nowrap;
+  color: var(--svijetlo-tiho);
+  border-bottom: 2px solid transparent;
+  transition:
+    color var(--brzo),
+    border-color var(--brzo);
+}
+#prostorije [aria-current="step"] {
+  border-color: var(--hrast);
+}
+.ucitava {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  translate: -50% 0;
+  padding: 10px 16px;
+  border-radius: var(--radijus);
+  background: rgb(32 38 47 / 0.88);
+  font-size: 15px;
+  white-space: nowrap;
+}
+@media (scripting: enabled) {
+  body[data-strana="obilazak"] {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  .obilazak {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .hod {
+    overflow: hidden;
+    touch-action: none;
+    cursor: grab;
+  }
+  .hod:active {
+    cursor: grabbing;
+  }
+  .hod figure,
+  .hod video {
+    position: absolute;
+    inset: 0;
+  }
+  .hod figure:not(:first-child) {
+    visibility: hidden;
+  }
+  .hod figure:not(:first-child):not(.moze) img {
+    display: none;
+  }
+  .hod .prethodna {
+    position: absolute;
+    inset: 0;
+  }
+  .hod figcaption {
+    display: none;
+  }
+}
+/* bez skripte obilazak je niz slika */
+@media (scripting: none) {
+  .hod {
+    display: grid;
+    gap: var(--r5);
+    max-width: 1100px;
+    padding: var(--r5) var(--rub);
+  }
+  .hod img {
+    height: auto;
+  }
+  .upravljanje,
+  .izbor-stila {
+    display: none;
+  }
 }
 /* osnova: maketa sa namještajem, nebo se gubi u bijelo ka cijeni */
 .osnova {
@@ -1200,7 +1280,7 @@ textarea:focus-visible {
     background: #e6eaf0;
   }
   .fdok li button:hover,
-  #put button:hover {
+  #prostorije button:hover {
     color: #fff;
   }
   .oznaka:not([aria-pressed="true"]):hover {
@@ -1222,9 +1302,8 @@ textarea:focus-visible {
   }
 }
 @media (max-width: 1100px) {
-  .pdok {
-    grid-template-columns: 1fr;
-    gap: 10px;
+  .upravljanje {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 900px) {
@@ -1389,26 +1468,36 @@ textarea:focus-visible {
   .fdok i {
     margin: 0;
   }
-  .pdok .stilovi {
-    display: flex;
+  .izbor-stila {
     justify-content: space-between;
     gap: 10px;
   }
-  .pdok .stilovi button {
-    width: auto;
+  .izbor-stila button {
     font-size: 18px;
-    padding: 0;
     gap: 7px;
+    min-height: 44px;
   }
-  #put {
-    gap: 5px;
-  }
-  #put button {
-    font-size: 12.5px;
-    line-height: 1.15;
-  }
-  .ostale {
+  .galerija {
     grid-template-columns: 1fr 1fr;
+    gap: 16px 10px;
+  }
+  .galerija li:first-child {
+    grid-row: auto;
+  }
+  .galerija .ime {
+    padding-top: 7px;
+    font-size: 15px;
+  }
+  .upravljanje {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding-top: 10px;
+  }
+  .soba {
+    font-size: 26px;
+  }
+  .kako {
+    font-size: 14px;
   }
   .tlocrt {
     aspect-ratio: 0.93;

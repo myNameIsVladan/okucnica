@@ -34,18 +34,18 @@ Kupac vidi okvirnu cijenu koja prati njegove izbore i svoju verziju šalje firmi
 6. **Dato** napravljena verzija, **kad** kupac pređe na drugu stranicu ili podijeli link, **onda** se otvara ista kuća sa istim izborima.
 7. **Dato** stranica kuće, **kad** izabere sivu fazu ili ključ u ruke, **onda** cijena prati paket.
 
-### US3: Prolazim kroz kuću u izabranom stilu (Prioritet: P1)
-Kupac bira Hrast i lan, Orah i kamen ili Gradski, pa skrolom prolazi od ulaza, preko kuhinje, trpeze i dnevne sobe, do terase.
+### US3: Obilazim kuću u izabranom stilu (Prioritet: P1)
+Na stranici kuće kupac vidi slike svih prostorija i bira Hrast i lan, Orah i kamen ili Gradski. Virtuelni obilazak je posebna stranica preko cijelog ekrana, kao na Staroj Varoši, i prolazi kroz sve prostorije. *(izmjena, Vladan, 2026-12-25)*
 
 **Zašto ovaj prioritet:** kupac tu zamišlja život u kući.
 **Samostalna provjera:** prolazak radi u sva tri stila, na računaru i na telefonu.
 
 **Scenariji prihvatanja:**
-1. **Dato** tri slike stilova, **kad** kupac izabere jednu, **onda** prolazak počinje u tom stilu.
-2. **Dato** prolazak, **kad** skroluje naprijed ili nazad, **onda** se kamera kreće istim smjerom, glatko, i vidi se naziv prostorije.
-3. **Dato** sredina prolaska, **kad** promijeni stil, **onda** ostaje na istom mjestu u kući.
-4. **Dato** kraj prolaska, **kad** nastavi, **onda** vidi slike spavaćih soba i kupatila.
-5. **Dato** da ne želi prolazak, **kad** ga preskoči, **onda** odmah stiže do sljedećeg dijela.
+1. **Dato** stranica kuće, **kad** kupac izabere stil, **onda** se slike svih prostorija mijenjaju u taj stil.
+2. **Dato** obilazak, **kad** povuče prst ili okrene točkić, **onda** se kamera glatko kreće naprijed ili nazad kroz svih 12 prostorija, vidi se naziv prostorije, a stranica se ne pomjera.
+3. **Dato** sredina obilaska, **kad** promijeni stil, **onda** ostaje u istoj prostoriji.
+4. **Dato** obilazak, **kad** izabere prostoriju sa spiska, **onda** odmah stiže u nju.
+5. **Dato** slika prostorije na stranici kuće, **kad** je izabere, **onda** se obilazak otvara u toj prostoriji, a zatvaranje vraća na kuću sa istim izborima.
 
 ### US4: Razumijem raspored (Prioritet: P2)
 Kupac vidi kuću bez krova, sa nazivom i površinom svake sobe.
@@ -117,10 +117,10 @@ Posjetilac bira crnogorski ili engleski.
 
 **Enterijer**
 - **FR-011**: Lipa MORA imati tri stila: Hrast i lan, Orah i kamen, Gradski. (US3)
-- **FR-012**: Skrol MORA voditi kroz ulaz, kuhinju, trpezu, dnevnu sobu i terasu, u oba smjera. (US3)
-- **FR-013**: Promjena stila tokom prolaska MORA zadržati mjesto u kući. (US3)
-- **FR-014**: Spavaće sobe i kupatilo MORAJU imati slike. (US3)
-- **FR-015**: Prolazak MORA moći da se preskoči. (US3)
+- **FR-012**: Obilazak MORA biti posebna stranica i voditi kroz sve prostorije (ulaz, kuhinja, trpeza, dnevna, terasa, hodnik, tri spavaće sobe, kupatilo, toalet, garaža), u oba smjera. (US3) *(izmjena 2026-12-25)*
+- **FR-013**: Promjena stila tokom obilaska MORA zadržati prostoriju. (US3)
+- **FR-014**: Stranica kuće MORA imati slike svih prostorija u izabranom stilu, bez filma. (US3) *(izmjena 2026-12-25)*
+- **FR-015**: Obilazak MORA moći da se zatvori u svakom trenutku, bez gubitka izbora. (US3) *(izmjena 2026-12-25)*
 
 **Osnova, faze i ponuda**
 - **FR-016**: Svaka puna kuća MORA imati 3D osnovu sa namještajem, nazivima i površinama soba. (US4) *(izmjena 2026-12-24: dodat namještaj)*
@@ -182,7 +182,7 @@ Tekst i slike priprema Claude, videe pokreće Vladan na svom Kling nalogu. Tuđe
 - [P2] Upiti sa demo sajta stižu Vladanu.
 - [P3] Maker je uzor samo za tip i oblik kuće.
 - [P4] Kvadratura se računa iz našeg modela.
-- [P5] Prolazak ide kroz ulaz, kuhinju, trpezu, dnevnu sobu i terasu; ostale sobe su slike.
+- [P5] Obilazak ide kroz sve prostorije. Film za sada pokriva put od ulaza do terase, a ostale prostorije su fotografije koje se pretapaju; film za njih čeka Vladanovo odobrenje kredita. *(izmjena 2026-12-25)*
 - [P6] Ako AI video ne bude dovoljno dobar, prolazak se pravi od slika koje se na skrol približavaju i pretapaju. Priča US3 ostaje ista.
 - [P7] Upiti se brišu poslije 90 dana.
 - [P8] Kupovina kredita za video ide samo uz Vladanovo odobrenje, sa količinom i cijenom.

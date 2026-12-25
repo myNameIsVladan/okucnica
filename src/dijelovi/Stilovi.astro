@@ -1,0 +1,19 @@
+---
+import type { PunaKuca } from '../podaci/tipovi'
+import { tekst } from '../tekst'
+
+const { kuca } = Astro.props as { kuca: PunaKuca }
+const t = tekst()
+---
+<div class="izbor-stila" role="group" aria-label={t.obilazak.stil}>
+  {
+    kuca.stilovi.map((s, i) => (
+      <button type="button" data-stil={s} aria-pressed={i ? 'false' : 'true'}>
+        <span class="cipovi">
+          {[1, 2, 3].map((x) => <img src={`/uzorci/stil-${s}${x}.webp`} alt="" width="20" height="40" loading="lazy" />)}
+        </span>
+        {t.stil[s]}
+      </button>
+    ))
+  }
+</div>

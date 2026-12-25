@@ -26,8 +26,11 @@ test('US4.2: izbor sobe otvara njenu sliku, sa makete i iz spiska', async ({ pag
   const { width, height } = (await slika.boundingBox()) ?? { width: 0, height: 1 }
   expect(width / height).toBeCloseTo(1.5, 1)
   await page.locator('.povrsine summary').click()
-  await page.locator('.povrsine [data-soba=garaza]').click()
+  await page.locator('.povrsine [data-soba=trijem]').click()
   await expect(slika).toHaveAttribute('role', 'img')
+  await page.locator('.povrsine [data-soba=garaza]').click()
+  await expect(slika).toHaveAttribute('src', /garaza-hrast/)
+  await expect(page.locator('#izabrana > :not([hidden]) a')).toHaveAttribute('href', '/obilazak/lipa?stil=orah#garaza')
   await expect(page.locator('.oznaka[data-soba=garaza]')).toHaveAttribute('aria-pressed', 'true')
   await expect(page.locator('.oznaka[aria-pressed=true]')).toHaveCount(1)
 })

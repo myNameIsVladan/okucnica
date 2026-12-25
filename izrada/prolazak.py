@@ -8,10 +8,11 @@ koren = Path(__file__).parent.parent
 izvor = koren / 'specs/001-sajt/dizajn/prototip/slike/put'
 cilj = koren / 'public/media' / kuca
 STILOVI = ('hrast', 'orah', 'gradski')
-PUT = ('ulaz', 'kuhinja', 'trpeza', 'dnevna', 'terasa')
-SOBE = {'hodnik': 'ulaz', 'soba1': 'soba1', 'soba2': 'soba2', 'soba3': 'soba3', 'kupatilo': 'kupatilo'}
+# prostorije na filmu su u put/, a ostale u obilazak/
+FILM = ('ulaz', 'kuhinja', 'trpeza', 'dnevna', 'terasa')
+OSTALE = ('hodnik', 'soba1', 'soba2', 'soba3', 'kupatilo', 'toalet', 'garaza')
 # isječak 3:2 iz kadra prolaska: 0 lijevo, 1 desno
-ISJECCI = {'kuhinja': 1, 'terasa': 0.5}
+ISJECCI = {'kuhinja': 1, 'terasa': 0.5, 'hodnik': 0.45, 'soba1': 0.55, 'soba2': 0.7, 'soba3': 0.5, 'kupatilo': 0.75, 'toalet': 0.8, 'garaza': 0.6}
 
 
 def snimi(slika, f, sirina, kvalitet=74):
@@ -21,8 +22,7 @@ def snimi(slika, f, sirina, kvalitet=74):
     print(f.relative_to(cilj), f.stat().st_size // 1024, 'KB')
 
 
-def slika(ime):
-    f = izvor / f'{ime}.png'
+def slika(f):
     if not f.exists():
         print('fali', f.name)
         return None
@@ -30,14 +30,22 @@ def slika(ime):
 
 
 for stil in STILOVI:
-    for mjesto in PUT:
-        if s := slika(f'{stil}-{mjesto}'):
-            snimi(s, cilj / f'prolazak/{mjesto}-{stil}.webp', 1672)
-            snimi(s, cilj / f'prolazak/{mjesto}-{stil}-1100.webp', 1100, 70)
-            if mjesto in ISJECCI:
-                w = round(s.height * 1.5)
-                x = round((s.width - w) * ISJECCI[mjesto])
-                snimi(s.crop((x, 0, x + w, s.height)), cilj / f'sobe/{mjesto}-{stil}-900.webp', 900, 70)
-    for ime, soba in SOBE.items():
-        if s := slika(f'{stil}-{ime}'):
-            snimi(s, cilj / f'sobe/{soba}-{stil}-900.webp', 900, 70)
+    for mjesto in FILM + OSTALE:
+        if mjesto == 'garaza' and stil != 'hrast':
+            continue  # garaža je ista u svakom stilu
+        folder = izvor if mjesto in FILM else izvor.parent / 'obilazak'
+        if not (s := slika(folder / ('garaza.png' if mjesto == 'garaza' else f'{stil}-{mjesto}.png'))):
+            continue
+        snimi(s, cilj / f'prolazak/{mjesto}-{stil}.webp', 1672)
+        snimi(s, cilj / f'prolazak/{mjesto}-{stil}-1100.webp', 1100, 70)
+        snimi(s, cilj / f'prolazak/{mjesto}-{stil}-640.webp', 640, 70)
+        if mjesto in ISJECCI:
+            w = round(s.height * 1.5)
+            x = round((s.width - w) * ISJECCI[mjesto])
+            snimi(s.crop((x, 0, x + w, s.height)), cilj / f'sobe/{mjesto}-{stil}-900.webp', 900, 70)
+    vrata = izvor / f'{stil}-hodnik.png'  # ulazna vrata iznutra, za galeriju i osnovu
+    if s := slika(vrata if vrata.exists() else izvor.parent / 'soba-ulaz.png'):
+        snimi(s, cilj / f'prolazak/vrata-{stil}.webp', 1672)
+        snimi(s, cilj / f'prolazak/vrata-{stil}-1100.webp', 1100, 70)
+        snimi(s, cilj / f'prolazak/vrata-{stil}-640.webp', 640, 70)
+        snimi(s, cilj / f'sobe/ulaz-{stil}-900.webp', 900, 70)

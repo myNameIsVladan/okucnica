@@ -31,6 +31,7 @@ const isjecak = (s: (typeof mjesta)[number]) => {
   const mjesto = (od: number, velicina: number) => postotak(od / (1 - velicina || 1))
   return `background-image:url(${maketa});background-size:${postotak(1 / i.w)} auto;background-position:${mjesto(i.x, i.w)} ${mjesto(i.y, i.h)}`
 }
+const obilazak = `/obilazak/${kuca.oznaka}`
 ---
 <section class="osnova" id="osnova" aria-labelledby="naslov-osnove">
   <div class="tlocrt" id="tlocrt">
@@ -92,9 +93,9 @@ const isjecak = (s: (typeof mjesta)[number]) => {
               </p>
               <p>
                 {opis.sobe[s.oznaka]} <span class="drugi-stil" hidden />
-                {PUT.some((m) => m.mjesto === s.oznaka) && (
-                  <a class="veza" href="#unutra" data-prolaz={s.oznaka}>
-                    {t.prolazak.prodji}
+                {PUT.some((m) => m === s.oznaka) && (
+                  <a class="veza" href={`${obilazak}#${s.oznaka}`} data-prenesi={`${obilazak}#${s.oznaka}`}>
+                    {t.obilazak.vidi}
                   </a>
                 )}
               </p>

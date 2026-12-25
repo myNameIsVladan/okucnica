@@ -1,21 +1,17 @@
-/** Dio svakog mjesta u kojem film stoji na njegovom kadru; između se kamera kreće. */
-const STIZE = 0.15
-const KRECE = 0.45
+/** Vrijeme u filmu za mjesto na putu: cijeli broj je prostorija, a između dvije film ide ravnomjerno. */
+export function vrijemeFilma(x: number, vremena: readonly number[]): number {
+  const kraj = vremena.length - 1
+  const t = Math.max(0, Math.min(kraj, x))
+  const i = Math.min(kraj - 1, Math.floor(t))
+  return vremena[i] + (vremena[i + 1] - vremena[i]) * (t - i)
+}
 
 /**
- * Vrijeme u filmu za mjesto na putu: t ide od 0 do broja mjesta, a vremena kažu
- * u kojoj je sekundi filma svako mjesto. Film zastane na mjestu, pa krene ka sljedećem.
+ * Gdje obilazak stane kad posjetilac pusti prst. U filmu može bilo gdje, a između dvije fotografije
+ * ide do sljedeće u smjeru kretanja, da slike ne ostanu preklopljene.
  */
-export function vrijemeFilma(t: number, vremena: readonly number[]): number {
-  const i = Math.max(0, Math.min(vremena.length - 1, Math.floor(t)))
-  const u = t - i
-  const put = 1 - KRECE + STIZE
-  const dio = (od: number, x: number) => {
-    if (vremena[od] === undefined || vremena[od + 1] === undefined) return vremena[i]
-    const y = Math.max(0, Math.min(1, x))
-    return vremena[od] + (vremena[od + 1] - vremena[od]) * ((y + y * y * (3 - 2 * y)) / 2)
-  }
-  if (u < STIZE) return dio(i - 1, (u + 1 - KRECE) / put)
-  if (u > KRECE) return dio(i, (u - KRECE) / put)
-  return vremena[i]
+export function mirovanje(x: number, smjer: number, filmDo: number, zadnje: number): number {
+  const u = Math.max(0, Math.min(zadnje, x))
+  if (u <= filmDo) return u
+  return Math.max(0, Math.min(zadnje, smjer > 0 ? Math.ceil(u - 0.12) : Math.floor(u + 0.12)))
 }

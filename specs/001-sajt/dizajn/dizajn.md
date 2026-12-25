@@ -49,7 +49,7 @@ Jedini izvor je `prototip/tokeni.css`.
 | Polje obrasca | mirno, fokus, greška sa objašnjenjem šta upisati |
 | Upit | prazno, greške, šalje se, poslato, nije poslato (podaci ostaju na stranici) |
 | Osnova | cijela u boji; izabrana soba u boji, ostalo posvijetljeno; drugi dodir na istu sobu vraća cijelu osnovu; nagnuta; bez 3D-a ostaje slika sa istim oznakama |
-| Kartica sobe | slika sobe ili isječak osnove, naziv, m², jedna rečenica; veza u prolazak samo gdje soba postoji u njemu |
+| Kartica sobe | slika sobe ili isječak osnove, naziv, m², jedna rečenica; veza u obilazak, pravo u tu prostoriju |
 | Ponuda (siva faza, ključ u ruke) | izabrana (okvir, „Izabrano“), neizabrana („Izaberi“), fokus; slike nose izabrane boje; ako boja ima doplatu, ispod spiska stoje doplata i ukupna cijena |
 | Prvi ekran kuće | fotografija, 3D, 3D nedostupan, izgubljena grafika (ostaje fotografija) |
 
@@ -74,7 +74,7 @@ Dunja, Orah i Breza koriste stranicu Lipe, sa jednim stilom i jednim prolaskom (
 
 ## 6. Kretanje
 - Promjena boje 0,42 s, promjena naselja 0,7 s, dugmad 0,18 s. Prelaz pokazuje šta se promijenilo.
-- Faze i prolazak vodi skrol, u oba smjera; nema čekanja da se animacija završi.
+- Faze vodi skrol, a obilazak točkić i prst na posebnoj stranici, u oba smjera; nema čekanja da se animacija završi.
 - Uz smanjeno kretanje faze su osam slika u nizu, a u prolasku nema približavanja.
 
 ## 7. Prototip

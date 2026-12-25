@@ -89,6 +89,9 @@ Poslije svakog zadatka prolaze `pnpm provjeri` (Biome, tipovi, Vitest) i `pnpm b
 **Napomena 2026-12-25:** prolazak radi sa slikama koje se približavaju i pretapaju. Kadrovi su birani na jednoj putanji, pa su isti kadrovi početak i kraj Kling klipova: tekstovi za svih 12 su u `izrada/kling.md`, a proba (ulaz do kuhinje, najveći okret) u `kling-proba/`. Probano je i kretanje kroz fotografije projektovane na maketu (`dizajn/prototip/proba/projekcija.html`): prostor je tačan, ali na sredini puta ostaju rupe i duple ivice kod stolica, zavjesa i lampi, pa nije za sajt.
 
 ## Faza 7: Pregled Lipe (etapa 5)
+- [X] T042a [US3] Obilazak kao posebna stranica `/obilazak/lipa` po uzoru na Staru Varoš; na stranici kuće samo slike svih prostorija (FR-012 do FR-015, odluka Vladana 2026-12-25)
+- [X] T042b [US3] Fotografije hodnika, toaleta i garaže i ravni kadrovi spavaćih soba i kupatila, u sva tri stila (FR-012, FR-014, NFR-003)
+- [ ] T042c [US3] Film i za hodnik, spavaće sobe, kupatilo, toalet i garažu. **Čeka Vladanovo „da“ za kredite.**
 - [ ] T043 Svi scenariji US1 do US5 na telefonu i računaru, tabela prolazi/ne prolazi
 - [ ] T044 **Vladan odobrava kvalitet Lipe (SC-004).** Do tada se druge kuće ne prave.
 
@@ -127,7 +130,7 @@ Isti postupak, jedna po jedna; svaku Vladan odobrava prije sljedeće.
 | FR-007, FR-008 | T021 do T025, T029 |
 | FR-009 | T026 |
 | FR-010 | T005, T007, T010, T022 |
-| FR-011, FR-012, FR-013, FR-014, FR-015 | T037 do T042 |
+| FR-011, FR-012, FR-013, FR-014, FR-015 | T037 do T042c |
 | FR-016, FR-017 | T030, T031, T036 |
 | FR-018 | T032, T036 |
 | FR-019, FR-021 | T033, T034, T036 |

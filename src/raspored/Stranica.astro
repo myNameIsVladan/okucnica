@@ -8,7 +8,7 @@ import { type Jezik, tekst } from '../tekst'
 interface Props {
   naslov: string
   opis?: string
-  strana: 'pocetna' | 'ponuda' | 'kuca' | 'upit' | 'privatnost' | 'proba' | '404'
+  strana: 'pocetna' | 'ponuda' | 'kuca' | 'upit' | 'privatnost' | 'proba' | 'obilazak' | '404'
   jezik?: Jezik
   /** Oznaka pune kuće čiji se izbori prenose kroz stranicu. */
   kuca?: string
@@ -30,9 +30,9 @@ const veze = [
     {!indeksiraj && <meta name="robots" content="noindex" />}
     <title>{naslov}</title>
     <meta name="description" content={opis ?? t.opste.opis} />
-    <meta name="theme-color" content="#c1cde0" />
+    <meta name="theme-color" content={strana === 'obilazak' ? '#20262f' : '#c1cde0'} />
     <link rel="icon" href="/znak.svg" type="image/svg+xml" />
-    {kuca && (
+    {kuca && strana !== 'obilazak' && (
       <link
         rel="preload"
         as="image"
@@ -48,6 +48,7 @@ const veze = [
   </head>
   <body data-strana={strana} data-mjesto="ravnica" data-kuca={kuca}>
     <a class="preskoci" href="#sadrzaj">{t.opste.preskoci}</a>
+    {strana !== 'obilazak' && (
     <header class="vrh">
       <a class="znak" href="/">Okućnica</a>
       <nav aria-label={t.opste.glavniMeni}>
@@ -67,7 +68,9 @@ const veze = [
         }
       </nav>
     </header>
+    )}
     <slot />
+    {strana !== 'obilazak' && (
     <footer class="dno">
       <a class="znak" href="/">Okućnica</a>
       <p>{t.opste.izmisljeno}</p>
@@ -77,5 +80,6 @@ const veze = [
         <a href="/privatnost">{t.opste.privatnost}</a>
       </nav>
     </footer>
+    )}
   </body>
 </html>
