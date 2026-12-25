@@ -3,7 +3,10 @@ import { chromium } from '@playwright/test'
 
 const [sirina, visina, usporenje] = process.argv.slice(2).map(Number)
 const pregledac = await chromium.launch({ channel: 'chrome' })
-const strana = await pregledac.newPage({ viewport: { width: sirina, height: visina }, deviceScaleFactor: sirina < 800 ? 3 : 1 })
+const strana = await pregledac.newPage({
+  viewport: { width: sirina, height: visina },
+  deviceScaleFactor: sirina < 800 ? 3 : 1,
+})
 await strana.goto('http://localhost:4661/proba-skrola')
 await strana.waitForFunction(() => document.querySelector('video')?.readyState >= 3)
 const cdp = await strana.context().newCDPSession(strana)

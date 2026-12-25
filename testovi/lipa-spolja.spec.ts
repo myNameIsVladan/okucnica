@@ -84,8 +84,8 @@ test('bez WebGL-a ostaju fotografija, naselja i cijena', async ({ page }) => {
     HTMLCanvasElement.prototype.getContext = () => null
   })
   await otvori(page, '/kuce/lipa', { boji: false })
-  await expect(page.locator('#pozornica')).toHaveClass(/bezboja/)
   await page.click(izbor('mjesto', 'more'))
+  await expect(page.locator('#pozornica')).toHaveClass(/bezboja/)
   await expect(page.locator('#rezerva')).toHaveAttribute('src', /more/)
   await page.locator('#savjet').click()
   await expect(page.locator('.greska')).toBeVisible()
@@ -103,4 +103,13 @@ test('nema vodoravnog pomjeranja ni od 360 px', async ({ page }) => {
 test('demo je skriven od pretraživača', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex')
+})
+
+test('prva promjena boje radi i bez prethodnog dodira, a link sa bojama odmah pokazuje boju', async ({ page }) => {
+  await otvori(page, '/kuce/lipa', { boji: false })
+  await expect(page.locator('#pozornica')).not.toHaveClass(/spremna/)
+  await page.locator(izbor('fasada', 'terakota')).dispatchEvent('click')
+  await expect(page.locator('#pozornica')).toHaveClass(/spremna/)
+  await page.goto('/kuce/lipa?fasada=terakota')
+  await expect(page.locator('#pozornica')).toHaveClass(/spremna/)
 })

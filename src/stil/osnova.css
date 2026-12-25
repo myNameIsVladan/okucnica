@@ -2,28 +2,28 @@
 @font-face {
   font-family: Ysabeau;
   src: url(/pisma/ysabeau-latin-ext-wght-normal.woff2) format("woff2");
-  font-weight: 1 1000;
+  font-weight: 300 600;
   font-display: swap;
   unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0;
 }
 @font-face {
   font-family: Ysabeau;
   src: url(/pisma/ysabeau-latin-wght-normal.woff2) format("woff2");
-  font-weight: 1 1000;
+  font-weight: 300 600;
   font-display: swap;
   unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212;
 }
 @font-face {
   font-family: "Hanken Grotesk";
   src: url(/pisma/hanken-grotesk-latin-ext-wght-normal.woff2) format("woff2");
-  font-weight: 100 900;
+  font-weight: 400 700;
   font-display: swap;
   unicode-range: U+0100-02BA, U+1E00-1E9F;
 }
 @font-face {
   font-family: "Hanken Grotesk";
   src: url(/pisma/hanken-grotesk-latin-wght-normal.woff2) format("woff2");
-  font-weight: 100 900;
+  font-weight: 400 700;
   font-display: swap;
   unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212;
 }

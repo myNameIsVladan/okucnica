@@ -6,6 +6,7 @@ export default defineConfig({
   output: 'static',
   adapter: node({ mode: 'standalone' }),
   trailingSlash: 'never',
-  build: { format: 'file' },
+  // stil je u samoj stranici, da kuća na sporoj mreži ne čeka još jedan zahtjev
+  build: { format: 'file', inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
 })

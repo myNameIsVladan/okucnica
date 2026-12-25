@@ -1,8 +1,9 @@
-import { MJESTA } from '../podaci/boje'
+import { DIJELOVI, MJESTA } from '../podaci/boje'
 import type { Dio, Izbori, PunaKuca } from '../podaci/tipovi'
 import { cijena, eur } from '../racun/cijena'
+import { podrazumijevano } from '../racun/link'
 import { popuni, tekstStranice } from '../tekst'
-import { napraviFotografiju } from './fotografija'
+import { type Fotografija, napraviFotografiju } from './fotografija'
 import type { StanjeIzbora } from './izbori'
 import type { Model } from './model3d'
 
@@ -19,11 +20,21 @@ export function pokreniPrviEkran(kuca: PunaKuca, izbori: StanjeIzbora) {
   const platno3d = nadji<HTMLCanvasElement>('#model')
   const savjet = nadji<HTMLButtonElement>('#savjet')
   const nazad = nadji<HTMLButtonElement>('#nazad')
-  const foto = napraviFotografiju(
-    { pozornica, platno: nadji('#foto'), rezerva: nadji<HTMLImageElement>('#rezerva') },
-    kuca,
-    izbori.stanje,
-  )
+  // Bojenje se priprema samo jednom, kad zatreba.
+  const pocetno = structuredClone(izbori.stanje)
+  let foto: Promise<Fotografija> | null = null
+  const dajFoto = () => {
+    foto ??= (async () => {
+      const f = napraviFotografiju(
+        { pozornica, platno: nadji('#foto'), rezerva: nadji<HTMLImageElement>('#rezerva') },
+        kuca,
+        pocetno,
+      )
+      await f.pokazi()
+      return f
+    })()
+    return foto
+  }
 
   // ---------- izbori ----------
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-izbor]')) {
@@ -57,7 +68,9 @@ export function pokreniPrviEkran(kuca: PunaKuca, izbori: StanjeIzbora) {
     nadji('#uz').textContent = doplata ? popuni(t.prvi.saDoplatom, { iznos: eur(doplata) }) : t.prvi.primjer
     nadji('#popis').textContent = t.paket[stanje.paket].opis
     if (promijenjeno && promijenjeno !== 'paket' && promijenjeno !== 'stil') {
-      foto.promijeni(stanje, promijenjeno).catch(console.error)
+      dajFoto()
+        .then((f) => f.promijeni(stanje, promijenjeno))
+        .catch(console.error)
       model?.oboji(stanje)
     }
   })
@@ -66,7 +79,10 @@ export function pokreniPrviEkran(kuca: PunaKuca, izbori: StanjeIzbora) {
   let model: Model | null = null
   let ucitavanje: Promise<Model | null> | null = null
   function trazi3d() {
-    ucitavanje ??= import('./model3d')
+    // fotografija u boji ide prva, jer 3D iz nje prelazi
+    ucitavanje ??= dajFoto()
+      .catch(console.error)
+      .then(() => import('./model3d'))
       .then(({ napraviModel }) =>
         napraviModel(
           {
@@ -157,24 +173,34 @@ export function pokreniPrviEkran(kuca: PunaKuca, izbori: StanjeIzbora) {
     if (!veza || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return
     e.preventDefault()
     try {
-      sessionStorage.setItem('slika', JSON.stringify([veza.search, await foto.snimi()]))
+      sessionStorage.setItem('slika', JSON.stringify([veza.search, await (await dajFoto()).snimi()]))
     } catch {
       // bez slike u boji upit pokazuje običnu fotografiju naselja
     }
     location.href = veza.href
   })
 
-  // Prva slika je već na stranici; crtanje u boji čeka da se ona pokaže.
-  const kreni = () =>
-    foto
-      .pokazi()
-      .then(() => {
-        document.body.classList.add('spremno')
-        const ostala = () => foto.pripremi(MJESTA)
-        nadji('.spolja').addEventListener('pointerover', ostala, { once: true })
-        nadji('.spolja').addEventListener('focusin', ostala, { once: true })
-      })
-      .catch(console.error)
-  kreni()
-  return { foto }
+  // Obična fotografija već pokazuje podrazumijevane boje, pa se bojenje pokreće tek na prvi dodir ili
+  // prelaz mišem. Kad link nosi drugo naselje ili boje, kreće odmah.
+  const spolja = nadji('.spolja')
+  const kreni = async () => {
+    try {
+      const f = await dajFoto()
+      await f.pripremi(MJESTA)
+    } catch (greska) {
+      console.error(greska)
+    }
+  }
+  spolja.addEventListener('pointerover', kreni, { once: true })
+  spolja.addEventListener('focusin', kreni, { once: true })
+  const osnovno = podrazumijevano(kuca)
+  if ((['mjesto', ...DIJELOVI] as const).some((k) => pocetno[k] !== osnovno[k])) dajFoto().catch(console.error)
+  else {
+    // maska se preuzme unaprijed, da prva promjena boje ne čeka mrežu
+    const maska = () => {
+      new Image().src = `/media/${kuca.oznaka}/naselja/maska-${pocetno.mjesto}.webp`
+    }
+    if (document.readyState === 'complete') maska()
+    else addEventListener('load', maska, { once: true })
+  }
 }

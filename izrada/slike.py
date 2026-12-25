@@ -12,5 +12,5 @@ for f in [*osnova.glob('naselja/*.webp'), *osnova.glob('faze/*.webp')]:
     if cilj.exists() and cilj.stat().st_mtime >= f.stat().st_mtime:
         continue
     s = Image.open(f).convert('RGB')
-    s.resize((SIRINA, round(s.height * SIRINA / s.width)), Image.LANCZOS).save(cilj, quality=80, method=6)
+    s.resize((SIRINA, round(s.height * SIRINA / s.width)), Image.LANCZOS).save(cilj, quality=70, method=6)
     print(cilj.name, cilj.stat().st_size // 1024, 'KB')

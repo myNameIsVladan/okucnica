@@ -4,7 +4,8 @@ import { isjecak } from './kadar'
 import { animator } from './kretanje'
 
 // Fotografija se boji u pregledaču: maska kaže gdje je fasada (crveni kanal), drvo (zeleni) i krov (plavi),
-// a donja polovina maske gdje je stolarija. Mijenja se samo boja, pa sjenke i struktura materijala ostaju.
+// a donja polovina maske gdje je stolarija i kako je osjenčena (izrada/maske.py). Mijenja se samo boja,
+// pa sjenke i struktura materijala ostaju.
 const VERTEX = `attribute vec2 p;varying vec2 u;uniform vec4 k;
 void main(){u=k.xy+(p*vec2(.5,-.5)+.5)*k.zw;gl_Position=vec4(p,0,1);}`
 
@@ -12,20 +13,21 @@ const FRAGMENT = `precision highp float;
 varying vec2 u;
 uniform sampler2D A,B,mA,mB;
 uniform float t;
-uniform vec4 fasada,obloga,krov,stolarija,par;
+uniform vec4 fasada,obloga,krov,stolarija;
+uniform vec2 par;
 vec3 lin(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c));}
 vec3 srgb(vec3 c){c=clamp(c,0.,1.);return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}
-vec3 oboji(sampler2D F,sampler2D M,vec2 y){
+vec3 oboji(sampler2D F,sampler2D M,float y){
   vec3 I=lin(texture2D(F,u).rgb);
   vec3 m=texture2D(M,vec2(u.x,u.y*.5)).rgb;
-  float s=texture2D(M,vec2(u.x,u.y*.5+.5)).r;
+  vec2 s=texture2D(M,vec2(u.x,u.y*.5+.5)).rg;
   float Y=dot(I,vec3(.2126,.7152,.0722));
   vec3 o=I+m.r*(mix(vec3(Y),I,fasada.a)*fasada.rgb-I)+m.g*(mix(vec3(Y),I,obloga.a)*obloga.rgb-I)+m.b*(mix(vec3(Y),I,krov.a)*krov.rgb-I);
-  return o+s*stolarija.a*(pow(clamp(Y/y.x,.05,12.),.38)*stolarija.rgb*y.y-I);
+  return o+s.r*stolarija.a*(s.g*2.6*stolarija.rgb*y-I);
 }
 void main(){
-  vec3 a=oboji(A,mA,par.xy);
-  if(t>0.)a=mix(a,oboji(B,mB,par.zw),t);
+  vec3 a=oboji(A,mA,par.x);
+  if(t>0.)a=mix(a,oboji(B,mB,par.y),t);
   gl_FragColor=vec4(srgb(a),1);
 }`
 
@@ -151,7 +153,7 @@ export function napraviFotografiju({ pozornica, platno, rezerva }: Dijelovi, kuc
     gl.uniform1f(u.t, prelaz)
     for (const d of DIO) gl.uniform4f(u[d], ...sad[d])
     const [p, q] = [iz, ka ?? iz].map((s) => kuca.svjetlo[s === 'siva' ? 'ravnica' : s])
-    gl.uniform4f(u.par, p.y, p.s, q.y, q.s)
+    gl.uniform2f(u.par, p.s, q.s)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
 

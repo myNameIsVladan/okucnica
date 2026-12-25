@@ -58,7 +58,7 @@ const naselja = `/media/${kuca.oznaka}/naselja`
         {
           DIJELOVI.map((dio, i) => (
             <button type="button" value={dio} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`uzorci-${dio}`}>
-              <img src={`/uzorci/${dio}-${prvi[dio]}.webp`} alt="" width="40" height="40" />
+              <img src={`/uzorci/${dio}-${prvi[dio]}.webp`} alt="" width="40" height="40" fetchpriority="low" />
               <span>
                 <span class="sir">{t.dio[dio].naziv}</span>
                 <span class="uz">{t.dio[dio].kratko}</span>
@@ -74,7 +74,7 @@ const naselja = `/media/${kuca.oznaka}/naselja`
             <div class="uzorci" id={`uzorci-${dio}`} role="group" aria-label={t.dio[dio].naziv} hidden={i > 0}>
               {Object.entries(t.dio[dio].stavke).map(([boja, naziv]) => (
                 <button type="button" data-izbor={dio} value={boja} aria-pressed={boja === prvi[dio] ? 'true' : 'false'}>
-                  <img src={`/uzorci/${dio}-${boja}.webp`} alt="" width="160" height="46" loading={i ? 'lazy' : 'eager'} />
+                  <img src={`/uzorci/${dio}-${boja}.webp`} alt="" width="160" height="46" loading={i ? 'lazy' : 'eager'} fetchpriority="low" />
                   <span>{naziv}</span>
                   <small>{kuca.doplate[dio][boja] ? `+${eur(kuca.doplate[dio][boja])}` : ''}</small>
                 </button>

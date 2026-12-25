@@ -32,7 +32,18 @@ const veze = [
     <meta name="description" content={opis ?? t.opste.opis} />
     <meta name="theme-color" content="#c1cde0" />
     <link rel="icon" href="/znak.svg" type="image/svg+xml" />
+    {kuca && (
+      <link
+        rel="preload"
+        as="image"
+        href={`/media/${kuca}/naselja/ravnica.webp`}
+        imagesrcset={`/media/${kuca}/naselja/ravnica-1100.webp 1100w, /media/${kuca}/naselja/ravnica.webp 1672w`}
+        imagesizes="(max-width: 760px) 120vw, max(100vw, 130vh)"
+        fetchpriority="high"
+      />
+    )}
     <link rel="preload" href="/pisma/ysabeau-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/pisma/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <slot name="glava" />
   </head>
   <body data-strana={strana} data-mjesto="ravnica" data-kuca={kuca}>
