@@ -25,6 +25,8 @@ test('US3.1 i US3.2: skrol vodi od ulaza do terase i nazad, u stilu iz adrese', 
 })
 
 test('US3.2: kadar se skrolom približava, a nazad udaljava', async ({ page }) => {
+  // važi za slike, dakle dok film nije tu ili ga nema
+  await page.route('**/*.mp4', (r) => r.abort())
   await page.goto('/kuce/lipa')
   const uvecanje = () => kadar(page).evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).a)
   await idiNa(page, 2.1)
@@ -124,9 +126,10 @@ test('US3.3: promjena stila mijenja film, a mjesto ostaje', async ({ page }) => 
     ['Gradski', /gradski/],
   ] as const) {
     await page.locator('#prolazak').getByRole('button', { name: ime }).click()
-    await expect(film).toHaveAttribute('src', fajl)
+    await expect(film).toHaveAttribute('data-film', fajl)
     await expect(page.locator('#prolazak')).toHaveClass(/film/, { timeout: 15000 })
-    await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(7)
+    // čim se film pokaže, stoji u dnevnoj sobi: ne putuje od ulaza
+    expect(await film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(8)
     await expect(mjesto(page)).toHaveText('Dnevna soba')
   }
 })

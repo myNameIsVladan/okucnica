@@ -16,3 +16,4 @@ Izvor svega za Lipu je u `specs/001-sajt/dizajn/prototip/` (Blender skripte, upu
 | Slika ekrana za poređenje | `node izrada/snimi.mjs <adresa> <izlaz.png> 1440 820 [3d]` |
 | Maske za boje | `python izrada/maske.py [slika za provjeru.png]` |
 | Pisma sa našim slovima | `python izrada/pisma.py` |
+| Demo na internetu | `node izrada/objava-demo.mjs`, pa `cd build/okucnica-demo && npx vercel deploy --prod --yes` (samo uz Vladanovo „da“); adresa https://okucnica-demo.vercel.app, skriveno od pretrage |

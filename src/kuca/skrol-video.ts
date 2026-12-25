@@ -49,6 +49,14 @@ export function vodiVideo(video: HTMLVideoElement, naKadar?: (p: Premotavanje) =
       }
       video.pause()
     },
+    /** Pravo na mjesto, bez putovanja od početka klipa. */
+    skoci(napredak: number) {
+      sad = cilj = Math.max(0, Math.min(1, napredak))
+      ceka = true
+      poslato = performance.now()
+      // na nuli je kadar već tu, pa bez malog pomaka „seeked“ ne bi stigao
+      video.currentTime = Math.max(0.001, sad * Math.max(0, (video.duration || 0) - 0.05))
+    },
     postavi(napredak: number) {
       cilj = Math.max(0, Math.min(1, napredak))
       if (!radi) {

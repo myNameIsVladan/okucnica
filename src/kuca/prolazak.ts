@@ -101,23 +101,37 @@ function pokreniFilm(kuca: PunaKuca, dio: HTMLElement, prvi: Stil) {
   let stil = prvi
   let mjesto = 0
   let blizu = false
-  let sada: { video: HTMLVideoElement; vodic: ReturnType<typeof vodiVideo>; vremena: readonly number[] } | null = null
+  interface Film {
+    video: HTMLVideoElement
+    vodic: ReturnType<typeof vodiVideo>
+    vremena: readonly number[]
+    prekini: AbortController
+    adresa: string
+  }
+  let sada: Film | null = null
 
+  const napredak = ({ video, vremena }: Film) => vrijemeFilma(mjesto, vremena) / video.duration
   const postavi = () => {
-    if (!sada?.video.duration) return
-    sada.vodic.postavi(vrijemeFilma(mjesto, sada.vremena) / sada.video.duration)
+    if (sada && dio.classList.contains('film')) sada.vodic.postavi(napredak(sada))
   }
   const skloni = () => {
-    dio.classList.remove('film')
+    if (dio.classList.contains('film')) {
+      dio.classList.remove('film')
+      // slika ispod filma nije približena, pa se približi postepeno
+      const slika = dio.querySelector('[data-sada] img')
+      slika?.animate([{ transform: 'none' }, {}], { duration: 400, easing: 'ease-out' })
+    }
+    sada?.prekini.abort()
     sada?.video.remove()
+    if (sada?.adresa) URL.revokeObjectURL(sada.adresa)
     sada = null
   }
-  function ucitaj() {
+  async function ucitaj() {
     const vremena = kuca.film[stil]
     skloni()
     if (!vremena || !blizu || !platno || veza?.saveData) return
     const video = document.createElement('video')
-    const ovaj = { video, vodic: vodiVideo(video), vremena }
+    const ovaj: Film = { video, vodic: vodiVideo(video), vremena, prekini: new AbortController(), adresa: '' }
     sada = ovaj
     video.setAttribute('aria-hidden', 'true')
     video.tabIndex = -1
@@ -127,15 +141,39 @@ function pokreniFilm(kuca: PunaKuca, dio: HTMLElement, prvi: Stil) {
       async () => {
         await ovaj.vodic.pripremi()
         if (sada !== ovaj) return
-        // film se pokaže tek kad stoji na pravom mjestu
-        video.addEventListener('seeked', () => sada === ovaj && dio.classList.add('film'), { once: true })
-        video.currentTime = vrijemeFilma(mjesto, vremena) + 0.001
-        postavi()
+        // film se pokaže tek kad stoji na pravom mjestu, jednako približen kao slika ispod
+        video.addEventListener(
+          'seeked',
+          () => {
+            if (sada !== ovaj) return
+            video.style.setProperty(
+              '--z',
+              dio.querySelector<HTMLElement>('[data-sada]')?.style.getPropertyValue('--z') || '1',
+            )
+            video.getBoundingClientRect()
+            dio.classList.add('film')
+            postavi()
+          },
+          { once: true },
+        )
+        ovaj.vodic.skoci(napredak(ovaj))
       },
       { once: true },
     )
-    video.src = filmPuta(kuca, stil, matchMedia('(max-width: 760px) and (orientation: portrait)').matches)
+    const put = filmPuta(kuca, stil, matchMedia('(max-width: 760px) and (orientation: portrait)').matches)
+    video.dataset.film = put
     platno.append(video)
+    // cijeli film odjednom: premotavanje poslije ne zavisi od mreže, a dotle su tu slike
+    try {
+      const r = await fetch(put, { signal: ovaj.prekini.signal })
+      if (!r.ok) throw new Error(String(r.status))
+      const fajl = await r.blob()
+      if (sada !== ovaj) return
+      ovaj.adresa = URL.createObjectURL(fajl)
+      video.src = ovaj.adresa
+    } catch {
+      if (sada === ovaj) skloni()
+    }
   }
   new IntersectionObserver(
     (e, posmatrac) => {
