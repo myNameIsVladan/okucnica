@@ -45,6 +45,8 @@ Sajt je skup gotovih stranica sa jednim serverskim poslom: slanjem upita. Protot
 | O9 | Realistična slika preko 3D osnove | prihvaćeno u dizajnu; isti postupak za sve četiri kuće | čist 3D: manje realno |
 | O10 | three 0.180 umjesto 0.188 *(2026-12-25, tokom gradnje)* | svjetlo 3D kuće je izmjereno prema fotografiji na 0.180; novija verzija drugačije računa nebo i mijenja odobreni izgled | novo podešavanje svih materijala |
 | O11 | Slike kuća su u `public/media/<kuca>/` *(2026-12-25)* | folder `/kuce/lipa/` je imao istu adresu kao stranica Lipe | isti folder kao stranice |
+| O12 | Bojenje fotografije kreće na prvi dodir ili prelaz mišem *(2026-12-25)* | podrazumijevana fotografija već ima prave boje; ocjena brzine na telefonu 67 → 97 | odmah pri otvaranju |
+| O13 | Okviri prozora u maski su pravi četvorouglovi (`izrada/maske.py`) *(2026-12-25)* | maska po pikselima je davala neravne bijele okvire | maska po pikselima |
 
 Obrazloženja i izvori: `istrazivanje.md`.
 

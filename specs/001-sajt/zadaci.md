@@ -37,8 +37,8 @@ Poslije svakog zadatka prolaze `pnpm provjeri` (Biome, tipovi, Vitest) i `pnpm b
 - [X] T016 [US1] `izrada/model.mjs`: `lipa.glb` na najviše 1,5 MB (gltf-transform) → provjera: kadar prije i poslije, prosječna razlika ispod 1 %
 - [X] T017 [US1] `src/dijelovi/PrviEkran.astro`, `Izbori.astro` i `src/kuca/prvi-ekran.ts` po `P/ekrani/prvi.js`
 - [X] T018 [US1] `src/pages/kuce/[kuca].astro` i `src/pages/index.astro` sa prvim ekranom (FR-001 do FR-005)
-- [ ] T019 [US1] Dotjerati mrlje na zidovima i ivice prozora iz probe: maske i slike u `public/media/lipa/` → provjera: uvećani isječci sve tri boje stolarije u sva četiri naselja
-- [ ] T020 [US1] Slike u više veličina (`izrada/slike.mjs`), prva slika unaprijed → provjera: SC-001 u Lighthouseu na telefonu
+- [X] T019 [US1] Dotjerati mrlje na zidovima i ivice prozora iz probe: maske i slike u `public/media/lipa/` → provjera: uvećani isječci sve tri boje stolarije u sva četiri naselja
+- [X] T020 [US1] Slike u više veličina (`izrada/slike.py`), manja pisma (`izrada/pisma.py`), prva slika unaprijed → provjera: SC-001 u Lighthouseu na telefonu (urađeno 2026-12-25: 97, kuća vidljiva za 2,5 s, pristupačnost 100)
 
 **Kontrolna tačka:** US1 radi samostalno → pokazati Vladanu.
 

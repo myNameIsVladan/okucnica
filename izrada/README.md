@@ -9,3 +9,5 @@ Izvor svega za Lipu je u `specs/001-sajt/dizajn/prototip/` (Blender skripte, upu
 | Probni klip za skrol | Blender `prolazak.py -- dnevna dnevna_kraj 5 skrol`, pa ffmpeg sa `-g 4 -bf 0` |
 | Mjerenje skrola | `pnpm preview`, pa `node izrada/mjeri-skrol.mjs 390 844 4` |
 | Slika ekrana za poređenje | `node izrada/snimi.mjs <adresa> <izlaz.png> 1440 820 [3d]` |
+| Maske za boje | `python izrada/maske.py [slika za provjeru.png]` |
+| Pisma sa našim slovima | `python izrada/pisma.py` |
