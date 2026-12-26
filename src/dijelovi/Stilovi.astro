@@ -1,10 +1,21 @@
 ---
 import type { PunaKuca } from '../podaci/tipovi'
-import { tekst } from '../tekst'
+import { jezikIz, tekst } from '../tekst'
 
 const { kuca } = Astro.props as { kuca: PunaKuca }
-const t = tekst()
+const t = tekst(jezikIz(Astro.params.jezik))
+// jedan stil se samo imenuje, nema šta da se bira
+const jedan = kuca.stilovi.length === 1 ? kuca.stilovi[0] : null
 ---
+{jedan && (
+  <p class="stil-kuce">
+    <span class="cipovi">
+      {[1, 2, 3].map((x) => <img src={`/uzorci/stil-${jedan}${x}.webp`} alt="" width="20" height="40" loading="lazy" />)}
+    </span>
+    <span>{t.obilazak.uStilu} <b>{t.stil[jedan]}</b></span>
+  </p>
+)}
+{!jedan && (
 <div class="izbor-stila" role="group" aria-label={t.obilazak.stil}>
   {
     kuca.stilovi.map((s, i) => (
@@ -17,3 +28,4 @@ const t = tekst()
     ))
   }
 </div>
+)}

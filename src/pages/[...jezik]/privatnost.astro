@@ -1,0 +1,21 @@
+---
+import Stranica from '../../raspored/Stranica.astro'
+import { JEZIK_STRANE, jezikIz, parametar, tekst } from '../../tekst'
+
+export const getStaticPaths = () => JEZIK_STRANE.map((j) => ({ params: { jezik: parametar(j) } }))
+
+const t = tekst(jezikIz(Astro.params.jezik)).privatnost
+---
+<Stranica naslov={`${t.naslov}, Okućnica`} strana="privatnost">
+  <main id="sadrzaj" class="nebo strana clanak">
+    <h1 class="naslov-strane">{t.naslov}</h1>
+    {
+      t.dijelovi.map(([naslov, opis]) => (
+        <>
+          <h2>{naslov}</h2>
+          <p>{opis}</p>
+        </>
+      ))
+    }
+  </main>
+</Stranica>

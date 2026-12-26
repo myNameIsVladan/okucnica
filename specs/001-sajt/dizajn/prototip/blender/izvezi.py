@@ -2,7 +2,7 @@
 # U boju tjemena se upisuje meko svjetlo neba i odbijeno svjetlo (rgb) i ton svakog komada (a). Direktno sunce računa pregledač.
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lipa import *
+exec(f"from {os.environ.get('KUCA', 'lipa')} import *")
 from memorija import straza, javi
 import bmesh, time
 arg = sys.argv[sys.argv.index('--') + 1:]; UZ = int(arg[1]) if len(arg) > 1 else 128; NORMA = 2.6
@@ -10,7 +10,7 @@ straza(330); ocisti(); M = materijali(); kuca(M); okolina(); svjetlo()
 for o in [o for o in bpy.data.objects if o.name.startswith(('podloga', 'komadi', 'pod')) and o.name != 'podloga_krova']: bpy.data.objects.remove(o)
 for o in list(bpy.data.collections['OKOLINA'].objects): bpy.data.objects.remove(o)        # okolina je fotografija; put, živica i komšije bi ostavili mrlje na travnjaku
 # travnjak koji ide sa modelom (da i na tlu bude mekane sjenke uz kuću)
-me = bpy.data.meshes.new('tlo'); n = 56; R = 28.0; cx, cy = 6.0, 5.5; k = lambda i: (abs(2 * i / n - 1) ** 1.35) * (1 if i > n / 2 else -1) * R
+me = bpy.data.meshes.new('tlo'); n = 56; R = 28.0; cx, cy = globals().get('SREDINA', (6.0, 5.5)); k = lambda i: (abs(2 * i / n - 1) ** 1.35) * (1 if i > n / 2 else -1) * R
 me.from_pydata([(cx + k(i), cy + k(j), 0.004) for j in range(n + 1) for i in range(n + 1)], [], [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(n) for i in range(n)])
 T = bpy.data.objects.new('tlo', me); bpy.data.collections['KUCA'].objects.link(T); me.materials.append(cist('tlo', (0.10, 0.17, 0.045), 0.95)); me.uv_layers.new(name='UVMap'); me.attributes.new('ton', 'FLOAT', 'FACE')
 CEL = {'fasada': 0.24, 'streha': 0.30, 'obloga': 0.35, 'zid': 0.6, 'krov': 9, 'kamen': 9, 'beton': 0.35, 'garaza': 0.4, 'lim': 0.8, 'alu': 0.8}
@@ -39,7 +39,7 @@ print('TJEMENA', {k: len(o.data.loops) for k, o in G.items()}, flush=True); javi
 s = bpy.context.scene; podesi(64, 64, UZ); s.cycles.use_adaptive_sampling = False; s.cycles.device = 'CPU'; s.render.threads_mode = 'FIXED'; s.render.threads = 6; s.render.bake.target = 'VERTEX_COLORS'; s.render.bake.use_clear = True
 sun = bpy.data.objects['sunce']; PECI = [k for k in G if k not in ('staklo', 'sijalica', 'crna')]
 import array
-KES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'renderi', f'peceno_{UZ}'); os.makedirs(KES, exist_ok=True)      # međurezultat, da prekid ne vraća na početak
+KES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'renderi', f"peceno_{os.environ.get('KUCA', '') + '_' if 'KUCA' in os.environ else ''}{UZ}"); os.makedirs(KES, exist_ok=True)      # međurezultat, da prekid ne vraća na početak
 def peci(filtri):
     r = {}
     for k in PECI:

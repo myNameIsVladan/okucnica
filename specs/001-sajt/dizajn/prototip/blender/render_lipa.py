@@ -1,7 +1,7 @@
 # blender -b --factory-startup -P render_lipa.py -- <kadar> <sirina> <uzoraka> [ime=] [fasada=] [obloga=] [krov=] [stolarija=] [omjer=1.5] [sama] 
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lipa import *
+exec(f"from {os.environ.get('KUCA', 'lipa')} import *")
 from memorija import straza, javi
 
 arg = sys.argv[sys.argv.index('--') + 1:]

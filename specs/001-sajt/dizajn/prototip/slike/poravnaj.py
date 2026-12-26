@@ -1,6 +1,11 @@
 # Poravnava sliku makete sa 3D vodičem (blago savijanje cijele slike) i pravi teksturu bez bijelih ivica.
+# python poravnaj.py [kuca] : bez imena radi Lipu u ovom folderu, sa imenom čita <kuca>/ i piše u public/media/<kuca>/osnova
+import os, sys
 from PIL import Image
 import numpy as np
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+IZ, CILJ = (sys.argv[1] + '/', f'../../../../../public/media/{sys.argv[1]}/osnova/') if len(sys.argv) > 1 else ('', '../zajednicko/slike/')
+os.makedirs(CILJ, exist_ok=True)
 def gaussian_filter(a, s): return sum(w * np.roll(np.roll(a, i, 0), j, 1) for i, wi in ((-1, .25), (0, .5), (1, .25)) for j, wj in ((-1, .25), (0, .5), (1, .25)) for w in (wi * wj,))
 def uzmi(a, y, x):      # kubno uzorkovanje (Catmull-Rom)
     y0, x0 = np.floor(y).astype(int), np.floor(x).astype(int); fy, fx = y - y0, x - x0; k = lambda t: (-.5 * t + t * t - .5 * t ** 3, 1 - 2.5 * t * t + 1.5 * t ** 3, .5 * t + 2 * t * t - 1.5 * t ** 3, -.5 * t * t + .5 * t ** 3); wy, wx = k(fy), k(fx); q = lambda v: np.clip(v, 0, a.shape[0] - 1)
@@ -8,7 +13,7 @@ def uzmi(a, y, x):      # kubno uzorkovanje (Catmull-Rom)
 def sirenje(maska, n):   # proširi masku za n piksela
     for _ in range(n): maska = maska | np.roll(maska, 1, 0) | np.roll(maska, -1, 0) | np.roll(maska, 1, 1) | np.roll(maska, -1, 1)
     return maska
-V = Image.open('vodic-osnova.png').convert('RGB'); M = Image.open('maketa.png').convert('RGB'); N = V.width
+V = Image.open(IZ + 'vodic-osnova.png').convert('RGB'); M = Image.open(IZ + 'maketa.png').convert('RGB').resize((V.width, V.width), Image.LANCZOS); N = V.width
 g = lambda i: np.asarray(i.convert('L'), float)
 def ivice(a): a = gaussian_filter(a, 1); gy, gx = np.gradient(a); return np.minimum(np.hypot(gx, gy), 25)
 def pomak(p, q, r=9):
@@ -42,13 +47,13 @@ for krug in range(3):
     if krug == 2: break
     k, r = uklopi(T); ux += B @ k[0]; uy += B @ k[1]
     m = Image.fromarray(np.clip(np.stack([uzmi(a[..., c], yy + uy, xx + ux) for c in range(3)], -1), 0, 255).astype('uint8'))
-m.save('maketa-ravna.png')
+m.save(IZ + 'maketa-ravna.png')
 b = np.asarray(m, float); vod = np.asarray(V, float); van = (vod.min(-1) > 254)      # prazno na vodiču
-cist = b.copy(); cist[~sirenje(~van, 5)] = 255; Image.fromarray(cist.astype('uint8')).save('../zajednicko/slike/maketa.webp', quality=82)
+cist = b.copy(); cist[~sirenje(~van, 5)] = 255; Image.fromarray(cist.astype('uint8')).save(CILJ + 'maketa.webp', quality=82)
 # tekstura: bijelo oko kuće zamijeni bojom najbliže ivice kuće, u pojasu od 24 piksela
 puno = ~sirenje(van, 3); t = b * puno[..., None]
 for _ in range(24):
     zb, br = np.zeros_like(t), np.zeros(puno.shape)
     for d, o in ((1, 0), (-1, 0), (1, 1), (-1, 1)): p = np.roll(puno, d, o); zb += np.roll(t, d, o) * p[..., None]; br += p
     nov = (br > 0) & ~puno; t[nov] = zb[nov] / br[nov][:, None]; puno |= nov
-t[~puno] = 236; Image.fromarray(t.astype('uint8')).save('../zajednicko/slike/maketa-tekstura.webp', quality=84)
+t[~puno] = 236; Image.fromarray(t.astype('uint8')).save(CILJ + 'maketa-tekstura.webp', quality=84)

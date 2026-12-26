@@ -14,6 +14,9 @@ const tacka = ([x, y, z]: Tacka) => new THREE.Vector3(x, z, -y)
 /** Visina cilindra sa okolinom; na planini i uveče je horizont na slici drugačiji. */
 const VISINA_OKOLINE: Record<Mjesto, number> = { ravnica: 4.3, more: 4.3, planina: 2.2, vece: -3 }
 
+/** Okolina i teksture su iste za sve kuće. */
+const ZAJEDNICKO = '/media/zajednicko'
+
 interface Dijelovi {
   pozornica: HTMLElement
   platno: HTMLCanvasElement
@@ -77,7 +80,7 @@ export async function napraviModel({ pozornica, platno, naPrikaz }: Dijelovi, ku
   scena.add(sunce, sunce.target)
 
   const tekstura = async (ime: string, ponavljanje: number) => {
-    const t = await new THREE.TextureLoader().loadAsync(`${put}/teksture/${ime}`)
+    const t = await new THREE.TextureLoader().loadAsync(`${ZAJEDNICKO}/teksture/${ime}`)
     t.wrapS = t.wrapT = THREE.RepeatWrapping
     t.colorSpace = THREE.SRGBColorSpace
     t.repeat.set(ponavljanje, ponavljanje)
@@ -161,7 +164,7 @@ export async function napraviModel({ pozornica, platno, naPrikaz }: Dijelovi, ku
   scena.add(okolina)
   const okoline: Partial<Record<Mjesto, Promise<THREE.Texture>>> = {}
   async function postaviOkolinu(mjesto: Mjesto) {
-    okoline[mjesto] ??= new THREE.TextureLoader().loadAsync(`${put}/okolina/${mjesto}.webp`).then((t) => {
+    okoline[mjesto] ??= new THREE.TextureLoader().loadAsync(`${ZAJEDNICKO}/okolina/${mjesto}.webp`).then((t) => {
       t.colorSpace = THREE.SRGBColorSpace
       t.wrapS = THREE.MirroredRepeatWrapping
       t.repeat.set(2, 1)

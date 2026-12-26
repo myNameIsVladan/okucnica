@@ -17,4 +17,8 @@ export function cijena(kuca: PunaKuca, izbori: Izbori, paket = izbori.paket): Ci
   return { paket, osnova, doplate, ukupno: doplate.reduce((zbir, d) => zbir + d.iznos, osnova) }
 }
 
-export const eur = (iznos: number) => `${String(iznos).replace(/\B(?=(\d{3})+$)/g, '.')} €`
+/** 78.000 € na našem, €78,000 na engleskom. */
+export const eur = (iznos: number, jezik = 'me') => {
+  const hiljade = (znak: string) => String(iznos).replace(/\B(?=(\d{3})+$)/g, znak)
+  return jezik === 'en' ? `€${hiljade(',')}` : `${hiljade('.')} €`
+}

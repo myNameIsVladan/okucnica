@@ -1,13 +1,13 @@
 ---
 import { DIJELOVI_GRADNJE, FAZE } from '../podaci/faze'
 import type { PunaKuca } from '../podaci/tipovi'
-import { type Jezik, tekst } from '../tekst'
+import { jezikIz, tekst } from '../tekst'
 
 interface Props {
   kuca: PunaKuca
-  jezik?: Jezik
 }
-const { kuca, jezik = 'me' } = Astro.props
+const { kuca } = Astro.props
+const jezik = jezikIz(Astro.params.jezik)
 const t = tekst(jezik).faze
 const put = `/media/${kuca.oznaka}`
 const slika = (s: string | null) => (s ? `${put}/faze/${s}` : `${put}/naselja/ravnica`)

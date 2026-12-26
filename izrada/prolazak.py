@@ -6,6 +6,8 @@ import sys
 from pathlib import Path
 from PIL import Image
 
+if len(sys.argv) > 1 and sys.argv[1] != 'lipa':
+    sys.exit('Ostale kuće pravi izrada/sobe_kuce.py')
 kuca = sys.argv[1] if len(sys.argv) > 1 else 'lipa'
 koren = Path(__file__).parent.parent
 izvor = koren / 'specs/001-sajt/dizajn/prototip/slike/put'

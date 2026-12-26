@@ -4,15 +4,16 @@ import { kartica } from '../podaci/kartice'
 import type { PunaKuca } from '../podaci/tipovi'
 import { eur } from '../racun/cijena'
 import { podrazumijevano } from '../racun/link'
-import { type Jezik, popuni, tekst } from '../tekst'
+import { adresa, jezikIz, popuni, tekst } from '../tekst'
 
 interface Props {
   kuca: PunaKuca
-  jezik?: Jezik
 }
-const { kuca, jezik = 'me' } = Astro.props
+const { kuca } = Astro.props
+const jezik = jezikIz(Astro.params.jezik)
 const t = tekst(jezik)
 const ime = kartica(kuca.oznaka)?.ime ?? ''
+const upit = adresa(jezik, `/upit?kuca=${kuca.oznaka}`)
 const prvi = podrazumijevano(kuca)
 const put = `/media/${kuca.oznaka}`
 const slika = { siva: `${put}/faze/faza-6-krov`, kljuc: `${put}/naselja/ravnica` }
@@ -36,11 +37,11 @@ const paketi = [...PAKETI].sort((a, b) => kuca.paketi[a] - kuca.paketi[b])
           />
           <div class="gl">
             <h3>{t.paket[p].ime}</h3>
-            <b>{eur(kuca.paketi[p])}</b>
+            <b>{eur(kuca.paketi[p], jezik)}</b>
           </div>
           <p>{t.ponuda[p].opis}</p>
           {p === 'kljuc' && (
-            <p class="jos">{popuni(t.ponuda.jos, { iznos: eur(kuca.paketi.kljuc - kuca.paketi.siva) })}</p>
+            <p class="jos">{popuni(t.ponuda.jos, { iznos: eur(kuca.paketi.kljuc - kuca.paketi.siva, jezik) })}</p>
           )}
           <ul>
             {t.ponuda[p].stavke.map((s) => (
@@ -105,8 +106,8 @@ const paketi = [...PAKETI].sort((a, b) => kuca.paketi[a] - kuca.paketi[b])
     </figure>
   </div>
   <p id="ukupno">
-    <b>{eur(kuca.paketi[prvi.paket])}</b>
+    <b>{eur(kuca.paketi[prvi.paket], jezik)}</b>
     <span>{popuni(t.zavrsno.cijena, { paket: t.paket[prvi.paket].ime })}</span>
   </p>
-  <a class="dugme" data-prenesi={`/upit?kuca=${kuca.oznaka}`} href={`/upit?kuca=${kuca.oznaka}`}>{t.upit.posalji}</a>
+  <a class="dugme" data-prenesi={upit} href={upit}>{t.upit.posalji}</a>
 </section>

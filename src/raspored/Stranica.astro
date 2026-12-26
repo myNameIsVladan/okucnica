@@ -3,23 +3,27 @@ import '../stil/tokeni.css'
 import '../stil/osnova.css'
 import '../stil/prvi-ekran.css'
 import '../stil/ekrani.css'
-import { type Jezik, tekst } from '../tekst'
+import DrugiJezik from '../dijelovi/DrugiJezik.astro'
+import { adresa, JEZIK_STRANE, jezikIz, stazaBezJezika, tekst } from '../tekst'
 
 interface Props {
   naslov: string
   opis?: string
-  strana: 'pocetna' | 'ponuda' | 'kuca' | 'upit' | 'privatnost' | 'proba' | 'obilazak' | '404'
-  jezik?: Jezik
+  strana: 'pocetna' | 'ponuda' | 'kuca' | 'upit' | 'privatnost' | 'obilazak' | '404'
   /** Oznaka pune kuće čiji se izbori prenose kroz stranicu. */
   kuca?: string
 }
-const { naslov, opis, strana, jezik = 'me', kuca } = Astro.props
+const { naslov, opis, strana, kuca } = Astro.props
+const jezik = jezikIz(Astro.params.jezik)
 const t = tekst(jezik)
-const indeksiraj = import.meta.env.INDEKSIRANJE === 'da' && strana !== 'proba' && strana !== '404'
+const indeksiraj = import.meta.env.INDEKSIRANJE === 'da' && strana !== '404'
+const staza = stazaBezJezika(Astro.url.pathname)
+const puna = (put: string) => new URL(put, Astro.site).href
+const sazetak = opis ?? t.opste.opis
 const veze = [
-  { cilj: '/kuce', ime: t.opste.kuce, za: 'ponuda' },
-  { cilj: '/#faze', ime: t.opste.faze, kratko: t.opste.fazeKratko, za: 'faze' },
-  { cilj: '/upit', ime: t.opste.upit, za: 'upit', prenesi: kuca && `/upit?kuca=${kuca}` },
+  { cilj: adresa(jezik, '/kuce'), ime: t.opste.kuce, za: 'ponuda' },
+  { cilj: adresa(jezik, '/#faze'), ime: t.opste.faze, kratko: t.opste.fazeKratko, za: 'faze' },
+  { cilj: adresa(jezik, '/upit'), ime: t.opste.upit, za: 'upit', prenesi: kuca && adresa(jezik, `/upit?kuca=${kuca}`) },
 ]
 ---
 <!doctype html>
@@ -29,7 +33,22 @@ const veze = [
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     {!indeksiraj && <meta name="robots" content="noindex" />}
     <title>{naslov}</title>
-    <meta name="description" content={opis ?? t.opste.opis} />
+    <meta name="description" content={sazetak} />
+    {strana !== '404' && (
+      <>
+        <link rel="canonical" href={puna(adresa(jezik, staza))} />
+        {JEZIK_STRANE.map((j) => <link rel="alternate" hreflang={tekst(j).jezik} href={puna(adresa(j, staza))} />)}
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Okućnica" />
+        <meta property="og:title" content={naslov} />
+        <meta property="og:description" content={sazetak} />
+        <meta property="og:url" content={puna(adresa(jezik, staza))} />
+        <meta property="og:image" content={puna(`/dijeljenje/${kuca ?? 'lipa'}.jpg`)} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
     <meta name="theme-color" content={strana === 'obilazak' ? '#20262f' : '#c1cde0'} />
     <link rel="icon" href="/znak.svg" type="image/svg+xml" />
     {kuca && strana !== 'obilazak' && (
@@ -50,7 +69,7 @@ const veze = [
     <a class="preskoci" href="#sadrzaj">{t.opste.preskoci}</a>
     {strana !== 'obilazak' && (
     <header class="vrh">
-      <a class="znak" href="/">Okućnica</a>
+      <a class="znak" href={adresa(jezik, '/')}>Okućnica</a>
       <nav aria-label={t.opste.glavniMeni}>
         {
           veze.map((v) => (
@@ -66,18 +85,19 @@ const veze = [
             </a>
           ))
         }
+        {strana !== '404' && <DrugiJezik />}
       </nav>
     </header>
     )}
     <slot />
     {strana !== 'obilazak' && (
     <footer class="dno">
-      <a class="znak" href="/">Okućnica</a>
+      <a class="znak" href={adresa(jezik, '/')}>Okućnica</a>
       <p>{t.opste.izmisljeno}</p>
       <nav aria-label={t.opste.dno}>
-        <a href="/kuce">{t.opste.kuce}</a>
-        <a href="/upit">{t.opste.upit}</a>
-        <a href="/privatnost">{t.opste.privatnost}</a>
+        <a href={adresa(jezik, '/kuce')}>{t.opste.kuce}</a>
+        <a href={adresa(jezik, '/upit')}>{t.opste.upit}</a>
+        <a href={adresa(jezik, '/privatnost')}>{t.opste.privatnost}</a>
       </nav>
     </footer>
     )}

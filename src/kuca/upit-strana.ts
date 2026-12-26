@@ -4,7 +4,7 @@ import type { Dio, Kartica } from '../podaci/tipovi'
 import { podrazumijevano, procitaj, upisi } from '../racun/link'
 import { POLJA, type Polje, PRAVILA } from '../racun/polja'
 import { type Red, sazetak } from '../racun/sazetak'
-import { popuni, tekstStranice } from '../tekst'
+import { adresa, jezikIz, popuni, tekstStranice } from '../tekst'
 import { napraviSnimatelja } from './fotografija'
 
 const nadji = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
@@ -43,7 +43,7 @@ export function pokreniUpit() {
   const slika = nadji<HTMLImageElement>('slika-kuce')
   if (kuca && izbori) {
     document.body.dataset.mjesto = izbori.mjesto
-    promijeni.href = `/kuce/${k.oznaka}${upisi(izbori, kuca)}`
+    promijeni.href = adresa(sve.jezik, `/kuce/${k.oznaka}${upisi(izbori, kuca)}`)
     slika.src = `/media/${k.oznaka}/naselja/${izbori.mjesto}-1100.webp`
     const osnovno = podrazumijevano(kuca)
     if ((['fasada', 'obloga', 'krov', 'stolarija'] as const).some((d) => izbori[d] !== osnovno[d]))
@@ -95,7 +95,7 @@ export function pokreniUpit() {
           kuca: k.oznaka,
           izbori: izbori ?? undefined,
           ...Object.fromEntries(POLJA.map((p) => [p, polje(p).value])),
-          jezik: 'me',
+          jezik: jezikIz(sve.jezik),
           web: nadji<HTMLInputElement>('web').value,
           otvoreno: Math.round(performance.now() - otvoreno),
         }),

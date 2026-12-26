@@ -1,7 +1,7 @@
 # blender -b --factory-startup -P proba_modela.py -- <kadar> <sirina> : brz pregled oblika bez punog renderovanja (malo memorije)
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lipa import *
+exec(f"from {os.environ.get('KUCA', 'lipa')} import *")
 from memorija import straza, javi
 
 arg = sys.argv[sys.argv.index('--') + 1:]
@@ -21,5 +21,5 @@ for m in bpy.data.materials:
     if m.name[:2] in ('g_', 'v_'): m.diffuse_color = (*[min(1, c ** 0.5) for c in m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value[:3]], 1)
 for k in arg[0].split(','):
     s.camera = kamera(k, *KAD[k]); s.render.resolution_x = int(arg[1]); s.render.resolution_y = int(int(arg[1]) * 9 / 16)
-    s.render.image_settings.file_format = 'PNG'; s.render.filepath = os.path.join(OUT, f'oblik_{k}.png'); bpy.ops.render.render(write_still=True); print('OK', k, flush=True)
+    s.render.image_settings.file_format = 'PNG'; s.render.filepath = os.path.join(OUT, f"oblik_{os.environ.get('KUCA', 'lipa')}_{k}.png"); bpy.ops.render.render(write_still=True); print('OK', k, flush=True)
 print('POLIGONA', sum(len(o.data.polygons) for o in bpy.data.objects if o.type == 'MESH'))

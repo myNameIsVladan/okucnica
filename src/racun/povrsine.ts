@@ -12,4 +12,4 @@ export function zbir(kuca: PunaKuca) {
   return { unutra, napolju, zidovi: kuca.bruto - unutra - napolju }
 }
 
-export const broj = (n: number) => n.toFixed(1).replace('.', ',')
+export const broj = (n: number, jezik = 'me') => n.toFixed(1).replace('.', jezik === 'en' ? '.' : ',')

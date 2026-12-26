@@ -58,9 +58,13 @@ export function pokreniPonudu(kuca: PunaKuca, izbori: StanjeIzbora) {
       doplata.hidden = !c.doplate.length
       doplata.replaceChildren(
         ...c.doplate.map((d) =>
-          red('span', `${t.dio[d.dio].naziv}: ${t.dio[d.dio].stavke[d.boja].toLowerCase()}`, `+${eur(d.iznos)}`),
+          red(
+            'span',
+            `${t.dio[d.dio].naziv}: ${t.dio[d.dio].stavke[d.boja].toLowerCase()}`,
+            `+${eur(d.iznos, t.jezik)}`,
+          ),
         ),
-        red('b', t.ponuda.saIzborom, eur(c.ukupno)),
+        red('b', t.ponuda.saIzborom, eur(c.ukupno, t.jezik)),
       )
     }
     for (const f of document.querySelectorAll<HTMLElement>('#moji figure')) {
@@ -71,7 +75,7 @@ export function pokreniPonudu(kuca: PunaKuca, izbori: StanjeIzbora) {
       naziv.textContent = dio === 'stil' ? t.stil[i.stil] : t.dio[dio].stavke[i[dio]]
     }
     const [iznos, paket] = document.querySelectorAll('#ukupno > *')
-    iznos.textContent = eur(cijena(kuca, i).ukupno)
+    iznos.textContent = eur(cijena(kuca, i).ukupno, t.jezik)
     paket.textContent = popuni(t.zavrsno.cijena, { paket: t.paket[i.paket].ime })
     oboji()
   })

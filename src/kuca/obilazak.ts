@@ -1,4 +1,3 @@
-import { BEZ_REZA, PUT } from '../podaci/prolazak'
 import type { PunaKuca, Stil } from '../podaci/tipovi'
 import { mirovanje, vrijemeFilma } from '../racun/film'
 import { popuni, tekstStranice } from '../tekst'
@@ -17,8 +16,6 @@ const GLATKO = 95
 const STRPLJENJE = 20000
 /** Koliko se najduže čeka film na početku; poslije se ide po fotografijama dok ne stigne. */
 const CEKANJE = 6000
-
-const ZADNJE = PUT.length - 1
 
 interface Film {
   video: HTMLVideoElement
@@ -42,9 +39,11 @@ export function pokreniObilazak(kuca: PunaKuca, izbori: StanjeIzbora) {
   const lista = document.querySelector<HTMLElement>('#prostorije')
   if (!strana || !kadar || !natpis || !ucitava || !lista) return
   const t = tekstStranice()
+  const PUT = kuca.put
+  const ZADNJE = PUT.length - 1
   const okviri = [...kadar.querySelectorAll<HTMLElement>('figure')]
   const dugmad = [...lista.querySelectorAll<HTMLButtonElement>('button')]
-  const pocetak = Math.max(0, (PUT as readonly string[]).indexOf(location.hash.slice(1)))
+  const pocetak = Math.max(0, PUT.indexOf(location.hash.slice(1)))
 
   let cilj = pocetak
   let sada = pocetak
@@ -57,7 +56,7 @@ export function pokreniObilazak(kuca: PunaKuca, izbori: StanjeIzbora) {
   let zakljucano = false
   let nacrtano = -1
 
-  const filmDo = () => (film?.vidi ? BEZ_REZA : 0)
+  const filmDo = () => (film?.vidi ? kuca.bezReza : 0)
 
   function nacrtaj() {
     const i = Math.min(ZADNJE, Math.floor(sada))
@@ -213,7 +212,7 @@ export function pokreniObilazak(kuca: PunaKuca, izbori: StanjeIzbora) {
     idiNa(Math.max(0, Math.min(ZADNJE, ka)))
   })
   addEventListener('hashchange', () => {
-    const i = (PUT as readonly string[]).indexOf(location.hash.slice(1))
+    const i = PUT.indexOf(location.hash.slice(1))
     if (i >= 0) idiNa(i)
   })
 

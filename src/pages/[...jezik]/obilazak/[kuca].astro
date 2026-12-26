@@ -1,0 +1,86 @@
+---
+import DrugiJezik from '../../../dijelovi/DrugiJezik.astro'
+import Stilovi from '../../../dijelovi/Stilovi.astro'
+import { slikaPuta } from '../../../kuca/slike'
+import { kartica } from '../../../podaci/kartice'
+import { KUCE } from '../../../podaci/kuce'
+import type { PunaKuca } from '../../../podaci/tipovi'
+import Stranica from '../../../raspored/Stranica.astro'
+import { adresa, JEZIK_STRANE, jezikIz, parametar, popuni, tekst } from '../../../tekst'
+
+export const getStaticPaths = () =>
+  JEZIK_STRANE.flatMap((j) =>
+    Object.values(KUCE).map((kuca) => ({ params: { jezik: parametar(j), kuca: kuca.oznaka }, props: { kuca } })),
+  )
+
+const { kuca } = Astro.props as { kuca: PunaKuca }
+const jezik = jezikIz(Astro.params.jezik)
+const t = tekst(jezik)
+const ime = kartica(kuca.oznaka)?.ime ?? ''
+const naslov = popuni(t.obilazak.naslov, { kuca: ime })
+const nazad = adresa(jezik, `/kuce/${kuca.oznaka}`)
+const stil = kuca.stilovi[0]
+---
+<Stranica naslov={`${naslov}, Okućnica`} opis={t.kuce[kuca.oznaka].opis} strana="obilazak" kuca={kuca.oznaka}>
+  <main id="sadrzaj" class="obilazak" tabindex="-1">
+    <header>
+      <h1>{naslov}</h1>
+      <DrugiJezik />
+      <a class="zatvori" href={nazad} data-prenesi={nazad} aria-label={t.obilazak.zatvori}>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+      </a>
+    </header>
+    <div class="hod" id="kadar">
+      {
+        kuca.put.map((m, i) => {
+          const s = slikaPuta(kuca, m, stil)
+          return (
+            <figure data-mjesto-slike={m} style={`background-image:${s.naznaka}`}>
+              <picture>
+              {s.uspravna && <source media="(max-width: 760px) and (orientation: portrait)" srcset={s.uspravna} />}
+              <img
+                src={s.src}
+                srcset={s.srcset}
+                sizes="(max-width: 760px) 180vw, 100vw"
+                alt={popuni(t.osnova.slikaSobe, { soba: t.obilazak.mjesta[m], stil: t.stil[stil] })}
+                width="1672"
+                height="941"
+                loading={i ? 'lazy' : 'eager'}
+              />
+              </picture>
+              <figcaption>{t.obilazak.mjesta[m]}</figcaption>
+            </figure>
+          )
+        })
+      }
+      <p class="ucitava" id="ucitava" role="status" hidden></p>
+    </div>
+    <div class="upravljanje">
+      <div class="gdje">
+        <p class="soba" id="soba" aria-live="polite">{t.obilazak.mjesta[kuca.put[0]]}</p>
+        <p class="kako">
+          <span class="mis">{t.obilazak.kakoMis}</span>
+          <span class="prst">{t.obilazak.kakoPrst}</span>
+        </p>
+      </div>
+      <ol id="prostorije" aria-label={t.obilazak.prostorije}>
+        {
+          kuca.put.map((m, i) => (
+            <li>
+              <button type="button" data-ka={m} aria-current={i ? 'false' : 'step'}>{t.obilazak.mjesta[m]}</button>
+            </li>
+          ))
+        }
+      </ol>
+      <Stilovi kuca={kuca} />
+    </div>
+  </main>
+</Stranica>
+<script>
+  import { napraviIzbore } from '../../../kuca/izbori'
+  import { pokreniObilazak } from '../../../kuca/obilazak'
+  import { KUCE } from '../../../podaci/kuce'
+
+  const kuca = KUCE[document.body.dataset.kuca ?? '']
+  if (kuca) pokreniObilazak(kuca, napraviIzbore(kuca))
+</script>

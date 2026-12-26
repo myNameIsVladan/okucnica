@@ -26,22 +26,12 @@ nav [aria-current] {
   text-decoration-thickness: 2px;
   text-underline-offset: 7px;
 }
-.jezik {
-  align-self: center;
-  white-space: nowrap;
-}
 nav {
   align-items: center;
 }
 h1,
 h2 {
   font-feature-settings: "lnum";
-}
-.jezik b {
-  font-weight: 600;
-}
-.jezik a {
-  padding: 12px 4px;
 }
 .uz {
   display: none;
@@ -440,11 +430,25 @@ legend {
 [aria-pressed="true"] .cipovi {
   opacity: 1;
 }
+.stil-kuce {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--svijetlo-tiho);
+}
+.stil-kuce b {
+  color: #fff;
+  font: 400 23px / 1 var(--naslov);
+}
+.stil-kuce .cipovi {
+  opacity: 1;
+}
 /* slike prostorija na stranici kuće */
 #otvori-obilazak {
   margin-top: 20px;
 }
-.unutra .izbor-stila {
+.unutra .izbor-stila,
+.unutra .stil-kuce {
   padding: 0 var(--rub) var(--r5);
 }
 .galerija {
@@ -506,6 +510,11 @@ legend {
   justify-content: space-between;
   gap: var(--r4);
   padding: 8px 8px 8px var(--rub);
+}
+.obilazak header .drugi-jezik {
+  margin-left: auto;
+  padding: 12px 4px;
+  text-decoration: none;
 }
 .obilazak h1 {
   font: 400 24px / 1.15 var(--naslov);
@@ -1376,9 +1385,6 @@ textarea:focus-visible {
   }
   .uz {
     display: inline;
-  }
-  .jezik b {
-    display: none;
   }
   nav {
     gap: 16px;

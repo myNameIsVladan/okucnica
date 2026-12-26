@@ -69,6 +69,12 @@ export interface PunaKuca {
   slikeSoba: Record<string, Stil[]>
   /** Male prostorije koje u obilasku na telefonu imaju posebnu, uspravnu sliku. */
   uspravne: readonly string[]
+  /** Prostorije redom kojim ide obilazak i film. */
+  put: readonly string[]
+  /** Do ovog mjesta na putu kamera ide bez reza, pa obilazak može da stane bilo gdje; dalje staje samo u prostorijama. */
+  bezReza: number
+  /** Prostorija koja u galeriji ima drugu sliku nego u obilasku. */
+  uGaleriji?: Record<string, string>
   /** Film obilaska po stilu: u kojoj je sekundi svaka prostorija na putu. Stil bez filma ima samo slike. */
   film: Partial<Record<Stil, readonly number[]>>
 }

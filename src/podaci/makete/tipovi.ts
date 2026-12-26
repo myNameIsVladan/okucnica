@@ -64,7 +64,7 @@ export interface Alat {
   /** Niz visokih elemenata poredanih duž ose. */
   ormar(x0: number, x1: number, y0: number, y1: number, vrata: number, duz: 'x' | 'y'): void
   nocni(x: number, y: number): void
-  wc(x: number, y: number, uz: 'desno' | 'dolje'): void
+  wc(x: number, y: number, uz: 'desno' | 'dolje' | 'gore'): void
   umivaonik(x0: number, x1: number, y0: number, y1: number): void
   auto(x: number, y: number): void
 }

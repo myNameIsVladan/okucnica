@@ -1,0 +1,84 @@
+---
+import Stranica from '../../raspored/Stranica.astro'
+import { adresa, JEZIK_STRANE, jezikIz, parametar, tekst } from '../../tekst'
+
+export const getStaticPaths = () => JEZIK_STRANE.map((j) => ({ params: { jezik: parametar(j) } }))
+
+const jezik = jezikIz(Astro.params.jezik)
+const t = tekst(jezik).upit
+const polja = [
+  { ime: 'ime', autocomplete: 'name' as const, max: 80 },
+  { ime: 'kontakt', max: 120 },
+  { ime: 'mjestoGradnje', max: 80, primjer: t.gradIliSelo },
+] as const
+const whatsapp = import.meta.env.PUBLIC_WHATSAPP ?? ''
+const viber = import.meta.env.PUBLIC_VIBER ?? ''
+---
+<Stranica naslov={`${t.naslov}, Okućnica`} strana="upit">
+  <main id="sadrzaj" class="upit-strana">
+    <section class="nebo sazetak" aria-label={t.izabrano}>
+      <img id="slika-kuce" alt="" width="1200" height="675" fetchpriority="high" />
+      <div>
+        <h2 id="ime-kuce"></h2>
+        <dl id="stavke"></dl>
+        <dl class="novac" id="novac"></dl>
+        <a class="veza" id="promijeni" href={adresa(jezik, '/kuce')}>{t.promijeni}</a>
+      </div>
+    </section>
+    <section class="bijelo obrazac">
+      <form id="obrazac" novalidate method="post" data-whatsapp={whatsapp} data-viber={viber}>
+        <h1 class="naslov-strane">{t.naslov}</h1>
+        <p class="uvod">{t.uvod}</p>
+        {
+          polja.map((p) => (
+            <div class="polje">
+              <label for={p.ime}>{t.polja[p.ime].naziv}</label>
+              <input
+                id={p.ime}
+                name={p.ime}
+                autocomplete={'autocomplete' in p ? p.autocomplete : undefined}
+                placeholder={'primjer' in p ? p.primjer : undefined}
+                maxlength={p.max}
+                required
+                aria-describedby={`${p.ime}-greska`}
+              />
+              <p class="g" id={`${p.ime}-greska`} />
+            </div>
+          ))
+        }
+        <div class="polje">
+          <label for="poruka">{t.polja.poruka.naziv} <span>{t.neobavezno}</span></label>
+          <textarea id="poruka" name="poruka" rows="4" aria-describedby="poruka-greska"></textarea>
+          <p class="g" id="poruka-greska"></p>
+        </div>
+        <div class="zamka" aria-hidden="true">
+          <label for="web">{t.prazno}</label>
+          <input id="web" name="web" tabindex="-1" autocomplete="off" />
+        </div>
+        <p class="g velika" id="opsta" role="alert"></p>
+        <button class="dugme" id="posalji" type="submit">{t.posalji}</button>
+        <p class="sitno">{t.podaci} <a href={adresa(jezik, '/privatnost')}>{tekst(jezik).opste.privatnost}</a></p>
+        <div class="drugacije">
+          <p>{t.porukom}</p>
+          <div>
+            <a class="dugme tamno" id="whatsapp" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="dugme tamno" id="viber" href="viber://forward">Viber</a>
+            <button type="button" class="dugme prazan" id="kopiraj">{t.kopiraj}</button>
+          </div>
+          <p class="sakriveno" id="javi" role="status"></p>
+        </div>
+      </form>
+      <div class="poslato" id="poslato" hidden tabindex="-1">
+        <h1 class="naslov-strane" id="poslat-naslov">{t.poslat}</h1>
+        <p class="uvod" id="hvala"></p>
+        <p id="stigli">{t.stigli}</p>
+        <a class="dugme tamno" href={adresa(jezik, '/kuce')}>{t.ostale}</a>
+      </div>
+    </section>
+  </main>
+</Stranica>
+<script>
+  import { pokreniUpit } from '../../kuca/upit-strana'
+
+  pokreniUpit()
+</script>

@@ -1,6 +1,6 @@
 import { DIJELOVI } from '../podaci/boje'
 import type { Izbori, Kartica, PunaKuca } from '../podaci/tipovi'
-import type { Tekst } from '../tekst'
+import { adresa, type Tekst } from '../tekst'
 import { cijena, eur } from './cijena'
 import { upisi } from './link'
 
@@ -28,20 +28,20 @@ export function sazetak(
 ): Sazetak {
   const redovi: Red[] = []
   const novac: Red[] = []
-  let link = `${sajt}/kuce`
+  let link = sajt + adresa(t.jezik, '/kuce')
   if (kuca && izbori) {
     const c = cijena(kuca, izbori)
     redovi.push({ kljuc: 'mjesto', naziv: t.mjesto.naziv, vrijednost: t.mjesto.stavke[izbori.mjesto] })
     for (const dio of DIJELOVI)
       redovi.push({ kljuc: dio, naziv: t.dio[dio].naziv, vrijednost: t.dio[dio].stavke[izbori[dio]] })
     redovi.push({ kljuc: 'stil', naziv: t.upit.enterijer, vrijednost: t.stil[izbori.stil] })
-    novac.push({ naziv: t.paket[c.paket].ime, vrijednost: eur(c.osnova) })
+    novac.push({ naziv: t.paket[c.paket].ime, vrijednost: eur(c.osnova, t.jezik) })
     for (const d of c.doplate)
       novac.push({
         naziv: `${t.dio[d.dio].naziv}: ${t.dio[d.dio].stavke[d.boja].toLowerCase()}`,
-        vrijednost: `+${eur(d.iznos)}`,
+        vrijednost: `+${eur(d.iznos, t.jezik)}`,
       })
-    novac.push({ naziv: t.upit.okvirno, vrijednost: eur(c.ukupno) })
+    novac.push({ naziv: t.upit.okvirno, vrijednost: eur(c.ukupno, t.jezik) })
     link += `/${k.oznaka}${upisi(izbori, kuca)}`
   } else {
     redovi.push(
@@ -49,7 +49,7 @@ export function sazetak(
       { naziv: t.upit.tip, vrijednost: t.tip[k.tip] },
       { naziv: t.upit.sobe, vrijednost: String(k.sobe) },
     )
-    novac.push({ naziv: t.upit.cijenaOd, vrijednost: eur(k.cijenaOd) })
+    novac.push({ naziv: t.upit.cijenaOd, vrijednost: eur(k.cijenaOd, t.jezik) })
   }
   const naslov = t.upit.kuca.replace('{kuca}', k.ime)
   const tekst = [naslov, ...[...redovi, ...novac].map((r) => `${r.naziv}: ${r.vrijednost}`), link].join('\n')

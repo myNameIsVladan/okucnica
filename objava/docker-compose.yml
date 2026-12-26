@@ -1,0 +1,23 @@
+# Na serveru: /opt/okucnica/ (uz .env sa tajnama, prava 600). Mreža „web“ već postoji (Caddy).
+# Lokalna proba: docker network create web; VERZIJA=proba docker compose -f objava/docker-compose.yml up
+name: okucnica
+
+services:
+  sajt:
+    image: okucnica:${VERZIJA:-latest}
+    container_name: okucnica
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TZ: Europe/Podgorica
+    mem_limit: 256m
+    networks: [web]
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: '3' }
+
+networks:
+  web:
+    external: true

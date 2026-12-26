@@ -19,11 +19,18 @@ interface Dijelovi {
   naGubitak: () => void
 }
 
+/** Sredina kuće i stranica kvadrata tla u koji staje i njena sjenka. */
+function podloga(ploca: [number, number, number, number][]) {
+  const [x0, x1] = [Math.min(...ploca.map((p) => p[0])), Math.max(...ploca.map((p) => p[1]))]
+  const [y0, y1] = [Math.min(...ploca.map((p) => p[2])), Math.max(...ploca.map((p) => p[3]))]
+  return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, strana: Math.max(24, x1 - x0 + 8, y1 - y0 + 8) }
+}
+
 /** Mekana sjenka ispod kuće, malo pomjerena od svjetla. */
-function sjenka(ploca: [number, number, number, number][]) {
+function sjenka(ploca: [number, number, number, number][], tlo: ReturnType<typeof podloga>) {
   const c = document.createElement('canvas')
   const n = 512
-  const m = n / 24
+  const m = n / tlo.strana
   c.width = c.height = n
   const g = c.getContext('2d') as CanvasRenderingContext2D
   g.shadowColor = 'rgb(32 48 84 / .34)'
@@ -32,20 +39,21 @@ function sjenka(ploca: [number, number, number, number][]) {
   g.shadowOffsetX = n * 2 + 9
   g.shadowOffsetY = 5
   g.beginPath()
-  for (const [x0, x1, y0, y1] of ploca) g.rect((x0 + 6) * m - n * 2, (12 - y1 + 7) * m, (x1 - x0) * m, (y1 - y0) * m)
+  for (const [x0, x1, y0, y1] of ploca)
+    g.rect((x0 - tlo.x) * m + n / 2 - n * 2, (tlo.y - y1) * m + n / 2, (x1 - x0) * m, (y1 - y0) * m)
   g.fill()
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
   return t
 }
 
-function svjetla(scena: THREE.Scene, sredina: THREE.Vector3) {
+function svjetla(scena: THREE.Scene, sredina: THREE.Vector3, domet: number) {
   const sunce = new THREE.DirectionalLight(0xfff0dc, 2.4)
-  sunce.position.set(-3.5, 14, -1)
+  sunce.position.set(sredina.x - 9.5, 14, sredina.z + 5.5)
   sunce.target.position.copy(sredina)
   sunce.castShadow = true
   sunce.shadow.mapSize.set(TACAKA, TACAKA)
-  Object.assign(sunce.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 40 })
+  Object.assign(sunce.shadow.camera, { left: -domet, right: domet, top: domet, bottom: -domet, near: 1, far: 45 })
   sunce.shadow.bias = -0.0004
   sunce.shadow.normalBias = 0.02
   sunce.shadow.radius = 4
@@ -81,13 +89,14 @@ export async function napraviOsnovu(d: Dijelovi, kuca: PunaKuca) {
   platno.setAttribute('aria-hidden', 'true')
   const scena = new THREE.Scene()
   scena.add(maketa)
-  svjetla(scena, sredina)
+  const mjera = podloga(raspored.ploca)
+  svjetla(scena, sredina, mjera.strana / 2)
   foto.anisotropy = 8
   const tlo = new THREE.Mesh(
-    new THREE.PlaneGeometry(24, 24).rotateX(-Math.PI / 2),
-    new THREE.MeshBasicMaterial({ map: sjenka(raspored.ploca), transparent: true, depthWrite: false }),
+    new THREE.PlaneGeometry(mjera.strana, mjera.strana).rotateX(-Math.PI / 2),
+    new THREE.MeshBasicMaterial({ map: sjenka(raspored.ploca, mjera), transparent: true, depthWrite: false }),
   )
-  tlo.position.set(6, -0.16, -7)
+  tlo.position.set(mjera.x, -0.16, -mjera.y)
   scena.add(tlo)
 
   // dubina iz položaja fotografije: kaže koji dijelovi makete se na njoj vide
@@ -111,6 +120,8 @@ export async function napraviOsnovu(d: Dijelovi, kuca: PunaKuca) {
     oko: { value: snimak.position },
     soba: { value: Array.from({ length: DIJELOVA }, () => new THREE.Vector4(NIGDJE, NIGDJE, NIGDJE, NIGDJE)) },
     tiho: { value: 0 },
+    // isti razmak u metrima i kad je kamera dalje
+    prag: { value: 0.0009 * (31.6 / o.daljina) ** 2 },
   }
   izmjeriDubinu()
   u.dubina.value = dubina.depthTexture
@@ -134,7 +145,7 @@ export async function napraviOsnovu(d: Dijelovi, kuca: PunaKuca) {
           uniform mat4 izFoto;
           uniform vec4 soba[${DIJELOVA}];
           uniform vec3 oko;
-          uniform float tiho;`,
+          uniform float tiho, prag;`,
         )
         .replace(
           '#include <dithering_fragment>',
@@ -144,7 +155,7 @@ export async function napraviOsnovu(d: Dijelovi, kuca: PunaKuca) {
           float vidi = 0.;
           for (int i = 0; i < 4; i++) {
             vec2 e = vec2(i < 2 ? -.4 : .4, (i == 0 || i == 2) ? -.4 : .4) / ${TACAKA}.;
-            vidi += step(n.z - .0009, texture2D(dubina, n.xy + e).r) * .25;
+            vidi += step(n.z - prag, texture2D(dubina, n.xy + e).r) * .25;
           }
           vidi *= smoothstep(.03, .16, dot(normalize(cross(dFdx(vMjesto), dFdy(vMjesto))), normalize(oko - vMjesto)));
           gl_FragColor.rgb = mix(gl_FragColor.rgb, texture2D(foto, n.xy).rgb, ${udio});

@@ -1,5 +1,17 @@
 # Izrada slika, modela i videa
 
+## Nova kuća (Dunja, Orah, Breza)
+Bez snimljenih klipova i bez troška. Redom, uz `KUCA=<ime>` za Blender:
+1. Zidovi i otvori: `izrada/zidovi.py` → `src/podaci/makete/<kuca>.json`; raspored namještaja u `src/podaci/makete/<kuca>.ts`.
+2. Blender model: `prototip/blender/<kuca>.py`; vodič za naselje `render_lipa.py`, maske `maske.py`, 3D za sajt `izvezi.py`, pa `weld` i `meshopt`.
+3. Fotografije kuće: `izrada/uputstva_naselja.py`, pa `bash prototip/slike/kuce.sh <kuca>/naselja`.
+4. Maske za boje: `python izrada/maske_kuce.py <kuca>`; pogledati `prototip/renderi/provjera_<kuca>-<mjesto>.png`.
+5. Prostorije: kadrovi u `izrada/obilazak/kadrovi.json`, vodiči `node izrada/vodici.mjs <kuca>`, uputstva `izrada/uputstva_soba.py`, slike `kuce.sh`.
+6. `python izrada/sobe_kuce.py <kuca>`, `python izrada/slike.py <kuca>`, `python prototip/slike/poravnaj.py <kuca>`.
+7. Film obilaska: `node izrada/film.mjs <kuca>`. Fotografija se projektuje na 3D raspored iste prostorije, pa kamera prođe kroz nju.
+8. Slika za dijeljenje: `python izrada/dijeljenje.py`.
+
+## Lipa
 Izvor svega za Lipu je u `specs/001-sajt/dizajn/prototip/` (Blender skripte, uputstva za slike, izvorne slike).
 
 | Šta | Kako |
@@ -14,7 +26,6 @@ Izvor svega za Lipu je u `specs/001-sajt/dizajn/prototip/` (Blender skripte, upu
 | Slika osnove | iz prototipa: vodič `vodic-osnova.png`, izrada slike, pa `python poravnaj.py`; rezultat u `public/media/<kuca>/osnova/` |
 | 3D model (4,9 → 1,5 MB) | `pnpm dlx @gltf-transform/cli@4.5.1 weld ulaz.glb w.glb`, pa `meshopt w.glb public/media/lipa/model.glb --level medium` |
 | Probni klip za skrol | Blender `prolazak.py -- dnevna dnevna_kraj 5 skrol`, pa ffmpeg sa `-g 4 -bf 0` |
-| Mjerenje skrola | `pnpm preview`, pa `node izrada/mjeri-skrol.mjs 390 844 4` |
 | Slika ekrana za poređenje | `node izrada/snimi.mjs <adresa> <izlaz.png> 1440 820 [3d]` |
 | Maske za boje | `python izrada/maske.py [slika za provjeru.png]` |
 | Pisma sa našim slovima | `python izrada/pisma.py` |

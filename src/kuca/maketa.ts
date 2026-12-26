@@ -185,8 +185,11 @@ export async function napraviMaketu(r: Raspored, prostorije: Prostorija[], visin
         kvadar('keramika', x + 0.26, x + 0.4, y - 0.19, y + 0.19, 0, 0.82, 0.03, 0.02)
         kvadar('keramika', x - 0.22, x + 0.3, y - 0.18, y + 0.18, 0.1, 0.43, 0.17, 0.03)
       } else {
-        kvadar('keramika', x - 0.19, x + 0.19, y - 0.4, y - 0.26, 0, 0.82, 0.03, 0.02)
-        kvadar('keramika', x - 0.18, x + 0.18, y - 0.3, y + 0.22, 0.1, 0.43, 0.17, 0.03)
+        // gore je isto kao dolje, samo okrenuto ka dvorištu
+        const s = uz === 'dolje' ? 1 : -1
+        const red = (a: number, b: number): [number, number] => (s > 0 ? [y + a, y + b] : [y - b, y - a])
+        kvadar('keramika', x - 0.19, x + 0.19, ...red(-0.4, -0.26), 0, 0.82, 0.03, 0.02)
+        kvadar('keramika', x - 0.18, x + 0.18, ...red(-0.3, 0.22), 0.1, 0.43, 0.17, 0.03)
       }
     },
     umivaonik(x0, x1, y0, y1) {

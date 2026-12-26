@@ -1,18 +1,17 @@
 ---
 import { slikaSobe } from '../kuca/slike'
 import { kartica } from '../podaci/kartice'
-import { PUT } from '../podaci/prolazak'
 import type { PunaKuca, Zona } from '../podaci/tipovi'
 import { podrazumijevano } from '../racun/link'
 import { isjecakSobe, naSlici, natpis } from '../racun/pogled'
 import { broj, povrsina, ukupno, zbir } from '../racun/povrsine'
-import { type Jezik, popuni, tekst } from '../tekst'
+import { adresa, jezikIz, popuni, tekst } from '../tekst'
 
 interface Props {
   kuca: PunaKuca
-  jezik?: Jezik
 }
-const { kuca, jezik = 'me' } = Astro.props
+const { kuca } = Astro.props
+const jezik = jezikIz(Astro.params.jezik)
 const t = tekst(jezik)
 const opis = t.kuce[kuca.oznaka].osnova
 const k = kartica(kuca.oznaka)
@@ -20,18 +19,19 @@ const stil = podrazumijevano(kuca).stil
 const z = zbir(kuca)
 const maketa = `/media/${kuca.oznaka}/osnova/maketa.webp`
 const PRVA = 'dnevna'
-const zone = Object.keys(t.zona) as Zona[]
+const zone = (Object.keys(t.zona) as Zona[]).filter((z) => kuca.prostorije.some((s) => s.zona === z))
+const imaGarazu = kuca.prostorije.some((s) => s.oznaka === 'garaza')
 const postotak = (n: number) => `${(n * 100).toFixed(2)}%`
 const mjesta = kuca.prostorije.map((s) => {
   const [x, y] = naSlici(kuca.osnova, natpis(kuca.osnova, s))
-  return { ...s, m2: broj(povrsina(s)), stil: `left:${postotak(x)};top:${postotak(y)}` }
+  return { ...s, m2: broj(povrsina(s), jezik), stil: `left:${postotak(x)};top:${postotak(y)}` }
 })
 const isjecak = (s: (typeof mjesta)[number]) => {
   const i = isjecakSobe(kuca.osnova, s)
   const mjesto = (od: number, velicina: number) => postotak(od / (1 - velicina || 1))
   return `background-image:url(${maketa});background-size:${postotak(1 / i.w)} auto;background-position:${mjesto(i.x, i.w)} ${mjesto(i.y, i.h)}`
 }
-const obilazak = `/obilazak/${kuca.oznaka}`
+const obilazak = adresa(jezik, `/obilazak/${kuca.oznaka}`)
 ---
 <section class="osnova" id="osnova" aria-labelledby="naslov-osnove">
   <div class="tlocrt" id="tlocrt">
@@ -93,7 +93,7 @@ const obilazak = `/obilazak/${kuca.oznaka}`
               </p>
               <p>
                 {opis.sobe[s.oznaka]} <span class="drugi-stil" hidden />
-                {PUT.some((m) => m === s.oznaka) && (
+                {kuca.put.includes(s.oznaka) && (
                   <a class="veza" href={`${obilazak}#${s.oznaka}`} data-prenesi={`${obilazak}#${s.oznaka}`}>
                     {t.obilazak.vidi}
                   </a>
@@ -113,8 +113,8 @@ const obilazak = `/obilazak/${kuca.oznaka}`
             return (
               <div>
                 <p>
-                  <b>{t.zona[zona]}</b>
-                  <b>{broj(ukupno(sobe))} m²</b>
+                  <b>{zona === 'ulaz' && !imaGarazu ? t.osnova.ulazBezGaraze : t.zona[zona]}</b>
+                  <b>{broj(ukupno(sobe), jezik)} m²</b>
                 </p>
                 {sobe.map((s) => (
                   <button type="button" data-soba={s.oznaka} aria-pressed={s.oznaka === PRVA ? 'true' : 'false'}>
@@ -126,8 +126,8 @@ const obilazak = `/obilazak/${kuca.oznaka}`
             )
           })
         }
-        <p class="ukupno"><span>{t.osnova.zidovi}</span><span>{broj(z.zidovi)} m²</span></p>
-        <p class="ukupno"><b>{t.osnova.ukupno}</b><b>{broj(kuca.bruto)} m²</b></p>
+        <p class="ukupno"><span>{t.osnova.zidovi}</span><span>{broj(z.zidovi, jezik)} m²</span></p>
+        <p class="ukupno"><b>{t.osnova.ukupno}</b><b>{broj(kuca.bruto, jezik)} m²</b></p>
       </div>
     </details>
   </div>

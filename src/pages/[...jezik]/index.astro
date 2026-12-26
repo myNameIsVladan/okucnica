@@ -1,0 +1,44 @@
+---
+import Faze from '../../dijelovi/Faze.astro'
+import Kartica from '../../dijelovi/Kartica.astro'
+import PrviEkran from '../../dijelovi/PrviEkran.astro'
+import { KARTICE } from '../../podaci/kartice'
+import { lipa } from '../../podaci/kuce/lipa'
+import Stranica from '../../raspored/Stranica.astro'
+import { adresa, JEZIK_STRANE, jezikIz, parametar, tekst } from '../../tekst'
+
+export const getStaticPaths = () => JEZIK_STRANE.map((j) => ({ params: { jezik: parametar(j) } }))
+
+const jezik = jezikIz(Astro.params.jezik)
+const t = tekst(jezik)
+const lipina = adresa(jezik, '/kuce/lipa')
+const izdvojene = KARTICE.filter((k) => k.puna)
+---
+<Stranica naslov={t.pocetna.naslov} strana="pocetna" kuca={lipa.oznaka}>
+  <main id="sadrzaj">
+    <PrviEkran kuca={lipa} cilj={lipina} dugme={t.pocetna.otvori} />
+    <section class="nebo" id="kuce" aria-labelledby="naslov-kuca">
+      <div class="red">
+        <h2 id="naslov-kuca">{t.pocetna.kuce}</h2>
+        <p>{t.pocetna.kuceOpis}</p>
+      </div>
+      <div class="kartice-kuca izdvojene">
+        {izdvojene.map((k) => <Kartica k={k} />)}
+      </div>
+      <a class="veza" href={adresa(jezik, '/kuce')}>{t.pocetna.sveKuce}</a>
+    </section>
+    <Faze kuca={lipa} />
+    <section class="zavrsno">
+      <h2>{t.pocetna.kraj}</h2>
+      <p>{t.pocetna.krajOpis}</p>
+      <a class="dugme" data-prenesi={lipina} href={lipina}>{t.pocetna.otvori}</a>
+    </section>
+  </main>
+</Stranica>
+<script>
+  import { pokreniFaze } from '../../kuca/faze'
+  import { pokreniKucu } from '../../kuca/stranica'
+
+  pokreniKucu()
+  pokreniFaze()
+</script>

@@ -1,0 +1,21 @@
+---
+import { adresa, jezikIz, stazaBezJezika, tekst } from '../tekst'
+
+const jezik = jezikIz(Astro.params.jezik)
+const drugi = jezik === 'en' ? 'me' : 'en'
+const t = tekst(jezik).opste
+const staza = stazaBezJezika(Astro.url.pathname)
+---
+<a class="drugi-jezik" href={adresa(drugi, staza)} hreflang={tekst(drugi).jezik} lang={tekst(drugi).jezik} aria-label={t.drugiJezik}>
+  <span class="sir">{t.drugiJezik}</span>
+  <span class="uz">{t.drugiJezikKratko}</span>
+</a>
+<script>
+  // ista stranica, sa istim izborima i na istom mjestu
+  for (const veza of document.querySelectorAll<HTMLAnchorElement>('.drugi-jezik'))
+    for (const vrsta of ['click', 'auxclick', 'contextmenu'])
+      veza.addEventListener(vrsta, () => {
+        veza.search = location.search
+        veza.hash = location.hash
+      })
+</script>

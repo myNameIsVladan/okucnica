@@ -20,7 +20,7 @@ Poslije svakog zadatka prolaze `pnpm provjeri` (Biome, tipovi, Vitest) i `pnpm b
 - [X] T009 `src/raspored/Stranica.astro`: zaglavlje, podnožje, preskoči na sadržaj, `noindex` prema `INDEKSIRANJE` (FR-023, NFR-005); `404.astro`
 - [X] T010 `src/kuca/izbori.ts`: stanje izbora iz adrese i nazad u adresu; veze nose izbore na druge stranice (FR-010)
 - [X] T011 [P] Probni klip iz 3D modela: `izrada/proba-skrola/` (Blender → ffmpeg, ključni kadar na 4, telefon i računar)
-- [ ] T012 `src/kuca/skrol-video.ts` i skrivena stranica `/proba-skrola` sa mjeračem kašnjenja → provjera: mjerenje na računaru (urađeno: najsporijih 10 % je 5 ms, i sa 4 puta sporijim procesorom), **ostaje proba na Vladanovom telefonu**
+- [X] T012 `src/kuca/skrol-video.ts` i skrivena stranica `/proba-skrola` sa mjeračem kašnjenja → provjera: mjerenje na računaru (urađeno: najsporijih 10 % je 5 ms, i sa 4 puta sporijim procesorom), **ostaje proba na Vladanovom telefonu** *(2026-12-26: mjerenje završeno, probna stranica i klipovi uklonjeni)*
 
 **Kontrolna tačka:** stranica sa stilom radi, testovi prolaze, proba skrola je spremna za telefon.
 
@@ -94,10 +94,10 @@ Poslije svakog zadatka prolaze `pnpm provjeri` (Biome, tipovi, Vitest) i `pnpm b
 - [X] T042c [US3] Film i za hodnik, spavaće sobe, kupatilo, toalet i garažu, bez Klinga: `izrada/hod.mjs` projektuje fotografiju na 3D model prostorije i kroz nju vodi kameru. Film radi i kad telefon štedi bateriju; mutna slika stoji umjesto praznog okvira na sporoj mreži
 - [X] T042d [US3] Širi kadrovi, jer se toalet i garaža nijesu vidjeli cijeli (primjedba Vladana 2026-12-25): nove slike toaleta i garaže, a na uspravnom telefonu posebne slike i film za toalet, kupatilo i garažu (FR-012, FR-014)
 - [ ] T043 Svi scenariji US1 do US5 na telefonu i računaru, tabela prolazi/ne prolazi
-- [ ] T044 **Vladan odobrava kvalitet Lipe (SC-004).** Do tada se druge kuće ne prave.
+- [X] T044 **Vladan odobrava kvalitet Lipe (SC-004).** Odobrio 2026-12-26.
 
 ## Faza 8: US6: Dunja, Orah, Breza (etapa 6)
-Isti postupak, jedna po jedna; svaku Vladan odobrava prije sljedeće.
+Isti postupak i kvalitet kao Lipa, ali bez Klinga i bez troška: scene i film obilaska iz slika napravljenih kroz Codex (odluka Vladana 2026-12-26). Vladan je dozvolio da se sve tri urade zaredom; pregleda ih ujutro.
 - [ ] T045 [US6] Dunja: model i kadar · T046 naselja, maske, faze · T047 osnova i sobe · T048 podaci, prolazak, provjera
 - [ ] T049 [US6] Orah: model i kadar · T050 naselja, maske, faze · T051 osnova i sobe · T052 podaci, prolazak, provjera
 - [ ] T053 [US6] Breza: model i kadar (sprat) · T054 naselja, maske, faze · T055 osnove oba nivoa i sobe · T056 podaci, prolazak, provjera

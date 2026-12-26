@@ -70,6 +70,7 @@ test.each(Object.values(KUCE))('$oznaka: zidovi na maketi ne ulaze u sobe i sobe
       const rupe = iza.filter(
         ([x, y]) =>
           !zidovi.some((w) => unutar(w, x, y)) &&
+          !uzStepenice(kuca.oznaka, s.oznaka, x) &&
           !kuca.prostorije.some((p) => p.dijelovi.some((d) => unutar(d, x, y)) && spojeno(s.oznaka, p.oznaka)),
       )
       // jedna tačka je procjep uži od 20 cm na spoju dva prolaza
@@ -77,6 +78,9 @@ test.each(Object.values(KUCE))('$oznaka: zidovi na maketi ne ulaze u sobe i sobe
     }
   }
 })
+
+/** Galerija na spratu je prema stepenicama otvorena, sa ogradom. */
+const uzStepenice = (kuca: string, soba: string, x: number) => kuca === 'breza' && soba === 'hodnik' && x > 8.1
 
 /** Prostorije bez zida između sebe. */
 const spojeno = (a: string, b: string) =>

@@ -64,8 +64,8 @@ export function pokreniPrviEkran(kuca: PunaKuca, izbori: StanjeIzbora) {
     }
     const c = cijena(kuca, stanje)
     const doplata = c.ukupno - c.osnova
-    nadji('#iznos').textContent = eur(c.ukupno)
-    nadji('#uz').textContent = doplata ? popuni(t.prvi.saDoplatom, { iznos: eur(doplata) }) : t.prvi.primjer
+    nadji('#iznos').textContent = eur(c.ukupno, t.jezik)
+    nadji('#uz').textContent = doplata ? popuni(t.prvi.saDoplatom, { iznos: eur(doplata, t.jezik) }) : t.prvi.primjer
     nadji('#popis').textContent = t.paket[stanje.paket].opis
     if (promijenjeno && promijenjeno !== 'paket' && promijenjeno !== 'stil') {
       dajFoto()

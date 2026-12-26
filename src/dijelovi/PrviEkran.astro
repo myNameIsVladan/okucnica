@@ -1,22 +1,24 @@
 ---
 import { DIJELOVI, MJESTA, PAKETI } from '../podaci/boje'
 import { kartica } from '../podaci/kartice'
-import type { PunaKuca } from '../podaci/tipovi'
+import type { Dio, PunaKuca } from '../podaci/tipovi'
 import { eur } from '../racun/cijena'
 import { podrazumijevano } from '../racun/link'
-import { type Jezik, popuni, tekst } from '../tekst'
+import { jezikIz, popuni, tekst } from '../tekst'
 
 interface Props {
   kuca: PunaKuca
   /** Glavno dugme: na početnoj vodi u kuću, a na stranici kuće na upit. */
   cilj: string
   dugme: string
-  jezik?: Jezik
 }
-const { kuca, cilj, dugme, jezik = 'me' } = Astro.props
+const { kuca, cilj, dugme } = Astro.props
+const jezik = jezikIz(Astro.params.jezik)
 const t = tekst(jezik)
 const ime = kartica(kuca.oznaka)?.ime ?? ''
 const prvi = podrazumijevano(kuca)
+const imaGarazu = kuca.prostorije.some((s) => s.oznaka === 'garaza')
+const naziv = (dio: Dio) => (dio === 'stolarija' && !imaGarazu ? t.prozori : t.dio[dio].naziv)
 const naselja = `/media/${kuca.oznaka}/naselja`
 ---
 <section class="spolja" id="kuca" aria-label={popuni(t.prvi.kuca, { kuca: ime })}>
@@ -60,7 +62,7 @@ const naselja = `/media/${kuca.oznaka}/naselja`
             <button type="button" value={dio} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`uzorci-${dio}`}>
               <img src={`/uzorci/${dio}-${prvi[dio]}.webp`} alt="" width="40" height="40" fetchpriority="low" />
               <span>
-                <span class="sir">{t.dio[dio].naziv}</span>
+                <span class="sir">{naziv(dio)}</span>
                 <span class="uz">{t.dio[dio].kratko}</span>
               </span>
               <b>{t.dio[dio].stavke[prvi[dio]]}</b>
@@ -71,12 +73,12 @@ const naselja = `/media/${kuca.oznaka}/naselja`
       <div id="uzorci">
         {
           DIJELOVI.map((dio, i) => (
-            <div class="uzorci" id={`uzorci-${dio}`} role="group" aria-label={t.dio[dio].naziv} hidden={i > 0}>
+            <div class="uzorci" id={`uzorci-${dio}`} role="group" aria-label={naziv(dio)} hidden={i > 0}>
               {Object.entries(t.dio[dio].stavke).map(([boja, naziv]) => (
                 <button type="button" data-izbor={dio} value={boja} aria-pressed={boja === prvi[dio] ? 'true' : 'false'}>
                   <img src={`/uzorci/${dio}-${boja}.webp`} alt="" width="160" height="46" loading={i ? 'lazy' : 'eager'} fetchpriority="low" />
                   <span>{naziv}</span>
-                  <small>{kuca.doplate[dio][boja] ? `+${eur(kuca.doplate[dio][boja])}` : ''}</small>
+                  <small>{kuca.doplate[dio][boja] ? `+${eur(kuca.doplate[dio][boja], jezik)}` : ''}</small>
                 </button>
               ))}
             </div>
@@ -89,7 +91,7 @@ const naselja = `/media/${kuca.oznaka}/naselja`
         PAKETI.map((p) => (
           <button type="button" data-izbor="paket" value={p} aria-pressed={p === prvi.paket ? 'true' : 'false'}>
             <span>{t.paket[p].ime}</span>
-            <b>{eur(kuca.paketi[p])}</b>
+            <b>{eur(kuca.paketi[p], jezik)}</b>
           </button>
         ))
       }
@@ -97,7 +99,7 @@ const naselja = `/media/${kuca.oznaka}/naselja`
     </div>
     <div class="cijena">
       <p role="status">
-        <b id="iznos">{eur(kuca.paketi.kljuc)}</b>
+        <b id="iznos">{eur(kuca.paketi.kljuc, jezik)}</b>
         <span id="uz">{t.prvi.primjer}</span>
       </p>
       <a class="dugme" data-prenesi={cilj} href={cilj}>{dugme}</a>

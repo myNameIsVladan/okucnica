@@ -1,5 +1,8 @@
 import type { PunaKuca } from '../tipovi'
+import { breza } from './breza'
+import { dunja } from './dunja'
 import { lipa } from './lipa'
+import { orah } from './orah'
 
-/** Izrađene pune kuće. Dunja, Orah i Breza se dodaju poslije odobrene Lipe. */
-export const KUCE: Record<string, PunaKuca> = { lipa }
+/** Pune kuće: svaka ima svoju stranicu, osnovu i obilazak. */
+export const KUCE: Record<string, PunaKuca> = { lipa, dunja, orah, breza }

@@ -1,7 +1,7 @@
 # blender -b --factory-startup -P maske.py -- <kadar> <sirina> <visina> <ime> : maske dijelova kuće (R fasada, G obloga, B krov) i posebno stolarija, sa mekim ivicama
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lipa import *
+exec(f"from {os.environ.get('KUCA', 'lipa')} import *")
 from memorija import straza, javi
 arg = sys.argv[sys.argv.index('--') + 1:]
 kadar, W, H, ime = arg[0], int(arg[1]), int(arg[2]), arg[3]

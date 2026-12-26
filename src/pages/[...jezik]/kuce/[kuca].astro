@@ -1,0 +1,45 @@
+---
+import Osnova from '../../../dijelovi/Osnova.astro'
+import Ponuda from '../../../dijelovi/Ponuda.astro'
+import PrviEkran from '../../../dijelovi/PrviEkran.astro'
+import Unutra from '../../../dijelovi/Unutra.astro'
+import { kartica } from '../../../podaci/kartice'
+import { KUCE } from '../../../podaci/kuce'
+import type { PunaKuca } from '../../../podaci/tipovi'
+import Stranica from '../../../raspored/Stranica.astro'
+import { adresa, JEZIK_STRANE, jezikIz, parametar, tekst } from '../../../tekst'
+
+export const getStaticPaths = () =>
+  JEZIK_STRANE.flatMap((j) =>
+    Object.values(KUCE).map((kuca) => ({ params: { jezik: parametar(j), kuca: kuca.oznaka }, props: { kuca } })),
+  )
+
+const { kuca } = Astro.props as { kuca: PunaKuca }
+const jezik = jezikIz(Astro.params.jezik)
+const t = tekst(jezik)
+const k = kartica(kuca.oznaka)
+---
+<Stranica
+  naslov={`${k?.ime}, ${k?.m2} m², Okućnica`}
+  opis={t.kuce[kuca.oznaka].opis}
+  strana="kuca"
+  kuca={kuca.oznaka}
+>
+  <main id="sadrzaj">
+    <PrviEkran kuca={kuca} cilj={adresa(jezik, `/upit?kuca=${kuca.oznaka}`)} dugme={t.prvi.posalji} />
+    <Unutra kuca={kuca} />
+    <Osnova kuca={kuca} />
+    <Ponuda kuca={kuca} />
+  </main>
+</Stranica>
+<script>
+  import { pratiStil } from '../../../kuca/galerija'
+  import { pokreniOsnovu } from '../../../kuca/osnova-strana'
+  import { pokreniPonudu } from '../../../kuca/ponuda'
+  import { pokreniKucu } from '../../../kuca/stranica'
+
+  const { kuca, izbori } = pokreniKucu()
+  pratiStil(kuca, izbori, document.querySelector('#unutra') as HTMLElement)
+  pokreniOsnovu(kuca, izbori)
+  pokreniPonudu(kuca, izbori)
+</script>

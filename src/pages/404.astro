@@ -3,11 +3,16 @@ import Stranica from '../raspored/Stranica.astro'
 import { tekst } from '../tekst'
 
 const t = tekst().opste
+const en = tekst('en').opste
 ---
 <Stranica naslov={`${t.nema}, Okućnica`} strana="404">
   <main id="sadrzaj" class="nebo strana clanak">
     <h1 class="naslov-strane">{t.nema}</h1>
     <p class="uvod">{t.nemaOpis}</p>
-    <a class="dugme tamno" href="/">{t.naPocetnu}</a>
+    <p class="uvod" lang="en">{en.nema}. {en.nemaOpis}</p>
+    <p>
+      <a class="dugme tamno" href="/">{t.naPocetnu}</a>
+      <a class="dugme prazan" href="/en" lang="en">{en.naPocetnu}</a>
+    </p>
   </main>
 </Stranica>
