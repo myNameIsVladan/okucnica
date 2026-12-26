@@ -56,7 +56,15 @@ test('US3.2: točkić nagore vodi kroz film, a nadolje nazad; stranica se ne pom
   await page.mouse.move(500, 300)
   await page.mouse.wheel(0, -900)
   await expect.poll(() => vrijeme(page)).toBeGreaterThan(5)
-  const daleko = await vrijeme(page)
+  // film se poslije točkića još malo kreće, pa se mjeri tek kad stane
+  let daleko = 0
+  await expect
+    .poll(async () => {
+      const prije = daleko
+      daleko = await vrijeme(page)
+      return Math.abs(daleko - prije)
+    })
+    .toBeLessThan(0.01)
   await page.mouse.wheel(0, 500)
   await expect.poll(() => vrijeme(page)).toBeLessThan(daleko - 2)
   expect(await page.evaluate(() => scrollY)).toBe(0)
