@@ -8,13 +8,31 @@ interface Props {
   k: Kartica
   /** Prva slika na stranici se ne odlaže. */
   odmah?: boolean
+  /** Preko cijele širine: cijela fotografija iz naselja umjesto isječka. */
+  siroka?: boolean
 }
-const { k, odmah = false } = Astro.props
+const { k, odmah = false, siroka = false } = Astro.props
 const jezik = jezikIz(Astro.params.jezik)
 const t = tekst(jezik)
 // kartica vodi u kuću tek kad je njena stranica gotova
 const otvara = k.oznaka in KUCE
-const slika = `/kartice/${k.oznaka}`
+const isjecak = `/kartice/${k.oznaka}`
+const naselje = `/media/${k.oznaka}/naselja/vece`
+const slika = siroka
+  ? {
+      src: `${naselje}-1100.webp`,
+      srcset: `${naselje}-1100.webp 1100w, ${naselje}.webp 1672w`,
+      sizes: '(max-width: 760px) 116vw, 100vw',
+      width: 1672,
+      height: 941,
+    }
+  : {
+      src: `${isjecak}-800.webp`,
+      srcset: `${isjecak}-800.webp 800w, ${isjecak}.webp 1536w`,
+      sizes: '(max-width: 760px) 100vw, (max-width: 900px) 50vw, 33vw',
+      width: 1536,
+      height: 1024,
+    }
 ---
 <a
   class:list={['kartica-kuce', { puna: otvara }]}
@@ -23,12 +41,8 @@ const slika = `/kartice/${k.oznaka}`
 >
   <span class="sl">
     <img
-      src={`${slika}-800.webp`}
-      srcset={`${slika}-800.webp 800w, ${slika}.webp 1536w`}
-      sizes="(max-width: 760px) 100vw, (max-width: 900px) 50vw, 33vw"
+      {...slika}
       alt={popuni(t.kuceStrana.slika, { kuca: k.ime, tip: t.tip[k.tip] })}
-      width="1536"
-      height="1024"
       loading={odmah ? 'eager' : 'lazy'}
     />
   </span>

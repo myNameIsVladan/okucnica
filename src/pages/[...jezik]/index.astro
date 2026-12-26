@@ -23,7 +23,7 @@ const izdvojene = KARTICE.filter((k) => k.puna)
         <p>{t.pocetna.kuceOpis}</p>
       </div>
       <div class="kartice-kuca izdvojene">
-        {izdvojene.map((k) => <Kartica k={k} />)}
+        {izdvojene.map((k, i) => <Kartica k={k} siroka={i === 0} />)}
       </div>
       <a class="veza" href={adresa(jezik, '/kuce')}>{t.pocetna.sveKuce}</a>
     </section>
