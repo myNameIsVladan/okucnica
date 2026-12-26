@@ -216,7 +216,8 @@ function spremi(w: number, h: number) {
   platno.height = h
   for (const s of new Set([dolje, naSpratu])) {
     s.background = null
-    s.add(new THREE.Mesh(new THREE.SphereGeometry(80, 48, 24)))
+    // manje od daljine koju kamera vidi (90 m), i kad kamera nije u sredini kuće
+    s.add(new THREE.Mesh(new THREE.SphereGeometry(70, 48, 24)))
     s.traverse((o) => {
       if (o instanceof THREE.Mesh) o.material = projekcija
     })
@@ -256,6 +257,9 @@ function crtaj(ime: string, [x, y, z, o]: number[], providnost: number) {
   c.position.y += y
   c.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), (-o * Math.PI) / 180)
   c.aspect = platno.width / platno.height
+  // uz okret se kadar suzi taman toliko da se ne vidi preko ivice fotografije
+  const pola = Math.atan(Math.tan((c.fov * Math.PI) / 360) * c.aspect)
+  c.zoom *= Math.tan(pola) / Math.tan(pola - (Math.abs(o) * Math.PI) / 180)
   c.updateMatrixWorld()
   r.render(S.s, pomjeri(c, S.k))
   g.drawImage(r.domElement, 0, 0)
