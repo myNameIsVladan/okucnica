@@ -98,20 +98,20 @@ Poslije svakog zadatka prolaze `pnpm provjeri` (Biome, tipovi, Vitest) i `pnpm b
 
 ## Faza 8: US6: Dunja, Orah, Breza (etapa 6)
 Isti postupak i kvalitet kao Lipa, ali bez Klinga i bez troška: scene i film obilaska iz slika napravljenih kroz Codex (odluka Vladana 2026-12-26). Vladan je dozvolio da se sve tri urade zaredom; pregleda ih ujutro.
-- [ ] T045 [US6] Dunja: model i kadar · T046 naselja, maske, faze · T047 osnova i sobe · T048 podaci, prolazak, provjera
-- [ ] T049 [US6] Orah: model i kadar · T050 naselja, maske, faze · T051 osnova i sobe · T052 podaci, prolazak, provjera
-- [ ] T053 [US6] Breza: model i kadar (sprat) · T054 naselja, maske, faze · T055 osnove oba nivoa i sobe · T056 podaci, prolazak, provjera
+- [X] T045 [US6] Dunja: model i kadar · T046 naselja, maske, faze · T047 osnova i sobe · T048 podaci, prolazak, provjera
+- [X] T049 [US6] Orah: model i kadar · T050 naselja, maske, faze · T051 osnova i sobe · T052 podaci, prolazak, provjera
+- [X] T053 [US6] Breza: model i kadar (sprat) · T054 naselja, maske, faze · T055 osnove oba nivoa i sobe · T056 podaci, prolazak, provjera
 
 ## Faza 9: US7: engleski, i kvalitet (P3) (etapa 7)
-- [ ] T057 [US7] `src/tekst/en.ts` i `src/pages/en/`; izbor jezika čuva stranicu i izbore (FR-022) → Vladan pregleda prevod
-- [ ] T058 [P] [US7] `testovi/jezik.spec.ts`: nijedna engleska stranica nema crnogorski tekst
-- [ ] T059 [P] axe na svim stranicama, tastatura, kontrast, 360 do 1920 px (NFR-001, NFR-002)
-- [ ] T060 [P] Lighthouse na telefonu najmanje 90 (SC-006), promjena boje ispod 0,5 s (SC-002), 3D bez zastajkivanja (SC-005)
-- [ ] T061 [P] Naslovi, opisi i slika za dijeljenje
+- [X] T057 [US7] `src/tekst/en.ts` i `src/pages/[...jezik]/` (engleske stranice su pod `/en`); izbor jezika čuva stranicu i izbore (FR-022) → Vladan pregleda prevod
+- [X] T058 [P] [US7] `testovi/jezik.spec.ts`: nijedna engleska stranica nema crnogorski tekst
+- [X] T059 [P] axe na svim stranicama, tastatura, kontrast, 360 do 1920 px (NFR-001, NFR-002)
+- [ ] T060 [P] Lighthouse na telefonu najmanje 90 (SC-006), promjena boje ispod 0,5 s (SC-002), 3D bez zastajkivanja (SC-005) *(2026-12-26, objavljen demo na telefonu: početna 96, Dunja 98, Lipa 82, kuća se vidi za 2,0 do 2,2 s; obilazak lokalno 48 jer se preuzima cijeli film)*
+- [X] T061 [P] Naslovi, opisi i slika za dijeljenje
 
 ## Faza 10: Objava (etapa 8)
-- [ ] T062 `objava/Dockerfile`, `docker-compose.yml`, `caddy-blok.txt`, `objavi.sh`; proba lokalno u Dockeru
-- [ ] T063 [P] `README.md`: pokretanje, tajne, objava, povratak
+- [ ] T062 `objava/Dockerfile`, `docker-compose.yml`, `caddy-blok.txt`, `objavi.sh`; proba lokalno u Dockeru *(fajlovi napisani 2026-12-26, proba u Dockeru još nije urađena)*
+- [X] T063 [P] `README.md`: pokretanje, tajne, objava, povratak
 - [ ] T064 Provjera imena Okućnica i domena [P9]
 - [ ] T065 **Posebno „da“ od Vladana:** DNS, Caddy, objava sa `noindex`; poslije toga provjera portfolija i pravog telefona
 - [ ] T066 Svi scenariji i SC-001 do SC-007 na objavljenoj adresi

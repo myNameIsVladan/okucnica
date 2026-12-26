@@ -92,7 +92,7 @@ montazne-kuce-2/
 | 7. Engleski (US7) i kvalitet | prevod, brzina, pristupačnost | pregled prevoda |
 | 8. Objava | adresa sa `noindex` | posebno „da“ za DNS, Caddy i objavu |
 
-**Video:** jedan prolazak je jedan klip od 16 s (ulaz → kuhinja → trpeza → dnevna → terasa), 240 kredita. Lipa ima tri prolaska, po jedan za stil, i napravljeni su 2026-12-25 od postojećih kredita. Tri ostale kuće imaju po jedan, ukupno oko 720 kredita bez ponavljanja; kupovina ide Vladanu na odobrenje. Faze gradnje ostaju slike.
+**Video:** Lipa ima tri prolaska, po jedan za stil, napravljena 2026-12-25 u Klingu od postojećih kredita. Dunja, Orah i Breza (odluka Vladana 2026-12-26) su bez Klinga i bez troška: fotografije prostorija se projektuju na 3D raspored iste prostorije i kamera prođe kroz njih (`izrada/film.mjs`). Faze gradnje ostaju slike i prikazuju se samo za Lipu.
 
 ## Okruženja i isporuka
 - **Lokalno:** `pnpm dev`. Upit se lokalno ne šalje, nego ispisuje u konzoli.

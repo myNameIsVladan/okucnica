@@ -24,7 +24,8 @@ Vladan je odobrio Lipu i tražio da se uradi ostalo bez čekanja; pregleda ujutr
 Memorija je tijesna (druga sesija radi): najviše 2 Codex posla uporedo, Blender i Chrome jedan po jedan.
 Postupak po kući je u `izrada/README.md`. Gotovo: naselja, modeli `model.glb`, kod, tekstovi, engleski, fajlovi za objavu, README.
 **Film Dunje je gotov, pregledan i sačuvan (hod skraćen za sve kuće da se ivice ne razvlače).**
-**04:50:** maske za sve tri kuće su gotove i pregledane (tačne). U pozadini, redom i sam: film Dunje, pa Orah, pa Breza (skripta `niz.sh` u scratchpadu: `sobe_kuce`, `slike`, `poravnaj`, `film`), pa slike krova. Codex pravi još 7 slika (uspravni toalet Oraha; kupatilo, toalet i garaža Breze); ako potroši limit, čeka i nastavlja sam. Na kraju piše „SVE GOTOVO“. Ne pokretati ponovo dok radi.
-1. Pogledati probne kadrove filma (scratchpad `film/`); po potrebi popraviti `hod` u `izrada/obilazak/kadrovi.json` i pustiti `node izrada/film.mjs <k>` ponovo.
-2. Build, `testovi/jezik.spec.ts`, `pristupacnost.spec.ts` i postojeći testovi; pregled na telefonu i računaru.
-3. Lighthouse, Docker proba (Docker Desktop nije upaljen; paliti tek kad ima memorije), objava demo linka, memorija, izvještaj.
+**05:25:** Dunja, Orah i Breza su završene (slike, filmovi, osnove, 3D, siva faza) i pregledane na telefonu i računaru; `testovi/kuce.spec.ts` prolazi. Ništa ne radi u pozadini.
+Demo link osvježen i provjeren u 05:30 (stranice, veličine fajlova, brzina). Svi testovi prolaze.
+1. Proba u Dockeru (T062): upaliti Docker Desktop samo ako ima bar 5 GB slobodne memorije, `docker build` i `docker run` po README, pa ga ugasiti.
+2. Ponoviti Lighthouse za `/kuce/lipa` na živom linku (jednom izmjereno 82, ostale 96 i 98).
+3. Izvještaj Vladanu, pa obrisati cron `e8c9959b`. T064 do T066 (ime, domen, DNS, server) čekaju njegovo „da“.
