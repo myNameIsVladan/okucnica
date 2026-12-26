@@ -26,6 +26,5 @@ Postupak po kući je u `izrada/README.md`. Gotovo: naselja, modeli `model.glb`, 
 **Film Dunje je gotov, pregledan i sačuvan (hod skraćen za sve kuće da se ivice ne razvlače).**
 **05:25:** Dunja, Orah i Breza su završene (slike, filmovi, osnove, 3D, siva faza) i pregledane na telefonu i računaru; `testovi/kuce.spec.ts` prolazi. Ništa ne radi u pozadini.
 Demo link osvježen i provjeren u 05:30 (stranice, veličine fajlova, brzina). Svi testovi prolaze.
-1. Proba u Dockeru (T062): upaliti Docker Desktop samo ako ima bar 5 GB slobodne memorije, `docker build` i `docker run` po README, pa ga ugasiti.
-2. Ponoviti Lighthouse za `/kuce/lipa` na živom linku (jednom izmjereno 82, ostale 96 i 98).
-3. Izvještaj Vladanu, pa obrisati cron `e8c9959b`. T064 do T066 (ime, domen, DNS, server) čekaju njegovo „da“.
+**05:40: noćni rad je završen.** Lipa na živom linku: 81, 97 i 98 (Lighthouse, tri mjerenja). Postupak iz `objava/Dockerfile` prošao je u čistom folderu bez Dockera (instalacija, izrada, pokretanje, stranice i upit; 80 MB memorije).
+Čeka Vladana: pregled kuća i engleskog prevoda (T044 za nove kuće, T057), „da“ za ime, domen, DNS i server (T064 do T066). Prije objave na server ostaje jedna prava proba u Dockeru (T062), kad ima bar 5 GB slobodne memorije.
