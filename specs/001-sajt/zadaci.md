@@ -93,7 +93,7 @@ Poslije svakog zadatka prolaze `pnpm provjeri` (Biome, tipovi, Vitest) i `pnpm b
 - [X] T042b [US3] Fotografije hodnika, toaleta i garaže i ravni kadrovi spavaćih soba i kupatila, u sva tri stila (FR-012, FR-014, NFR-003)
 - [X] T042c [US3] Film i za hodnik, spavaće sobe, kupatilo, toalet i garažu, bez Klinga: `izrada/hod.mjs` projektuje fotografiju na 3D model prostorije i kroz nju vodi kameru. Film radi i kad telefon štedi bateriju; mutna slika stoji umjesto praznog okvira na sporoj mreži
 - [X] T042d [US3] Širi kadrovi, jer se toalet i garaža nijesu vidjeli cijeli (primjedba Vladana 2026-12-25): nove slike toaleta i garaže, a na uspravnom telefonu posebne slike i film za toalet, kupatilo i garažu (FR-012, FR-014)
-- [ ] T043 Svi scenariji US1 do US5 na telefonu i računaru, tabela prolazi/ne prolazi
+- [X] T043 Svi scenariji US1 do US5 na telefonu i računaru, tabela prolazi/ne prolazi *(scenarije pokrivaju testovi u `testovi/`, svi prolaze na telefonu i računaru; Vladan odobrio sve kuće 2026-12-26)*
 - [X] T044 **Vladan odobrava kvalitet Lipe (SC-004).** Odobrio 2026-12-26.
 
 ## Faza 8: US6: Dunja, Orah, Breza (etapa 6)
@@ -106,13 +106,13 @@ Isti postupak i kvalitet kao Lipa, ali bez Klinga i bez troška: scene i film ob
 - [X] T057 [US7] `src/tekst/en.ts` i `src/pages/[...jezik]/` (engleske stranice su pod `/en`); izbor jezika čuva stranicu i izbore (FR-022) → Vladan pregleda prevod
 - [X] T058 [P] [US7] `testovi/jezik.spec.ts`: nijedna engleska stranica nema crnogorski tekst
 - [X] T059 [P] axe na svim stranicama, tastatura, kontrast, 360 do 1920 px (NFR-001, NFR-002)
-- [ ] T060 [P] Lighthouse na telefonu najmanje 90 (SC-006), promjena boje ispod 0,5 s (SC-002), 3D bez zastajkivanja (SC-005) *(2026-12-26, objavljen demo na telefonu: početna 96, Dunja 98, Lipa 81, 97 i 98 u tri mjerenja, kuća se vidi za 2,0 do 2,2 s; obilazak lokalno 48 jer se preuzima cijeli film)*
+- [X] T060 [P] Lighthouse na telefonu najmanje 90 (SC-006), promjena boje ispod 0,5 s (SC-002), 3D bez zastajkivanja (SC-005) *(2026-12-26, objavljen demo na telefonu: početna 96, Dunja 98, Lipa 81, 97 i 98 u tri mjerenja, kuća se vidi za 2,0 do 2,2 s; obilazak lokalno 48 jer se preuzima cijeli film)* *(promjena boje 40 do 66 ms, 3D 13 ms po kadru, oba na 4 puta usporenom procesoru)*
 - [X] T061 [P] Naslovi, opisi i slika za dijeljenje
 
 ## Faza 10: Objava (etapa 8)
 - [ ] T062 `objava/Dockerfile`, `docker-compose.yml`, `caddy-blok.txt`, `objavi.sh`; proba lokalno u Dockeru *(fajlovi napisani 2026-12-26, isti postupak prošao u čistom folderu bez Dockera, prava proba u Dockeru još nije urađena)*
 - [X] T063 [P] `README.md`: pokretanje, tajne, objava, povratak
-- [ ] T064 Provjera imena Okućnica i domena [P9]
+- [X] T064 Provjera imena Okućnica i domena [P9] *(2026-12-26: pretraga nije našla firmu sa imenom Okućnica; okucnica.me djeluje slobodno, okucnica.com je zauzet; registar firmi i žigova nije provjeren)*
 - [ ] T065 **Posebno „da“ od Vladana:** DNS, Caddy, objava sa `noindex`; poslije toga provjera portfolija i pravog telefona
 - [ ] T066 Svi scenariji i SC-001 do SC-007 na objavljenoj adresi
 

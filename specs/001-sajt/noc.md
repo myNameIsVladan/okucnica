@@ -28,3 +28,5 @@ Postupak po kući je u `izrada/README.md`. Gotovo: naselja, modeli `model.glb`, 
 Demo link osvježen i provjeren u 05:30 (stranice, veličine fajlova, brzina). Svi testovi prolaze.
 **05:40: noćni rad je završen.** Lipa na živom linku: 81, 97 i 98 (Lighthouse, tri mjerenja). Postupak iz `objava/Dockerfile` prošao je u čistom folderu bez Dockera (instalacija, izrada, pokretanje, stranice i upit; 80 MB memorije).
 Čeka Vladana: pregled kuća i engleskog prevoda (T044 za nove kuće, T057), „da“ za ime, domen, DNS i server (T064 do T066). Prije objave na server ostaje jedna prava proba u Dockeru (T062), kad ima bar 5 GB slobodne memorije.
+
+**2026-12-26, prije podne:** Vladan pregledao: „ostalo je sve dobro“. Mutna velika kartica Lipe na početnoj je ispravljena i objavljena. Ostaje T062 (Docker, traži memoriju) i T065, T066 (server, uz „da“).
