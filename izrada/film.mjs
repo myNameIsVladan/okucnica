@@ -16,7 +16,7 @@ const {
 })()
 const SLIKE = `/specs/001-sajt/dizajn/prototip/slike/${kuca}/sobe`
 const PO_PRELAZU = 54
-const DOLAZAK = 0.22
+const DOLAZAK = 0.05
 const blago = (x) => {
   const u = Math.max(0, Math.min(1, x))
   return u * u * (3 - 2 * u)
