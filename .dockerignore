@@ -1,7 +1,0 @@
-*
-!package.json
-!pnpm-lock.yaml
-!astro.config.mjs
-!tsconfig.json
-!src
-!public

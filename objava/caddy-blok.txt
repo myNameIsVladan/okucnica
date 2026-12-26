@@ -1,8 +1,8 @@
 # Dodati na kraj Caddyfile-a na serveru i u repou portfolija, tek uz posebno „da“.
 # Prije toga: DNS A zapis za ovu adresu, kopija starog fajla, pa `caddy validate`. Tek onda reload, i odmah provjera portfolija.
-# Adresu okucnica.PRIMJER zamijeniti pravom. X-Robots-Tag skinuti kad sajt smije u pretragu.
+# X-Robots-Tag skinuti kad sajt smije u pretragu.
 
-okucnica.PRIMJER {
+okucnica.vladandjurovic.com {
 	encode zstd gzip
 	header {
 		Strict-Transport-Security "max-age=31536000"

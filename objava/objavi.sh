@@ -12,11 +12,10 @@ CILJ=/opt/okucnica
 VERZIJA=$(git rev-parse --short HEAD)
 pnpm provjeri
 
-docker build --platform linux/amd64 -f objava/Dockerfile \
-  --build-arg SAJT_ADRESA="$SAJT_ADRESA" --build-arg INDEKSIRANJE="${INDEKSIRANJE:-ne}" \
-  --build-arg PUBLIC_WHATSAPP="${PUBLIC_WHATSAPP:-}" --build-arg PUBLIC_VIBER="${PUBLIC_VIBER:-}" \
-  -t "okucnica:$VERZIJA" .
-docker save "okucnica:$VERZIJA" | gzip | ssh "$SERVER" 'gunzip | docker load'
+export SAJT_ADRESA INDEKSIRANJE="${INDEKSIRANJE:-ne}" PUBLIC_WHATSAPP="${PUBLIC_WHATSAPP:-}" PUBLIC_VIBER="${PUBLIC_VIBER:-}"
+pnpm build
+# Na server idu samo izgrađen sajt i spisak paketa; pakovanje dobija niži prioritet i ograničenu memoriju.
+tar -czf - package.json pnpm-lock.yaml dist -C objava Dockerfile | ssh "$SERVER" "docker build --memory 700m --cpu-shares 256 -t okucnica:$VERZIJA -"
 ssh "$SERVER" "mkdir -p $CILJ"
 scp objava/docker-compose.yml "$SERVER:$CILJ/"
 

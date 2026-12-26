@@ -32,10 +32,9 @@ piše kupcu. `.env` ne ide u git.
 ## Objava na server
 Samo uz posebno „da“ vlasnika. Redom:
 1. DNS zapis za adresu i `/opt/okucnica/.env` na serveru.
-2. `SERVER=korisnik@adresa SAJT_ADRESA=https://… bash objava/objavi.sh`
+2. `SERVER=korisnik@adresa SAJT_ADRESA=https://okucnica.vladandjurovic.com bash objava/objavi.sh`
 3. Blok iz `objava/caddy-blok.txt`: kopija starog fajla, `caddy validate`, reload, pa odmah provjera ostalih sajtova.
 
 **Povratak:** na serveru `cd /opt/okucnica && VERZIJA=$(cat .prethodna) docker compose up -d`.
 
-**Lokalna proba:** `docker build -f objava/Dockerfile --build-arg SAJT_ADRESA=http://localhost:4321 -t okucnica:proba .`, pa
-`docker run --rm -p 4321:4321 okucnica:proba`.
+Sajt se izgradi na računaru, a na serveru se samo spakuje, pa Docker na računaru nije potreban. Ključ za server prije toga otključava vlasnik.

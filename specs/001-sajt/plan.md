@@ -96,8 +96,8 @@ montazne-kuce-2/
 
 ## Okruženja i isporuka
 - **Lokalno:** `pnpm dev`. Upit se lokalno ne šalje, nego ispisuje u konzoli.
-- **Staging:** nema posebnog; isti kontejner se prvo pokrene lokalno u Dockeru.
-- **Produkcija:** kontejner `okucnica` na mreži `web`, do 256 MB memorije, slika napravljena na računaru i prenesena na server. Caddy dobija jedan nov blok, uz kopiju starog fajla, `caddy validate` i provjeru portfolija odmah poslije. Povratak: prethodna slika kontejnera ostaje na serveru.
+- **Staging:** nema posebnog; kontejner se na serveru prvo provjeri iznutra, pa tek onda Caddy dobija blok.
+- **Produkcija:** kontejner `okucnica` na mreži `web`, do 256 MB memorije, sajt izgrađen na računaru, a na serveru samo spakovan u sliku (odluka 2026-12-26: Docker na računaru nema memorije). Adresa: `okucnica.vladandjurovic.com`. Caddy dobija jedan nov blok, uz kopiju starog fajla, `caddy validate` i provjeru portfolija odmah poslije. Povratak: prethodna slika kontejnera ostaje na serveru.
 - **Git:** lokalni commit poslije svake etape. GitHub repo samo ako ga Vladan zatraži; do tada se provjere pokreću lokalno.
 - **Tajne (.env ključevi, bez vrijednosti):** `RESEND_API_KEY` (poseban ključ, samo za slanje), `UPIT_PRIMA`, `UPIT_SALJE`, `PUBLIC_WHATSAPP`, `PUBLIC_VIBER`, `SAJT_ADRESA`, `IZA_POSREDNIKA`, `INDEKSIRANJE`
 - **Mjesečni trošak:** 0 € novog. Resend besplatno šalje 100 mejlova dnevno.
