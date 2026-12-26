@@ -1,0 +1,16 @@
+Use the imagegen skill with the built-in image_gen tool. Work in the current folder and make 3 images of ONE house in ONE style, one at a time. Open the needed files with view_image first. Touch no other files. Do not draw with code.
+
+REFERENCE for materials, light and realism: ../stil-gradski.png, the finished living room of the same house. Urban graphite: fine grey microcement walls, dark smoked oak floor, matt anthracite joinery, charcoal textiles, black steel. The only strong colour is burnt orange.
+
+COMMON RULES
+Each guide PNG is a plain 3D layout and the EDIT TARGET: same camera, same perspective with straight verticals, same walls, corners, windows and door openings, same furniture in the same place and size. Slim dark window frames. Furniture becomes beautiful real pieces with natural proportions and soft forms. Never invent extra doors, windows, openings or big furniture.
+Outside the windows: clipped green hedge, tiled roofs and trees of ordinary neighbouring houses, slightly brighter than the room but not blown out. Same late afternoon sun and exposure mood as the reference.
+Real grain, weave, joints, tiny imperfections, contact shadows, slim skirting, restrained traces of life. Full-frame camera, 24 mm shift lens, f/8, natural contrast, fine film-like grain. Must look like an unretouched photograph of a real, lived-in home for an architecture magazine, not a 3D render, not glossy. No people, no text, no logos, no watermark, no readable letters.
+
+EVERY image must show the WHOLE room exactly as wide as its guide: do not zoom in, do not crop, nothing may be cut off that is complete in the guide. Older photos named below show the same room closer: take materials and colours from them, but CAMERA, FRAMING AND GEOMETRY ONLY FROM THE GUIDE. Keep the exact aspect ratio of the guide.
+
+1) uspravno-gradski-toalet.png, portrait 4:5 (1120x1400). Guide vodic-uspravno-toalet.png: the small guest toilet seen straight on. Older photo gradski-toalet.png. The toilet with its cistern box and lid stands complete on the floor in the middle, vanity with basin complete at the right, small round mirror on the right wall above the basin, one hand towel, narrow window. The opening at the left is the doorway to the entrance hall with the wooden front door.
+2) uspravno-gradski-kupatilo.png, portrait 4:5 (1120x1400). Guide vodic-uspravno-kupatilo.png: the bathroom seen straight on. Older photo gradski-kupatilo.png. Bathtub complete along the far wall, toilet partly behind the vanity at the right, vanity with basin at the front right, bath mat, small high window on the right wall. The opening at the left is the doorway to the hallway with a wooden floor.
+3) gradski-toalet.png (overwrite), landscape 16:9 (1672x941). Guide vodic-toalet.png: the same guest toilet from its corner, toilet complete, vanity with basin at the lower right. Open the old gradski-toalet.png for materials BEFORE you overwrite it.
+
+After each image view it once next to its guide. Repeat an image at most once, only if something is cut off, or a wall, window, opening or a piece of furniture is clearly missing, added or moved. ALWAYS copy the better attempt to the given name in the current folder, never skip a file. At the end print the file names and pixel sizes.

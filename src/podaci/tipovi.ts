@@ -67,6 +67,8 @@ export interface PunaKuca {
   osnova: Osnova
   /** U kojim stilovima postoji slika prostorije; dnevna i trpeza postoje u svim stilovima. */
   slikeSoba: Record<string, Stil[]>
+  /** Male prostorije koje u obilasku na telefonu imaju posebnu, uspravnu sliku. */
+  uspravne: readonly string[]
   /** Film obilaska po stilu: u kojoj je sekundi svaka prostorija na putu. Stil bez filma ima samo slike. */
   film: Partial<Record<Stil, readonly number[]>>
 }

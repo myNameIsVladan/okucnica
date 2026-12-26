@@ -5,15 +5,25 @@ import { MIRNO } from './kretanje'
 import { slikaPuta } from './slike'
 
 /** Stara slika ostaje preko nove dok nova ne stigne, pa izblijedi; nema praznog kadra. */
-export async function zamijeni(img: HTMLImageElement, nova: { src: string; srcset: string }, alt: string) {
+export async function zamijeni(
+  img: HTMLImageElement,
+  nova: { src: string; srcset: string; uspravna?: string | null },
+  alt: string,
+) {
   if (img.getAttribute('src') === nova.src) return
   const stara = !MIRNO && img.complete && img.naturalWidth ? (img.cloneNode() as HTMLImageElement) : null
-  for (const s of img.parentElement?.querySelectorAll('.prethodna') ?? []) s.remove()
+  const slika = img.closest('picture')
+  const mjesto = slika ?? img
+  for (const s of mjesto.parentElement?.querySelectorAll('.prethodna') ?? []) s.remove()
   if (stara) {
     stara.alt = ''
+    stara.srcset = ''
+    stara.src = img.currentSrc
     stara.classList.add('prethodna')
-    img.after(stara)
+    mjesto.after(stara)
   }
+  const izvor = slika?.querySelector('source')
+  if (izvor && nova.uspravna) izvor.srcset = nova.uspravna
   img.srcset = nova.srcset
   img.src = nova.src
   img.alt = alt

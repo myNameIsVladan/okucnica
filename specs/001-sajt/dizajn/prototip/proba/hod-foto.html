@@ -25,19 +25,21 @@ const m = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: U,
 s.traverse((o) => { if (o.isMesh) o.material = m }); s.background = null
 const spusti = (c, k) => { c.projectionMatrix.elements[9] = -(k[3] ?? 0); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return c }
 const sobe = {}, bit = async (b) => createImageBitmap(await (await fetch(b)).blob())
-window.dodaj = async (ime, slika, k) => {
+// kadar slike: omjer je odnos stranica fotografije; peti broj u k je odakle se vidi (kamera smije da stoji iza zida)
+const pogled = (k, omjer, z = 0) => { const c = kamera(k, omjer); c.near = Math.max(.05, (k[4] ?? .05) - (k[4] ? z : 0)); return c }
+window.dodaj = async (ime, slika, k, omjer = 16 / 9) => {
   if (!k) { sobe[ime] = { ravna: await bit(slika) }; return }
-  const ka = spusti(kamera(k, 16 / 9), k), dub = new THREE.WebGLRenderTarget(2048, 1152, { depthTexture: new THREE.DepthTexture(2048, 1152, THREE.FloatType) })
+  const ka = pogled(k, omjer); ka.updateProjectionMatrix(); spusti(ka, k); const dub = new THREE.WebGLRenderTarget(2048, 1152, { depthTexture: new THREE.DepthTexture(2048, 1152, THREE.FloatType) })
   r.setRenderTarget(dub); r.clear(); r.render(s, ka); r.setRenderTarget(null)
   const t = await new THREE.TextureLoader().loadAsync(slika); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 16
-  sobe[ime] = { k, t, dubina: dub.depthTexture, izvor: new THREE.Matrix4().multiplyMatrices(ka.projectionMatrix, ka.matrixWorldInverse) } }
+  sobe[ime] = { k, omjer, t, bl: ka.near, dubina: dub.depthTexture, izvor: new THREE.Matrix4().multiplyMatrices(ka.projectionMatrix, ka.matrixWorldInverse) } }
 const platno = Object.assign(document.createElement('canvas'), { width: W, height: V }), g = platno.getContext('2d', { alpha: false })
 // pomak: desno, gore, naprijed (m), okret (stepeni, + desno); ravna slika se samo približi
 const crtaj = (ime, [x, y, z, o], a) => { const S = sobe[ime]; g.globalAlpha = a
-  if (S.ravna) { const u = 1 + z * .12; g.drawImage(S.ravna, W * (1 - u) / 2, V * (1 - u) / 2, W * u, V * u); return }
-  U.slika.value = S.t; U.dubina.value = S.dubina; U.izvor.value.copy(S.izvor)
-  const c = kamera(S.k, W / V), n = new THREE.Vector3(), d = new THREE.Vector3(); c.matrixWorld.extractBasis(d, new THREE.Vector3(), n); n.y = 0; n.normalize()
-  c.position.addScaledVector(d, x).addScaledVector(n, -z); c.position.y += y; c.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), -o * Math.PI / 180); c.updateMatrixWorld(); r.render(s, spusti(c, S.k)); g.drawImage(r.domElement, 0, 0) }
+  if (S.ravna) { const u = (1 + z * .12) * Math.max(W / S.ravna.width, V / S.ravna.height), a = S.ravna.width * u, b = S.ravna.height * u; g.drawImage(S.ravna, (W - a) / 2, (V - b) / 2, a, b); return }
+  U.slika.value = S.t; U.dubina.value = S.dubina; U.bl.value = S.bl; U.izvor.value.copy(S.izvor)
+  const c = pogled(S.k, S.omjer, z), n = new THREE.Vector3(), d = new THREE.Vector3(); c.matrixWorld.extractBasis(d, new THREE.Vector3(), n); n.y = 0; n.normalize()
+  c.position.addScaledVector(d, x).addScaledVector(n, -z); c.position.y += y; c.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), -o * Math.PI / 180); c.aspect = W / V; c.updateProjectionMatrix(); c.updateMatrixWorld(); r.render(s, spusti(c, S.k)); g.drawImage(r.domElement, 0, 0) }
 window.kadar = (slojevi) => { for (const [ime, pomak, a] of slojevi) if (a > 0) crtaj(ime, pomak, a); return platno.toDataURL('image/jpeg', .97).slice(23) }
 document.title = 'gotovo'
 </script>

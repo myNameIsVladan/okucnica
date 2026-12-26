@@ -14,8 +14,10 @@ STILOVI = ('hrast', 'orah', 'gradski')
 # prostorije na filmu su u put/, a ostale u obilazak/
 FILM = ('ulaz', 'kuhinja', 'trpeza', 'dnevna', 'terasa')
 OSTALE = ('hodnik', 'soba1', 'soba2', 'soba3', 'kupatilo', 'toalet', 'garaza')
+# male prostorije na telefonu imaju svoju uspravnu sliku, da se vidi sve
+USPRAVNE = ('kupatilo', 'toalet', 'garaza')
 # isječak 3:2 iz kadra prolaska: 0 lijevo, 1 desno
-ISJECCI = {'kuhinja': 1, 'terasa': 0.5, 'hodnik': 0.45, 'soba1': 0.55, 'soba2': 0.7, 'soba3': 0.5, 'kupatilo': 0.75, 'toalet': 0.8, 'garaza': 0.6}
+ISJECCI = {'kuhinja': 1, 'terasa': 0.5, 'hodnik': 0.45, 'soba1': 0.55, 'soba2': 0.7, 'soba3': 0.5, 'kupatilo': 0.75, 'toalet': 0.7, 'garaza': 0.5}
 
 
 naznake = {}
@@ -52,6 +54,8 @@ for stil in STILOVI:
         snimi(s, cilj / f'prolazak/{mjesto}-{stil}.webp', 1672)
         snimi(s, cilj / f'prolazak/{mjesto}-{stil}-1100.webp', 1100, 70)
         snimi(s, cilj / f'prolazak/{mjesto}-{stil}-640.webp', 640, 70)
+        if mjesto in USPRAVNE and (u := slika(folder / ('uspravno-garaza.png' if mjesto == 'garaza' else f'uspravno-{stil}-{mjesto}.png'))):
+            snimi(u, cilj / f'prolazak/{mjesto}-{stil}-uspravno.webp', 1000, 72)
         if mjesto in ISJECCI:
             w = round(s.height * 1.5)
             x = round((s.width - w) * ISJECCI[mjesto])

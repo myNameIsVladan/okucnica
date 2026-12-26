@@ -22,7 +22,7 @@ const film = (page: Page) => page.locator('#kadar video')
 const trajanje = (page: Page) => film(page).evaluate((v: HTMLVideoElement) => v.duration)
 const vrijeme = (page: Page) => film(page).evaluate((v: HTMLVideoElement) => v.currentTime)
 const spreman = (page: Page) => expect(page.locator('#kadar')).toHaveAttribute('data-film', '', { timeout: 20000 })
-const slikaSobe = (page: Page, mjesto: string) => page.locator(`#kadar [data-mjesto-slike=${mjesto}] > img`).first()
+const slikaSobe = (page: Page, mjesto: string) => page.locator(`#kadar [data-mjesto-slike=${mjesto}] picture > img`)
 const vidiSe = async (page: Page, mjesto: string) => {
   const okvir = page.locator(`#kadar [data-mjesto-slike=${mjesto}]`)
   await expect(okvir).toHaveCSS('visibility', 'visible')
@@ -227,4 +227,23 @@ test('na sporoj mreži se umjesto praznog okvira odmah vidi mutna slika prostori
   await page.goto('/obilazak/lipa#garaza')
   await expect(page.locator('#kadar [data-mjesto-slike=garaza]')).toHaveCSS('visibility', 'visible')
   await expect(page.locator('#kadar [data-mjesto-slike=garaza]')).toHaveCSS('background-image', /^url\("data:image/)
+})
+
+test('na telefonu toalet, kupatilo i garaža imaju uspravnu sliku na kojoj je sve cijelo', async ({
+  page,
+  isMobile,
+}) => {
+  await page.route('**/*.mp4', (r) => r.abort())
+  await page.goto('/obilazak/lipa?stil=gradski')
+  for (const [mjesto, ime] of [
+    ['kupatilo', 'kupatilo-gradski'],
+    ['toalet', 'toalet-gradski'],
+    ['garaza', 'garaza-hrast'],
+  ]) {
+    await page.locator(`#prostorije [data-ka=${mjesto}]`).click()
+    await vidiSe(page, mjesto)
+    const koja = await slikaSobe(page, mjesto).evaluate((e: HTMLImageElement) => e.currentSrc)
+    expect(koja).toContain(ime)
+    expect(koja.endsWith('-uspravno.webp')).toBe(isMobile)
+  }
 })

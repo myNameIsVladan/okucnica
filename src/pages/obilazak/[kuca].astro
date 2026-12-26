@@ -32,6 +32,8 @@ const stil = kuca.stilovi[0]
           const s = slikaPuta(kuca, m, stil)
           return (
             <figure data-mjesto-slike={m} style={`background-image:${s.naznaka}`}>
+              <picture>
+              {s.uspravna && <source media="(max-width: 760px) and (orientation: portrait)" srcset={s.uspravna} />}
               <img
                 src={s.src}
                 srcset={s.srcset}
@@ -41,6 +43,7 @@ const stil = kuca.stilovi[0]
                 height="941"
                 loading={i ? 'lazy' : 'eager'}
               />
+              </picture>
               <figcaption>{t.obilazak.mjesta[m]}</figcaption>
             </figure>
           )

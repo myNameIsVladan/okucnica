@@ -526,6 +526,9 @@ legend {
   background-size: cover;
   background-position: 50%;
 }
+.hod picture {
+  display: contents;
+}
 .hod img,
 .hod video {
   display: block;

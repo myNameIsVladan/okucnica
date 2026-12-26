@@ -28,6 +28,8 @@ export function slikaPuta(kuca: PunaKuca, mjesto: string, stil: Stil) {
   const sitna = (naznake as Record<string, Record<string, string>>)[kuca.oznaka]?.[ime]
   return {
     naznaka: sitna ? `url(data:image/webp;base64,${sitna})` : 'none',
+    /** Za telefon držan uspravno: cijela prostorija, a ne samo sredina široke slike. */
+    uspravna: kuca.uspravne.includes(mjesto) ? `${put}-uspravno.webp` : null,
     src: `${put}.webp`,
     srcset: `${put}-640.webp 640w, ${put}-1100.webp 1100w, ${put}.webp 1672w`,
   }

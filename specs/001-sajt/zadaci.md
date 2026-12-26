@@ -92,6 +92,7 @@ Poslije svakog zadatka prolaze `pnpm provjeri` (Biome, tipovi, Vitest) i `pnpm b
 - [X] T042a [US3] Obilazak kao posebna stranica `/obilazak/lipa` po uzoru na Staru Varoš; na stranici kuće samo slike svih prostorija (FR-012 do FR-015, odluka Vladana 2026-12-25)
 - [X] T042b [US3] Fotografije hodnika, toaleta i garaže i ravni kadrovi spavaćih soba i kupatila, u sva tri stila (FR-012, FR-014, NFR-003)
 - [X] T042c [US3] Film i za hodnik, spavaće sobe, kupatilo, toalet i garažu, bez Klinga: `izrada/hod.mjs` projektuje fotografiju na 3D model prostorije i kroz nju vodi kameru. Film radi i kad telefon štedi bateriju; mutna slika stoji umjesto praznog okvira na sporoj mreži
+- [X] T042d [US3] Širi kadrovi, jer se toalet i garaža nijesu vidjeli cijeli (primjedba Vladana 2026-12-25): nove slike toaleta i garaže, a na uspravnom telefonu posebne slike i film za toalet, kupatilo i garažu (FR-012, FR-014)
 - [ ] T043 Svi scenariji US1 do US5 na telefonu i računaru, tabela prolazi/ne prolazi
 - [ ] T044 **Vladan odobrava kvalitet Lipe (SC-004).** Do tada se druge kuće ne prave.
 
@@ -130,7 +131,7 @@ Isti postupak, jedna po jedna; svaku Vladan odobrava prije sljedeće.
 | FR-007, FR-008 | T021 do T025, T029 |
 | FR-009 | T026 |
 | FR-010 | T005, T007, T010, T022 |
-| FR-011, FR-012, FR-013, FR-014, FR-015 | T037 do T042c |
+| FR-011, FR-012, FR-013, FR-014, FR-015 | T037 do T042d |
 | FR-016, FR-017 | T030, T031, T036 |
 | FR-018 | T032, T036 |
 | FR-019, FR-021 | T033, T034, T036 |

@@ -98,6 +98,7 @@ export const lipa: PunaKuca = {
     orah: [0, 3.63, 6.25, 8.63, 15.83, 18.08, 20.33, 22.58, 24.83, 27.08, 29.33, 31.58],
     gradski: [0, 3.67, 6.67, 9.17, 15.96, 18.25, 20.5, 22.75, 25, 27.25, 29.5, 31.75],
   },
+  uspravne: ['kupatilo', 'toalet', 'garaza'],
   slikeSoba: {
     ulaz: STILOVI,
     kuhinja: STILOVI,
