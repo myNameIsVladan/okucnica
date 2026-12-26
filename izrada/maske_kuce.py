@@ -71,6 +71,29 @@ ux, uy = np.zeros((H, W)), np.zeros((H, W))
 
 def savij(foto, ux, uy, krugova=2):
     E = ivice(np.sqrt(foto.mean(-1)))
+    # grubo, na četiri puta manjoj slici: kuća na fotografiji zna da bude i 40 px dalje nego na modelu
+    manje = lambda a: gauss(a * 8, 3)[::4, ::4]
+    Em = manje(E)
+    for n, r, stepen in ((130, 14, 0), (90, 9, 1), (64, 6, 1)):
+        M = manje(ivice(uzmi(dijelovi, xx - ux, yy - uy)))
+        ys, xs = np.nonzero(M > 0.05)
+        T = []
+        for y in range(max(0, ys.min() - 20), min(M.shape[0] - n, ys.max()) + 1, 16):
+            for x in range(max(0, xs.min() - 20), min(M.shape[1] - n, xs.max()) + 1, 16):
+                dx, dy, c = pomak(M[y:y + n, x:x + n], Em[y:y + n, x:x + n], r)
+                if c > 0.25 and max(abs(dx), abs(dy)) < r - 0.5:
+                    T.append((*norm((x + n / 2) * 4, (y + n / 2) * 4), dx * 4, dy * 4, c))
+        if len(T) < 6:
+            continue
+        T = np.array(T)
+        lin3 = lambda x, y: np.stack([np.ones_like(x), x, y][: 1 + 2 * stepen], -1)
+        X, w = lin3(T[:, 0], T[:, 1]), T[:, 4] ** 2
+        for _ in range(12):
+            k = [np.linalg.lstsq(X * w[:, None], T[:, c] * w, rcond=None)[0] for c in (2, 3)]
+            w = T[:, 4] ** 2 / (1 + (np.hypot(X @ k[0] - T[:, 2], X @ k[1] - T[:, 3]) / 4) ** 2)
+        P = lin3(*norm(xx, yy))
+        ux, uy = ux + P @ k[0], uy + P @ k[1]
+        print(f'  grubo {n * 4}: {len(T)} mjesta, pomak {np.median(np.hypot(X @ k[0], X @ k[1])):.1f} px')
     for krug in range(krugova):
         M = ivice(uzmi(dijelovi, xx - ux, yy - uy))
         T = []
@@ -199,6 +222,9 @@ for n in sys.argv[2:] or ('ravnica', 'more', 'planina', 'vece'):
     pomocna = PROTOTIP / f'renderi/dotjerano_{ime}.png'
     subprocess.run([sys.executable, PROTOTIP / 'blender/dotjeraj_maske.py', izvor, ime, pomocna], check=True, stdout=subprocess.DEVNULL)
     stara = niz(Image.open(pomocna).resize((W, H), Image.LANCZOS))
+    # crijep je taman, a nebo iznad sljemena svijetlo
+    if n != 'vece':
+        stara[..., 2] *= 1 - gauss(np.clip((lin(I) @ (0.2126, 0.7152, 0.0722) - 0.2) / 0.1, 0, 1), 0.6)
     # stubovi i grede: na rubu maske o drvetu odlučuje boja, naučena sa sigurnog dijela
     odnos = np.stack([I[..., 0] - I[..., 1], I[..., 1] - I[..., 2]], -1) / (I.mean(-1, keepdims=True) + 0.02)
     odnos = np.stack([gauss(np.clip(odnos[..., c] / 2 + 0.5, 0, 1), 0.8) for c in (0, 1)], -1)

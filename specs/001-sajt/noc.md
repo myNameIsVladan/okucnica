@@ -23,8 +23,7 @@ Vladan je odobrio Lipu i tražio da se uradi ostalo bez čekanja; pregleda ujutr
 ## Sljedeći korak
 Memorija je tijesna (druga sesija radi): najviše 2 Codex posla uporedo, Blender i Chrome jedan po jedan.
 Postupak po kući je u `izrada/README.md`. Gotovo: naselja, modeli `model.glb`, kod, tekstovi, engleski, fajlovi za objavu, README.
-1. Maske: rade se za sve tri (`prototip/renderi/maske-<k>.log`), pa pogledati `provjera_<k>-*.png`.
-2. Slike soba i osnova: Codex red (`slike/kuce.sh`); poslije njega `P=2 bash slike/kuce.sh dunja/krov:ravnica.png orah/krov:ravnica.png breza/krov:ravnica.png`.
-3. Po kući: `sobe_kuce.py`, `slike.py`, `poravnaj.py`, `film.mjs` (jedan po jedan), pa `dijeljenje.py`.
-4. Build, `testovi/jezik.spec.ts`, `pristupacnost.spec.ts` i postojeći testovi; pregled na telefonu i računaru.
-5. Lighthouse, Docker proba (Docker Desktop nije upaljen; paliti tek kad ima memorije), objava demo linka, memorija, izvještaj.
+**04:50:** maske za sve tri kuće su gotove i pregledane (tačne). U pozadini, redom i sam: film Dunje, pa Orah, pa Breza (skripta `niz.sh` u scratchpadu: `sobe_kuce`, `slike`, `poravnaj`, `film`), pa slike krova. Codex pravi još 7 slika (uspravni toalet Oraha; kupatilo, toalet i garaža Breze); ako potroši limit, čeka i nastavlja sam. Na kraju piše „SVE GOTOVO“. Ne pokretati ponovo dok radi.
+1. Pogledati probne kadrove filma (scratchpad `film/`); po potrebi popraviti `hod` u `izrada/obilazak/kadrovi.json` i pustiti `node izrada/film.mjs <k>` ponovo.
+2. Build, `testovi/jezik.spec.ts`, `pristupacnost.spec.ts` i postojeći testovi; pregled na telefonu i računaru.
+3. Lighthouse, Docker proba (Docker Desktop nije upaljen; paliti tek kad ima memorije), objava demo linka, memorija, izvještaj.
