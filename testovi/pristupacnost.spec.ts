@@ -9,7 +9,7 @@ const strane = [
   '/kuce',
   '/upit?kuca=lipa',
   '/privatnost',
-  ...kuce.flatMap((k) => [`/kuce/${k}`, `/obilazak/${k}`]),
+  ...kuce.flatMap((k) => [`/kuce/${k}`, `/nacrt/${k}`, `/obilazak/${k}`]),
   '/en/kuce/lipa',
 ]
 

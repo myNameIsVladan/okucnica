@@ -98,6 +98,13 @@ Posjetilac bira crnogorski ili engleski.
 - **WhatsApp ili Viber nije instaliran:** broj i sažetak mogu da se kopiraju.
 - **Upit pošalje robot:** ne stiže primaocu.
 
+### US8: Gledam i skidam nacrt kuće (Prioritet: P2)
+Ko razmišlja da gradi vidi 2D nacrt (idejno rješenje) svake pune kuće i skida ga kao PDF, da ga pokaže izvođaču i projektantu. *(dodato 2026-12-26 na Vladanov zahtjev)*
+
+1. **Dato** sam na strani pune kuće, **Kad** izaberem nacrt, **Onda** vidim sve listove sa spiskom i razmjerom.
+2. **Dato** sam na nacrtu, **Kad** izaberem PDF, **Onda** dobijam fajl A3 na jeziku stranice, u tačnoj razmjeri.
+3. **Dato** gledam list na telefonu, **Kad** ga dodirnem, **Onda** se otvara preko ekrana i mogu da ga uvećam i pomjeram.
+
 ## Zahtjevi
 
 ### Funkcionalni zahtjevi
@@ -131,6 +138,9 @@ Posjetilac bira crnogorski ili engleski.
 - **FR-021**: Osam kartica MORA voditi na upit sa upisanom kućom. (US6)
 
 **Opšte**
+- **FR-025**: Svaka puna kuća MORA imati 2D nacrt: naslovni list, vizuelizacija, tehnički opis, situacija, temelji, osnove sa namještajem i sa mjerama, krov, dva presjeka, sve četiri fasade, šema prozora i vrata, slojevi, instalacije, površine i okvirne količine. (US8) *(dodato 2026-12-26)*
+- **FR-026**: Nacrt MORA moći da se skine kao PDF, na oba jezika, u razmjeri upisanoj na listu. (US8) *(dodato 2026-12-26)*
+- **FR-027**: Na svakom listu MORA pisati da je idejno rješenje i da nije ovjereno; glavni projekat radi ovlašćeni projektant. (US8) *(dodato 2026-12-26)*
 - **FR-022**: Sav sadržaj MORA postojati na crnogorskom i engleskom. (US7)
 - **FR-023**: Sajt MORA jasno reći da je brend izmišljen, a cijene, rokovi i površine primjer. (US2)
 - **FR-024**: Kad 3D, video ili slanje ne rade, sistem MORA ponuditi zamjenu iz graničnih slučajeva. (US1, US2, US3)

@@ -51,6 +51,7 @@ Sajt je skup gotovih stranica sa jednim serverskim poslom: slanjem upita. Protot
 | O15 | `build.format: 'preserve'` *(2026-12-25)* | uz `file` je folder `/kuce/` zaklanjao stranicu `/kuce`, pa je server javljao da je nema | posebna adresa za ponudu |
 | O16 | 3D osnova je mreža na koju se projektuje slika makete *(2026-12-25)* | u miru izgleda isto kao fotografija, a ipak se naginje; naginjanje je ograničeno na 17° jer se dalje vide strane kojih na slici nema | obični 3D materijali, izgledali su kao crtež |
 | O17 | Prolazak ima pet kadrova na jednoj putanji; svi su ključni kadrovi jednog Kling klipa od 16 s, uz šesti pomoćni kadar pred kliznim vratima *(2026-12-25)* | slike i video dijele isti materijal, pa se video samo doda preko; stil se mijenja bez promjene mjesta | posebne slike za rezervu i posebni kadrovi za video |
+| O18 | Nacrt se crta iz iste makete kao 3D, kao vektor na stranici, a PDF se štampa iz te stranice prije objave *(2026-12-26)* | mjere na nacrtu, 3D i površinama ne mogu da se raziđu; server ne pravi PDF, pa nema novog servisa ni troška |
 
 Obrazloženja i izvori: `istrazivanje.md`.
 
@@ -65,6 +66,7 @@ montazne-kuce-2/
 │  ├─ racun/            cijena.ts · link.ts · povrsine.ts · sazetak.ts · upit.ts   (čista logika, testovi pored)
 │  ├─ podaci/           kuce/{lipa,dunja,orah,breza}.ts · makete/ (zidovi i namještaj osnove) · kartice.ts · faze.ts · boje.ts
 │  ├─ tekst/            me.ts · en.ts
+│  ├─ nacrt/            crtač, osnove, presjeci, fasade, slojevi, listovi
 │  └─ stil/             tokeni.css · osnova.css · dijelovi
 ├─ public/media/<kuca>/ naselja, maske, faze, osnova, sobe, stilovi, video, model.glb
 ├─ izrada/              Blender i Python skripte, uputstva za slike i video

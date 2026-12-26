@@ -1,0 +1,564 @@
+/* Nacrt: listovi idejnog rješenja, na ekranu i na papiru. Mjere unutar crteža su milimetri papira. */
+[data-strana="nacrt"] .vrh {
+  color: var(--svijetlo);
+}
+.nacrt {
+  padding: 132px var(--rub) var(--r7);
+}
+.nacrt-uvod {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 1fr);
+  gap: var(--r5) var(--r6);
+  align-items: end;
+  margin-bottom: var(--r6);
+}
+.nacrt-uvod p {
+  max-width: 60ch;
+  font-size: var(--t-veci);
+  line-height: 1.5;
+}
+.nacrt-uvod .naslov-strane + p {
+  margin-top: var(--r5);
+}
+.preuzmi {
+  display: grid;
+  gap: var(--r3);
+  justify-items: start;
+}
+.preuzmi p {
+  font-size: var(--t-tekst);
+}
+.nacrt-telo {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: var(--r6);
+  align-items: start;
+}
+.spisak-listova {
+  position: sticky;
+  top: 20px;
+  max-height: calc(100svh - 40px);
+  overflow: auto;
+}
+.spisak-listova ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.spisak-listova a {
+  display: flex;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: var(--radijus);
+  color: inherit;
+  text-decoration: none;
+  line-height: 1.3;
+}
+.spisak-listova a span {
+  min-width: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.spisak-listova a[aria-current="true"] {
+  text-decoration: none;
+  background: #fff;
+  color: #1b222c;
+}
+.listovi {
+  display: grid;
+  gap: var(--r6);
+}
+.list {
+  margin: 0;
+  scroll-margin-top: 20px;
+}
+.list figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--r4);
+  align-items: baseline;
+  margin-bottom: var(--r2);
+  font-size: var(--t-veci);
+  font-weight: 600;
+}
+.list figcaption span {
+  font-weight: 400;
+}
+.papir {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  cursor: zoom-in;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.uspravan .papir {
+  max-width: 900px;
+}
+.papir svg,
+.platno svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* pregled jednog lista preko cijelog ekrana */
+.pregled {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--krov);
+  color: #fff;
+}
+.pregled[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.pregled-traka {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px max(12px, env(safe-area-inset-left));
+}
+.pregled-traka p {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pregled-traka button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radijus);
+  background: var(--krov-svijetli);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.pregled-traka button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.pregled-traka svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.platno {
+  overflow: auto;
+  display: grid;
+  touch-action: pan-x pan-y;
+  cursor: grab;
+  overscroll-behavior: contain;
+}
+.platno.vuce {
+  cursor: grabbing;
+}
+.platno > div {
+  margin: auto;
+  background: #fff;
+}
+
+/* crtež */
+.crtez text {
+  font-family: var(--slovo);
+  fill: #1b222c;
+}
+.crtez .naslovno {
+  font-family: var(--naslov);
+  font-weight: 500;
+}
+.crtez .jako {
+  font-weight: 650;
+}
+.crtez .broj {
+  font-variant-numeric: tabular-nums;
+}
+.crtez .tiho {
+  fill: #505b6b;
+}
+.crtez .halo {
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+.crtez .eltekst {
+  fill: #a5460f;
+}
+.crtez :is(path, rect, circle, ellipse) {
+  fill: none;
+  stroke: #1b222c;
+  stroke-width: 0.18;
+}
+.crtez .l1 {
+  stroke-width: 0.5;
+}
+.crtez .l2 {
+  stroke-width: 0.28;
+}
+.crtez .l3 {
+  stroke-width: 0.13;
+}
+.crtez .red {
+  stroke: #c3cad4;
+  stroke-width: 0.15;
+}
+.crtez .crt,
+.crtez .crtk {
+  stroke-dasharray: 1.6 0.9;
+}
+.crtez .kota {
+  stroke-width: 0.13;
+  stroke: #3d4757;
+}
+.crtez .crtica {
+  stroke-width: 0.35;
+}
+.crtez .puna {
+  fill: #1b222c;
+}
+.crtez .presjek {
+  stroke-width: 0.7;
+  stroke-dasharray: 3 1 0.6 1;
+}
+.crtez .natpis {
+  fill: #fff;
+  fill-opacity: 0.88;
+  stroke: none;
+}
+.crtez .mark {
+  fill: #fff;
+  stroke-width: 0.25;
+}
+/* zidovi: obris ide prvi, ispuna preko njega */
+.crtez .obris {
+  stroke-width: 0.9;
+  stroke-linejoin: miter;
+}
+.crtez .obris.tih {
+  stroke-width: 0.5;
+  stroke: #6c788a;
+}
+.crtez .isp {
+  stroke: none;
+}
+.crtez .zp {
+  fill: #39424f;
+}
+.crtez .zs {
+  fill: #fff;
+}
+.crtez .zu {
+  fill: #cfd5dd;
+}
+.crtez .zt {
+  fill: #dfe3e9;
+}
+.crtez .bijelo {
+  fill: #fff;
+}
+.crtez .pod-parket {
+  fill: #f4ead9;
+}
+.crtez .pod-plocice {
+  fill: #e6edf0;
+}
+.crtez .pod-kamen {
+  fill: #ebebe6;
+}
+.crtez .pod-beton {
+  fill: #e4e6e9;
+}
+.crtez .nam {
+  fill: #fff;
+  stroke-width: 0.15;
+  stroke: #5b6675;
+}
+.crtez path.nam {
+  fill: none;
+}
+.crtez .podest {
+  fill: #f2f2ef;
+  stroke-width: 0.18;
+  stroke: #6c788a;
+}
+.crtez .sara {
+  stroke-width: 0.12;
+  stroke: #4d5867;
+}
+.crtez :is(.sara-zs, .sara-zid-s, .sara-grede) {
+  stroke-width: 0.2;
+  stroke: #1b222c;
+}
+.crtez .sara-izolacija {
+  stroke: #a88631;
+}
+.crtez .sara-tlo {
+  stroke: #b4a78f;
+}
+/* fasade i presjeci */
+.crtez .fasada,
+.crtez .uzorak-f {
+  fill: #fbfaf7;
+}
+.crtez .stolarija {
+  fill: #39424f;
+  stroke-width: 0.13;
+}
+.crtez .staklo {
+  fill: #cfdfe9;
+  stroke-width: 0.1;
+}
+.crtez .drvo-isp {
+  fill: #dcb98d;
+  stroke-width: 0.15;
+}
+.crtez .letva {
+  stroke-width: 0.08;
+  stroke: #7d5a30;
+}
+.crtez .bijelo-l {
+  fill: #fff;
+}
+.crtez .beton-l {
+  fill: #dfe1e3;
+}
+.crtez .sokla {
+  fill: #b9bab8;
+  stroke-width: 0.13;
+}
+.crtez .krov {
+  fill: #7b8491;
+  stroke-width: 0.25;
+}
+.crtez .crijep {
+  stroke-width: 0.07;
+  stroke: #434c59;
+}
+.crtez .celo {
+  fill: #39424f;
+  stroke-width: 0.13;
+}
+.crtez .teren {
+  stroke-width: 0.8;
+}
+.crtez .tlo {
+  fill: #f1ece4;
+}
+.crtez .beton {
+  fill: #dcdfe3;
+  stroke-width: 0.3;
+}
+.crtez .sljunak {
+  fill: #f4f2ee;
+  stroke-width: 0.15;
+}
+.crtez .izolacija {
+  fill: #fdf3d5;
+  stroke-width: 0.15;
+}
+.crtez .estrih {
+  fill: #eceae5;
+  stroke-width: 0.15;
+}
+.crtez .zid-s,
+.crtez .grede {
+  fill: #fff;
+  stroke-width: 0.45;
+}
+.crtez .zid-u {
+  fill: #cfd5dd;
+  stroke-width: 0.4;
+}
+.crtez .krov-p {
+  fill: #59626f;
+  stroke-width: 0.35;
+}
+.crtez .greda {
+  stroke-width: 0.7;
+  stroke: #a97b45;
+}
+.crtez .krov-r {
+  fill: #eef0f3;
+  stroke-width: 0.35;
+}
+/* temelji i situacija */
+.crtez .ploca {
+  fill: #f1f1ee;
+}
+.crtez .podest0 {
+  fill: #f8f8f6;
+}
+.crtez .traka {
+  fill: #cdd2d8;
+}
+.crtez .trava {
+  fill: #edf2e4;
+  stroke: none;
+}
+.crtez .staza,
+.crtez .staza0,
+.crtez .trotoar {
+  fill: #e5e2dc;
+  stroke-width: 0.1;
+}
+.crtez .staza0 {
+  stroke: none;
+}
+.crtez .ulica {
+  fill: #cfd3d9;
+  stroke: none;
+}
+.crtez .osa {
+  stroke: #fff;
+  stroke-width: 0.5;
+  stroke-dasharray: 5 4;
+}
+.crtez .granica {
+  stroke: #a02a1e;
+  stroke-width: 0.5;
+  stroke-dasharray: 6 1.2 1 1.2;
+}
+.crtez .kucica {
+  fill: #fff;
+}
+.crtez .natk {
+  fill: #f4ead9;
+}
+.crtez .drvo {
+  fill: #cfdfb8;
+  fill-opacity: 0.8;
+  stroke: #6d8450;
+}
+/* instalacije */
+.crtez .cijev-o {
+  stroke: #7a4a1d;
+  stroke-width: 0.6;
+  stroke-dasharray: 4 1;
+}
+.crtez .cijev-g {
+  stroke: #7a4a1d;
+  stroke-width: 0.35;
+  stroke-dasharray: 2 0.8;
+}
+.crtez .cijev-v {
+  stroke: #1c63ad;
+  stroke-width: 0.6;
+}
+.crtez .cijev-s {
+  stroke: #c0391b;
+  stroke-width: 0.6;
+  stroke-dasharray: 2 1;
+}
+.crtez .el,
+.crtez .el :is(path, circle) {
+  stroke: #a5460f;
+  stroke-width: 0.3;
+}
+.crtez .el.puna {
+  fill: #a5460f;
+}
+.crtez .voda {
+  stroke: #1c63ad;
+  stroke-width: 0.35;
+  fill: #fff;
+}
+.crtez .voda.puna {
+  fill: #1c63ad;
+}
+.crtez .orman {
+  fill: #fff3d6;
+  stroke-width: 0.35;
+}
+
+@media (max-width: 900px) {
+  .nacrt {
+    padding-top: 112px;
+  }
+  .nacrt-uvod,
+  .nacrt-telo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .spisak-listova {
+    position: static;
+    max-height: none;
+  }
+  .spisak-listova a {
+    padding: 10px 8px;
+  }
+  .listovi {
+    gap: var(--r5);
+  }
+}
+
+@media (max-width: 560px) {
+  .pregled-traka {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .pregled-traka p {
+    flex: 1 0 100%;
+  }
+}
+@media print {
+  @page lezeci {
+    size: 420mm 297mm;
+    margin: 0;
+  }
+  @page uspravni {
+    size: 297mm 420mm;
+    margin: 0;
+  }
+  body[data-strana="nacrt"] {
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body[data-strana="nacrt"] > :is(header, footer, .preskoci),
+  .nacrt-uvod,
+  .spisak-listova,
+  .list figcaption,
+  .pregled {
+    display: none;
+  }
+  .nacrt {
+    padding: 0;
+  }
+  .nacrt-telo,
+  .listovi {
+    display: block;
+  }
+  .list {
+    page: lezeci;
+    width: 420mm;
+    height: 296.9mm;
+    overflow: hidden;
+    break-after: page;
+  }
+  .list.uspravan {
+    page: uspravni;
+    width: 297mm;
+    height: 419.9mm;
+  }
+  .list:last-child {
+    break-after: auto;
+  }
+  .papir {
+    max-width: none !important;
+    border-radius: 0;
+  }
+}

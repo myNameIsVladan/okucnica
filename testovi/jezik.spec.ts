@@ -12,7 +12,7 @@ const strane = [
   '/upit',
   '/upit?kuca=bor',
   '/privatnost',
-  ...kuce.flatMap((k) => [`/kuce/${k}`, `/obilazak/${k}`]),
+  ...kuce.flatMap((k) => [`/kuce/${k}`, `/nacrt/${k}`, `/obilazak/${k}`]),
 ]
 
 /** Svi tekstovi iz fajla, bez onih koji su isti na oba jezika. */

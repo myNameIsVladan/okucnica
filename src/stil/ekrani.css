@@ -849,6 +849,23 @@ legend {
   min-height: 32px;
   color: #1b222c;
 }
+.na-nacrt {
+  max-width: 480px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgb(27 34 44 / 0.18);
+}
+.na-nacrt h3 {
+  font-size: 22px;
+}
+.na-nacrt p {
+  margin: 6px 0 16px;
+}
+.na-nacrt > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 .povrsine {
   max-width: 480px;
   margin-top: 10px;

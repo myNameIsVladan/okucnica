@@ -116,6 +116,12 @@ Isti postupak i kvalitet kao Lipa, ali bez Klinga i bez troška: scene i film ob
 - [X] T065 **Posebno „da“ od Vladana:** DNS, Caddy, objava sa `noindex`; poslije toga provjera portfolija i pravog telefona *(Vladan 2026-12-26: „dodaj na okucnica.vladandjurovic.com“; objavljeno, ostali sajtovi na serveru rade kao prije)*
 - [ ] T066 Svi scenariji i SC-001 do SC-007 na objavljenoj adresi
 
+## Faza 11: Nacrt kuće i PDF (US8, dodato 2026-12-26)
+- [X] T067 [US8] `src/podaci/nacrti.ts` i `src/nacrt/`: mjere iz iste makete kao 3D, svi listovi za četiri kuće (FR-025, FR-027)
+- [X] T068 [US8] `src/pages/[...jezik]/nacrt/[kuca].astro`: spisak listova, pregled preko ekrana sa uvećanjem (FR-025)
+- [X] T069 [US8] `izrada/nacrti.mjs`: osam PDF fajlova, po jedan za kuću i jezik (FR-026)
+- [X] T070 [US8] `src/nacrt/nacrt.test.ts` i `testovi/nacrt.spec.ts`
+
 ---
 ## Zavisnosti
 - Faza 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10. T040 do T042 ne zaustavljaju ništa: prolazak radi i sa slikama.
@@ -136,6 +142,7 @@ Isti postupak i kvalitet kao Lipa, ali bez Klinga i bez troška: scene i film ob
 | FR-018 | T032, T036 |
 | FR-019, FR-021 | T033, T034, T036 |
 | FR-020 | T045 do T056 |
+| FR-025, FR-026, FR-027 | T067 do T070 |
 | FR-022 | T008, T057, T058 |
 | FR-023 | T008, T009, T017 |
 | FR-024 | T013, T014, T015, T025, T031, T042 |

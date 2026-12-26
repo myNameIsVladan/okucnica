@@ -21,6 +21,8 @@ Treba Node 22.23 ili noviji i pnpm.
 - `src/pages/[...jezik]/`: iste stranice za oba jezika; engleske su pod `/en`.
 - `src/server/`: prijem upita. Upit se nigdje ne čuva, samo se šalje mejlom.
 - `public/media/<kuca>/`: slike, film obilaska i 3D model.
+- `src/podaci/nacrti.ts` i `src/nacrt/`: 2D nacrt kuće (mjere, krov, presjeci, listovi).
+- `public/nacrti/` i `public/en/nacrti/`: PDF nacrti. Poslije svake izmjene nacrta: `pnpm build && node izrada/nacrti.mjs && pnpm build`.
 
 ## Tajne
 Prepiši `.env.example` u `.env`. Dok su `RESEND_API_KEY`, `UPIT_PRIMA` i `UPIT_SALJE` prazni, sajt je demo: upit se ne šalje i to

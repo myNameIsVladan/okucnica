@@ -130,5 +130,17 @@ const obilazak = adresa(jezik, `/obilazak/${kuca.oznaka}`)
         <p class="ukupno"><b>{t.osnova.ukupno}</b><b>{broj(kuca.bruto, jezik)} m²</b></p>
       </div>
     </details>
+    <div class="na-nacrt">
+      <h3>{t.nacrt.naKuci}</h3>
+      <p>{t.nacrt.naKuciOpis}</p>
+      <div>
+        <a class="dugme tamno" href={adresa(jezik, `/nacrt/${kuca.oznaka}`)}>{t.nacrt.pogledaj}</a>
+        <a
+          class="dugme prazan"
+          href={adresa(jezik, `/nacrti/${kuca.oznaka}.pdf`)}
+          download={`Okucnica-${k?.ime}-${t.nacrt.fajl}.pdf`}>{t.nacrt.preuzmi}</a
+        >
+      </div>
+    </div>
   </div>
 </section>

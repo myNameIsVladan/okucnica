@@ -1,0 +1,72 @@
+---
+import '../../../stil/nacrt.css'
+import { napraviListove } from '../../../nacrt/listovi'
+import { kartica } from '../../../podaci/kartice'
+import { KUCE } from '../../../podaci/kuce'
+import type { PunaKuca } from '../../../podaci/tipovi'
+import Stranica from '../../../raspored/Stranica.astro'
+import { adresa, JEZIK_STRANE, jezikIz, parametar, popuni, tekst } from '../../../tekst'
+
+export const getStaticPaths = () =>
+  JEZIK_STRANE.flatMap((j) =>
+    Object.values(KUCE).map((kuca) => ({ params: { jezik: parametar(j), kuca: kuca.oznaka }, props: { kuca } })),
+  )
+
+const { kuca } = Astro.props as { kuca: PunaKuca }
+const jezik = jezikIz(Astro.params.jezik)
+const t = tekst(jezik)
+const ime = kartica(kuca.oznaka)?.ime ?? ''
+const listovi = napraviListove(kuca, jezik)
+const pdf = adresa(jezik, `/nacrti/${kuca.oznaka}.pdf`)
+---
+<Stranica naslov={`${popuni(t.nacrt.naslov, { kuca: ime })}, Okućnica`} opis={popuni(t.nacrt.opis, { kuca: ime })} strana="nacrt" kuca={kuca.oznaka}>
+  <main id="sadrzaj" class="nacrt">
+    <div class="nacrt-uvod">
+      <div>
+        <h1 class="naslov-strane">{popuni(t.nacrt.naslov, { kuca: ime })}</h1>
+        <p>{t.nacrt.uvod}</p>
+      </div>
+      <div class="preuzmi">
+        <a class="dugme" href={pdf} download={`Okucnica-${ime}-${t.nacrt.fajl}.pdf`}>{t.nacrt.preuzmi}</a>
+        <p>{popuni(t.nacrt.format, { n: String(listovi.length) })}</p>
+        <a class="veza" href={adresa(jezik, `/kuce/${kuca.oznaka}`)}>{popuni(t.nacrt.nazad, { kuca: ime })}</a>
+      </div>
+    </div>
+    <div class="nacrt-telo">
+      <nav class="spisak-listova" aria-label={t.nacrt.spisak}>
+        <ol>
+          {listovi.map((l, i) => <li><a href={`#${l.oznaka}`}><span>{i + 1}</span>{l.naslov}</a></li>)}
+        </ol>
+      </nav>
+      <div class="listovi">
+        {
+          listovi.map((l) => (
+            <figure class:list={['list', { uspravan: l.uspravan }]} id={l.oznaka}>
+              <figcaption>
+                {l.naslov}
+                {l.razmjera && <span>{l.razmjera}</span>}
+              </figcaption>
+              <button type="button" class="papir crtez" aria-label={popuni(t.nacrt.uvecaj, { list: l.naslov })} set:html={l.svg} />
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </main>
+  <dialog class="pregled" id="pregled" aria-labelledby="pregled-ime">
+    <div class="pregled-traka">
+      <p id="pregled-ime"></p>
+      <button type="button" data-radnja="prije" aria-label={t.nacrt.prethodni}><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
+      <button type="button" data-radnja="poslije" aria-label={t.nacrt.sljedeci}><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button>
+      <button type="button" data-radnja="manje" aria-label={t.nacrt.umanji}><svg viewBox="0 0 24 24"><path d="M5 12h14"></path></svg></button>
+      <button type="button" data-radnja="vise" aria-label={t.nacrt.povecaj}><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"></path></svg></button>
+      <button type="button" data-radnja="zatvori" aria-label={t.nacrt.zatvori}><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+    <div class="platno" tabindex="0" role="region" aria-label={t.nacrt.platno}><div class="crtez"></div></div>
+  </dialog>
+</Stranica>
+<script>
+  import { pokreniNacrt } from '../../../kuca/nacrt-strana'
+
+  pokreniNacrt()
+</script>

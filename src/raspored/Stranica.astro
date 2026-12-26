@@ -9,7 +9,7 @@ import { adresa, JEZIK_STRANE, jezikIz, stazaBezJezika, tekst } from '../tekst'
 interface Props {
   naslov: string
   opis?: string
-  strana: 'pocetna' | 'ponuda' | 'kuca' | 'upit' | 'privatnost' | 'obilazak' | '404'
+  strana: 'pocetna' | 'ponuda' | 'kuca' | 'upit' | 'privatnost' | 'obilazak' | 'nacrt' | '404'
   /** Oznaka pune kuće čiji se izbori prenose kroz stranicu. */
   kuca?: string
 }
@@ -51,7 +51,7 @@ const veze = [
     )}
     <meta name="theme-color" content={strana === 'obilazak' ? '#20262f' : '#c1cde0'} />
     <link rel="icon" href="/znak.svg" type="image/svg+xml" />
-    {kuca && strana !== 'obilazak' && (
+    {strana === 'kuca' && (
       <link
         rel="preload"
         as="image"
