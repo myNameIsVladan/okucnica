@@ -6,7 +6,7 @@ const drugi = jezik === 'en' ? 'me' : 'en'
 const t = tekst(jezik).opste
 const staza = stazaBezJezika(Astro.url.pathname)
 ---
-<a class="drugi-jezik" href={adresa(drugi, staza)} hreflang={tekst(drugi).jezik} lang={tekst(drugi).jezik} aria-label={t.drugiJezik}>
+<a class="drugi-jezik" href={adresa(drugi, staza)} hreflang={tekst(drugi).jezik} lang={tekst(drugi).jezik} aria-label={`${t.drugiJezikKratko}: ${t.drugiJezik}`}>
   <span class="sir">{t.drugiJezik}</span>
   <span class="uz">{t.drugiJezikKratko}</span>
 </a>
