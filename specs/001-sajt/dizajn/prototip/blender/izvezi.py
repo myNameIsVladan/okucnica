@@ -13,12 +13,12 @@ for o in list(bpy.data.collections['OKOLINA'].objects): bpy.data.objects.remove(
 me = bpy.data.meshes.new('tlo'); n = 56; R = 28.0; cx, cy = globals().get('SREDINA', (6.0, 5.5)); k = lambda i: (abs(2 * i / n - 1) ** 1.35) * (1 if i > n / 2 else -1) * R
 me.from_pydata([(cx + k(i), cy + k(j), 0.004) for j in range(n + 1) for i in range(n + 1)], [], [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(n) for i in range(n)])
 T = bpy.data.objects.new('tlo', me); bpy.data.collections['KUCA'].objects.link(T); me.materials.append(cist('tlo', (0.10, 0.17, 0.045), 0.95)); me.uv_layers.new(name='UVMap'); me.attributes.new('ton', 'FLOAT', 'FACE')
-CEL = {'fasada': 0.24, 'streha': 0.30, 'obloga': 0.35, 'zid': 0.6, 'krov': 9, 'kamen': 9, 'beton': 0.35, 'garaza': 0.4, 'lim': 0.8, 'alu': 0.8}
+CEL = {'fasada': 0.24, 'streha': 0.17, 'obloga': 0.35, 'zid': 0.6, 'krov': 9, 'kamen': 9, 'beton': 0.35, 'garaza': 0.4, 'lim': 0.8, 'alu': 0.8}
 po = {}; nas = [o for o in bpy.data.collections['KUCA'].all_objects if o.type == 'MESH']
 for o in nas:
     o.modifiers.clear(); me = o.data; ime = me.materials[0].name; c = CEL.get(ime)
     if c and c < 5:                                            # sitnija mreža, da meko svjetlo ima gdje da se upiše
-        bm = bmesh.new(); bm.from_mesh(me)
+        bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])      # zabat: bez trouglova nema tačaka u sredini
         for _ in range(7):
             e = [x for x in bm.edges if x.calc_length() > c * 1.5]
             if not e: break
@@ -49,6 +49,24 @@ def peci(filtri):
         t0 = time.time(); bpy.ops.object.bake(type='DIFFUSE', pass_filter=filtri, target='VERTEX_COLORS'); b = array.array('f', [0.0]) * (4 * len(o.data.loops)); o.data.color_attributes['Boja'].data.foreach_get('color', b); r[k] = b; b.tofile(open(f, 'wb')); print('PECENO', k, f'{time.time() - t0:.0f}s', flush=True)
     return r
 odb = peci({'INDIRECT'}); sun.hide_render = True; neb = peci({'DIRECT'})
+def osvijetli(o, c):
+    """Tačke uvučene u krov ili dasku su potpuno u mraku; svjetlo uzimaju od osvijetljenih tačaka iste ravni."""
+    me = o.data; mrak = lambda i: c[4 * i] + c[4 * i + 1] + c[4 * i + 2] < 0.12; kljuc = {}
+    for p in me.polygons:
+        n = tuple(round(x, 1) for x in p.normal)
+        for li in p.loop_indices: kljuc[li] = (me.loops[li].vertex_index, n)
+    for _ in range(5):
+        zbir = {}
+        for p in me.polygons:
+            t = [i for i in p.loop_indices if mrak(i)]; v = [i for i in p.loop_indices if not mrak(i)]
+            if t and v:
+                b = [sum(c[4 * i + j] for i in v) / len(v) for j in range(3)]
+                for i in t: q = zbir.setdefault(kljuc[i], [0, 0, 0, 0]); q[:] = [q[0] + b[0], q[1] + b[1], q[2] + b[2], q[3] + 1]
+        if not zbir: break
+        for i, k in kljuc.items():
+            q = zbir.get(k)
+            if q and mrak(i):
+                for j in range(3): c[4 * i + j] = 0.85 * q[j] / q[3]
 vrh = 0
 for k, o in G.items():
     m = len(o.data.loops); t = array.array('f', [0.0]) * m; o.data.attributes['tonc'].data.foreach_get('value', t); c = array.array('f', [1.0]) * (4 * m)
@@ -56,6 +74,7 @@ for k, o in G.items():
         a, b = odb[k], neb[k]
         for i in range(m):
             for j in range(3): x = (a[4 * i + j] + b[4 * i + j]) / NORMA; vrh = max(vrh, x); c[4 * i + j] = min(1, x)
+    if k in ('fasada', 'streha', 'obloga'): osvijetli(o, c)
     for i in range(m): c[4 * i + 3] = t[i]
     o.data.color_attributes['Boja'].data.foreach_set('color', c)
     for n in ('ton', 'tonc'):

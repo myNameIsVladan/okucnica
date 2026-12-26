@@ -53,6 +53,8 @@ export const orah: PunaKuca = {
     nagib: 0.42,
     ugao: 26,
     natpisi: {
+      kupatilo: [6.25, 6.75, 0.1],
+      toalet: [7.85, 5.2, 0.1],
       dnevna: [11.6, 6.1, 0.1],
       kuhinja: [10.6, 8.75, 0.1],
       soba1: [4.35, 1.5, 0.1],

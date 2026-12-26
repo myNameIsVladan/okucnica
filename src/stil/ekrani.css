@@ -1516,7 +1516,11 @@ textarea:focus-visible {
     font-size: 14px;
   }
   .tlocrt {
-    aspect-ratio: 0.93;
+    aspect-ratio: 0.84;
+  }
+  .uputa {
+    bottom: 4px;
+    white-space: nowrap;
   }
   .oznaka {
     font-size: 12px;

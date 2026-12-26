@@ -3,7 +3,7 @@
 ## Nova kuća (Dunja, Orah, Breza)
 Bez snimljenih klipova i bez troška. Redom, uz `KUCA=<ime>` za Blender:
 1. Zidovi i otvori: `izrada/zidovi.py` → `src/podaci/makete/<kuca>.json`; raspored namještaja u `src/podaci/makete/<kuca>.ts`.
-2. Blender model: `prototip/blender/<kuca>.py`; vodič za naselje `render_lipa.py`, maske `maske.py`, 3D za sajt `izvezi.py`, pa `weld` i `meshopt`.
+2. Blender model: `prototip/blender/<kuca>.py`; vodič za naselje `render_lipa.py`, maske `maske.py`, 3D za sajt `bash izrada/model.sh <kuca>`.
 3. Fotografije kuće: `izrada/uputstva_naselja.py`, pa `bash prototip/slike/kuce.sh <kuca>/naselja`.
 4. Maske za boje: `python izrada/maske_kuce.py <kuca>`; pogledati `prototip/renderi/provjera_<kuca>-<mjesto>.png`.
 5. Prostorije: kadrovi u `izrada/obilazak/kadrovi.json`, vodiči `node izrada/vodici.mjs <kuca>`, uputstva `izrada/uputstva_soba.py`, slike `kuce.sh`.
