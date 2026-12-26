@@ -30,6 +30,8 @@ piše kupcu. `.env` ne ide u git.
 `node izrada/objava-demo.mjs`, pa `cd build/okucnica-demo && npx vercel deploy --prod --yes`. Link je skriven od pretraživača.
 
 ## Objava na server
+Adresa: https://okucnica.vladandjurovic.com (od 2026-12-26, skriveno od pretraživača). Za novu verziju je dovoljan korak 2.
+
 Samo uz posebno „da“ vlasnika. Redom:
 1. DNS zapis za adresu i `/opt/okucnica/.env` na serveru.
 2. `SERVER=korisnik@adresa SAJT_ADRESA=https://okucnica.vladandjurovic.com bash objava/objavi.sh`

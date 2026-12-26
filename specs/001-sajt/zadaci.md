@@ -110,10 +110,10 @@ Isti postupak i kvalitet kao Lipa, ali bez Klinga i bez troška: scene i film ob
 - [X] T061 [P] Naslovi, opisi i slika za dijeljenje
 
 ## Faza 10: Objava (etapa 8)
-- [ ] T062 `objava/Dockerfile`, `docker-compose.yml`, `caddy-blok.txt`, `objavi.sh`; proba lokalno u Dockeru *(fajlovi napisani 2026-12-26, isti postupak prošao u čistom folderu bez Dockera, prava proba u Dockeru još nije urađena)*
+- [X] T062 `objava/Dockerfile`, `docker-compose.yml`, `caddy-blok.txt`, `objavi.sh`; proba lokalno u Dockeru *(fajlovi napisani 2026-12-26, isti postupak prošao u čistom folderu bez Dockera, prava proba u Dockeru još nije urađena)* *(2026-12-26: slika se pakuje na serveru, provjerena iznutra prije uključivanja adrese)*
 - [X] T063 [P] `README.md`: pokretanje, tajne, objava, povratak
 - [X] T064 Provjera imena Okućnica i domena [P9] *(2026-12-26: pretraga nije našla firmu sa imenom Okućnica; okucnica.me djeluje slobodno, okucnica.com je zauzet; registar firmi i žigova nije provjeren)*
-- [ ] T065 **Posebno „da“ od Vladana:** DNS, Caddy, objava sa `noindex`; poslije toga provjera portfolija i pravog telefona
+- [X] T065 **Posebno „da“ od Vladana:** DNS, Caddy, objava sa `noindex`; poslije toga provjera portfolija i pravog telefona *(Vladan 2026-12-26: „dodaj na okucnica.vladandjurovic.com“; objavljeno, ostali sajtovi na serveru rade kao prije)*
 - [ ] T066 Svi scenariji i SC-001 do SC-007 na objavljenoj adresi
 
 ---
